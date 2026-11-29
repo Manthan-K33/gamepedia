@@ -1,9 +1,9 @@
-# GamePedia — Game Library & Price Tracker
+# GamePedia — Game Wiki & Price Tracker
 
-A browsable, wiki-style catalog of 115 games: cover art, store prices, Metacritic and
-community reception, playtime estimates, trivia, awards, platforms, and series links.
-Every game page also has optional deeper reading — a Wikipedia overview, gameplay
-notes, PC requirements, official screenshots and an embedded gameplay trailer.
+A browsable game wiki of 115 games: cover art, store prices, Metacritic and community
+reception, playtime estimates, trivia, awards, platforms, and series links. Every game
+page also has optional deeper reading — a Wikipedia overview, gameplay notes, PC
+requirements, official screenshots and an embedded gameplay trailer.
 
 Built with React 18 + TypeScript + Vite + Tailwind. Game data lives in Cloudflare D1
 (SQLite) and is served to the browser by a Pages Function at `/api/catalog`.
@@ -39,23 +39,16 @@ wrangler d1 execute game-pedia --local --file=db/seed.sql
 wrangler pages dev dist
 ```
 
-Refreshing the data from Supabase (the original import source) is optional and is
-the only step that needs credentials (`.env`, git-ignored):
-
-```
-VITE_SUPABASE_URL=https://<project-ref>.supabase.co
-VITE_SUPABASE_ANON_KEY=<anon key>
-```
-
-Then `npm run data:export` rewrites the snapshot, and `npm run db:seed:generate`
-turns it into `db/seed.sql`. Never put a `service_role` key in `.env`.
-
 ## Database
 
 ```
 db/schema.sql   tables, indexes, FKs
 db/seed.sql     generated idempotent load (115 games, 322 prices)
 ```
+
+Cloudflare D1 is the source of truth. `src/data/catalog.json` is the checked-in
+snapshot used by `vite dev` and as the seed source for D1. There is no external
+database or export step in the project.
 
 | Command | Purpose |
 |---|---|
@@ -167,7 +160,6 @@ last applied prices. `npm run prices:apply` works locally with `wrangler login`.
 | `npm run dev` | Vite dev server (snapshot fallback, no API) |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the built output locally |
-| `npm run data:export` | Refresh `src/data/catalog.json` from Supabase |
 | `npm run enrich:games` | Fetch Wikipedia overviews, gameplay notes and Steam media |
 | `npm run prices:resolve` | Re-resolve store product IDs |
 | `npm run prices:links` | Re-resolve direct store pages |
@@ -206,11 +198,11 @@ are public by default and `public/_redirects` provides the SPA fallback
 the Cloudflare dashboard with build command `npm run build` and output directory
 `dist`; keep the D1 binding in `wrangler.toml`.
 
-### Other hosts
+### Hosting requirements
 
 The app needs a SQLite-compatible database and a serverless function for
-`/api/catalog`. Netlify or Vercel would require porting `functions/api/catalog.ts`
-to their function format and moving the data to their database.
+`/api/catalog`. This project runs entirely on Cloudflare Pages + D1 + Pages
+Functions, with the binding declared in `wrangler.toml`.
 
 ## Project layout
 
@@ -228,24 +220,19 @@ db/
   seed.sql             generated catalog load
   migrations/          additive column migrations
 scripts/
-  export-data.mjs      pulls the catalog from Supabase into src/data
   generate-seed.mjs    turns the snapshot into db/seed.sql
   enrich-games.cjs     fills Wikipedia text and Steam media fields
   media-pins.json      media for games Steam does not sell
   wiki-overrides.json  exact Wikipedia articles for ambiguous titles
-  add-games.cjs        adds curated games (art, prices, per-store rows)
-  new-games/           curated game files consumed by add-games.cjs
-  store-pins.json      hand-picked store product IDs for matcher misses
   resolve-store-ids.cjs  maps games to Steam / Nintendo / Xbox product IDs
   resolve-store-links.cjs  resolves the direct product page on every store
   sync-prices.cjs      fetches live prices into the catalog and D1
   store-ids.json       resolved store product IDs (checked in)
   store-links.json     resolved direct product pages (checked in)
   store-link-overrides.json  hand-verified pages the store endpoints miss
-supabase/
-  migrations/          schema + 115-game catalog and wiki data
-  covers/              source cover images
-public/covers/         served cover art
+public/
+  covers/              served cover art
+  favicon.svg          site icon
 ```
 
 ## Notes
@@ -259,5 +246,3 @@ public/covers/         served cover art
 - "Visit" opens the exact game page on the store. When a store does not sell the
   game (or the page is delisted), the button becomes "Search" and opens the store's
   search for that title.
-- `game-pedia-source.tar.gz` and `game-pedia-source.zip` are export artifacts from
-  the original Bolt project; they are not used at runtime.

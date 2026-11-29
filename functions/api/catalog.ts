@@ -1,4 +1,4 @@
-// GET /api/catalog — the full catalog from D1, shaped like the old Supabase query.
+// GET /api/catalog — the full GamePedia catalog from D1, shaped for the app.
 // Runs as a Cloudflare Pages Function with the DB binding from wrangler.toml.
 
 interface D1Result<T> {

@@ -1,7 +1,8 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "gamepedia",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "GamePedia — game wiki, library, and live store price tracker",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -12,7 +13,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "data:export": "node scripts/export-data.mjs",
     "db:schema": "wrangler d1 execute game-pedia --remote --file=db/schema.sql",
     "db:seed": "wrangler d1 execute game-pedia --remote --file=db/seed.sql",
     "db:seed:generate": "node scripts/generate-seed.mjs",
