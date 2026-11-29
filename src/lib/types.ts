@@ -18,6 +18,36 @@ export interface Price {
   platforms: Platform | null;
 }
 
+export interface Screenshot {
+  thumb: string;
+  full: string;
+}
+
+export interface GameVideo {
+  name: string;
+  poster: string;
+  hls: string;
+  dash?: string;
+}
+
+export interface GameRequirements {
+  minimum: string;
+  recommended: string | null;
+}
+
+export interface DescriptionSection {
+  heading: string;
+  body: string;
+}
+
+export interface GameWiki {
+  title: string;
+  description: string | null;
+  url: string;
+  extract: string;
+  gameplay?: string | null;
+}
+
 export interface Game {
   id: string;
   slug: string;
@@ -47,6 +77,15 @@ export interface Game {
   completionist_hours: number | null;
   awards: string[] | null;
   trivia: string[] | null;
+  steam_app_id: number | null;
+  screenshots: Screenshot[] | null;
+  videos: GameVideo[] | null;
+  requirements: GameRequirements | null;
+  languages: string[] | null;
+  description_sections: DescriptionSection[] | null;
+  wiki: GameWiki | null;
+  recommendations: number | null;
+  achievements: number | null;
   game_prices: Price[];
 }
 

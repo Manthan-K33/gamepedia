@@ -27,6 +27,16 @@ import {
   formatSnapshotDate,
   storeHref,
 } from '@/lib/games';
+import { SectionCard } from '@/components/SectionCard';
+import {
+  GameTrailer,
+  GameplayCard,
+  LanguagesCard,
+  RequirementsCard,
+  ScreenshotGallery,
+  WikiGameplayCard,
+  WikiOverviewCard,
+} from '@/components/GameWiki';
 
 // Document title and meta tags
 const pageTitle = (game: Game) =>
@@ -138,35 +148,6 @@ function InfoRow({
   );
 }
 
-function SectionCard({
-  id,
-  title,
-  icon: Icon,
-  action,
-  children,
-}: {
-  id?: string;
-  title: string;
-  icon?: typeof Building2;
-  action?: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      className="scroll-mt-32 rounded-lg border border-white/5 bg-[#1a1a22] p-5"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">
-          {Icon && <Icon className="h-3.5 w-3.5" />}
-          {title}
-        </h2>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}
 
 function Chip({
   label,
@@ -391,8 +372,23 @@ export default function GameDetail({
   const sections = useMemo(() => {
     const list: { id: string; label: string }[] = [
       { id: 'about', label: 'About' },
+      { id: 'trailer', label: 'Trailer' },
     ];
-    if (game.metacritic_score !== null || game.steam_reviews_label)
+    if (game.screenshots && game.screenshots.length > 0)
+      list.push({ id: 'media', label: 'Screenshots' });
+    if (game.wiki) list.push({ id: 'wiki', label: 'Wikipedia' });
+    if (game.description_sections && game.description_sections.length > 0)
+      list.push({ id: 'gameplay', label: 'Gameplay' });
+    if (game.wiki?.gameplay)
+      list.push({ id: 'how-it-plays', label: 'How it plays' });
+    if (game.requirements)
+      list.push({ id: 'requirements', label: 'Requirements' });
+    if (
+      game.metacritic_score !== null ||
+      game.steam_reviews_label ||
+      game.recommendations ||
+      game.achievements
+    )
       list.push({ id: 'reception', label: 'Reception' });
     if (mainHours || completionHours)
       list.push({ id: 'playtime', label: 'Playtime' });
@@ -573,8 +569,35 @@ export default function GameDetail({
             </p>
           </SectionCard>
 
+          <GameTrailer
+            title={game.title}
+            videos={game.videos ?? []}
+            steamAppId={game.steam_app_id}
+          />
+
+          {game.screenshots && game.screenshots.length > 0 && (
+            <ScreenshotGallery title={game.title} shots={game.screenshots} />
+          )}
+
+          {game.wiki && <WikiOverviewCard wiki={game.wiki} />}
+
+          {game.description_sections && game.description_sections.length > 0 && (
+            <GameplayCard sections={game.description_sections} />
+          )}
+
+          {game.wiki?.gameplay && (
+            <WikiGameplayCard text={game.wiki.gameplay} url={game.wiki.url} />
+          )}
+
+          {game.requirements && (
+            <RequirementsCard requirements={game.requirements} />
+          )}
+
           {/* Reception */}
-          {(game.metacritic_score !== null || game.steam_reviews_label) && (
+          {(game.metacritic_score !== null ||
+            game.steam_reviews_label ||
+            game.recommendations ||
+            game.achievements) && (
             <SectionCard id="reception" title="Reception" icon={BarChart3}>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 grid-cols-1">
                 {game.metacritic_score !== null && (
@@ -600,6 +623,26 @@ export default function GameDetail({
                     </p>
                     <p className="mt-1 text-xs text-gray-400">
                       Community review summary
+                    </p>
+                  </div>
+                )}
+                {typeof game.recommendations === 'number' && (
+                  <div className="rounded-lg bg-white/[0.03] p-4">
+                    <p className="text-3xl font-extrabold text-white">
+                      {game.recommendations.toLocaleString()}
+                    </p>
+                    <p className="mt-1 text-xs text-gray-400">
+                      Steam player reviews
+                    </p>
+                  </div>
+                )}
+                {typeof game.achievements === 'number' && (
+                  <div className="rounded-lg bg-white/[0.03] p-4">
+                    <p className="text-3xl font-extrabold text-white">
+                      {game.achievements}
+                    </p>
+                    <p className="mt-1 text-xs text-gray-400">
+                      Steam achievements to unlock
                     </p>
                   </div>
                 )}
@@ -878,6 +921,10 @@ export default function GameDetail({
             </SectionCard>
           )}
 
+          {game.languages && game.languages.length > 0 && (
+            <LanguagesCard languages={game.languages} />
+          )}
+
           {features.length > 0 && (
             <SectionCard title="Features" icon={Gamepad2}>
               <ul className="mt-3 space-y-2">
@@ -907,11 +954,29 @@ export default function GameDetail({
           <div className="rounded-lg border border-white/5 bg-[#1a1a22] p-4 text-xs leading-relaxed text-gray-400">
             <p className="flex items-center gap-1.5 font-semibold text-gray-400">
               <BookOpen className="h-3.5 w-3.5" />
-              Wiki entry
+              About this entry
             </p>
             <p className="mt-1">
-              Facts, scores, and playtimes are community-compiled and may vary
-              by region, edition, and play style.
+              {game.wiki ? (
+                <>
+                  Overview and gameplay notes adapted from{' '}
+                  <a
+                    href={game.wiki.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-sky-300 hover:text-sky-200"
+                  >
+                    Wikipedia
+                  </a>
+                  , available under CC BY-SA 4.0. Screenshots and trailers
+                  belong to the game&apos;s publisher.
+                </>
+              ) : (
+                <>
+                  Facts, scores, and playtimes are community-compiled and may
+                  vary by region, edition, and play style.
+                </>
+              )}
             </p>
           </div>
         </aside>

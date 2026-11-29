@@ -53,6 +53,12 @@ const JSON_FIELDS = [
   'game_modes',
   'awards',
   'trivia',
+  'screenshots',
+  'videos',
+  'requirements',
+  'languages',
+  'description_sections',
+  'wiki',
 ] as const;
 
 function parseJson(value: unknown): unknown {

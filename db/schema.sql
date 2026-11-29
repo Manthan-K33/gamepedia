@@ -38,7 +38,16 @@ CREATE TABLE IF NOT EXISTS games (
   main_story_hours   REAL,
   completionist_hours REAL,
   awards             TEXT,                          -- JSON array
-  trivia             TEXT                           -- JSON array
+  trivia             TEXT,                          -- JSON array
+  steam_app_id       INTEGER,
+  screenshots        TEXT,                          -- JSON [{thumb, full}]
+  videos             TEXT,                          -- JSON [{name, poster, hls, dash}]
+  requirements       TEXT,                          -- JSON {minimum, recommended}
+  languages          TEXT,                          -- JSON array
+  description_sections TEXT,                        -- JSON [{heading, body}]
+  wiki               TEXT,                          -- JSON {title, description, url, extract, gameplay}
+  recommendations    INTEGER,
+  achievements       INTEGER
 );
 
 CREATE INDEX IF NOT EXISTS idx_games_title  ON games (title);

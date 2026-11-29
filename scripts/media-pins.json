@@ -1,0 +1,38 @@
+{
+  "_comment": "Media sources for games Steam does not sell. steam_app_id pulls official screenshots/trailer from the Steam store page; screenshots is a manual fallback.",
+  "elden-ring": { "steam_app_id": 1245620 },
+  "ghost-of-tsushima": { "steam_app_id": 2215430 },
+  "god-of-war-ragnarok": { "steam_app_id": 2322010 },
+  "the-legend-of-zelda-tears-of-the-kingdom": {
+    "screenshots": [
+      {
+        "thumb": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/store/software/switch/70010000063714/fb30eab428df3fc993b41c76e20f72e4d76d49734d17d31996b5ab61c414b117",
+        "full": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000063714/fb30eab428df3fc993b41c76e20f72e4d76d49734d17d31996b5ab61c414b117"
+      }
+    ]
+  },
+  "animal-crossing-new-horizons": {
+    "screenshots": [
+      {
+        "thumb": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/store/software/switch/70010000027619/9989957eae3a6b545194c42fec2071675c34aadacd65e6b33fdfe7b3b6a86c3a",
+        "full": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000027619/9989957eae3a6b545194c42fec2071675c34aadacd65e6b33fdfe7b3b6a86c3a"
+      }
+    ]
+  },
+  "fortnite": {
+    "screenshots": [
+      {
+        "thumb": "https://store-images.s-microsoft.com/image/apps.57395.70702278257994163.f7265b8a-f10e-49c4-8115-73c4d800af63.b6b3f8f6-1df4-45e8-9cb6-7e738d850a63?q=90&w=656&h=369",
+        "full": "https://store-images.s-microsoft.com/image/apps.57395.70702278257994163.f7265b8a-f10e-49c4-8115-73c4d800af63.b6b3f8f6-1df4-45e8-9cb6-7e738d850a63?q=90&w=1920&h=1080"
+      }
+    ]
+  },
+  "minecraft": {
+    "screenshots": [
+      {
+        "thumb": "https://store-images.s-microsoft.com/image/apps.58378.13850085746326678.826cc014-d610-46af-bdb3-c5c96be4d22c.64287a91-c69e-4723-bb61-03fecd348c2a?q=90&w=656&h=369",
+        "full": "https://store-images.s-microsoft.com/image/apps.58378.13850085746326678.826cc014-d610-46af-bdb3-c5c96be4d22c.64287a91-c69e-4723-bb61-03fecd348c2a?q=90&w=1920&h=1080"
+      }
+    ]
+  }
+}

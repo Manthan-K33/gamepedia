@@ -27,10 +27,13 @@ const GAME_COLUMNS = [
   'rating', 'price_display', 'featured', 'platforms_released', 'game_modes',
   'esrb_rating', 'engine', 'series', 'metacritic_score', 'steam_reviews_label',
   'player_count', 'main_story_hours', 'completionist_hours', 'awards', 'trivia',
+  'steam_app_id', 'screenshots', 'videos', 'requirements', 'languages',
+  'description_sections', 'wiki', 'recommendations', 'achievements',
 ];
 
 const JSON_COLUMNS = new Set([
   'genres', 'tags', 'features', 'platforms_released', 'game_modes', 'awards', 'trivia',
+  'screenshots', 'videos', 'requirements', 'languages', 'description_sections', 'wiki',
 ]);
 
 const gameRow = (g) =>
@@ -60,13 +63,24 @@ if (catalog.platforms?.length) {
 }
 
 const games = catalog.games ?? [];
-for (let i = 0; i < games.length; i += 10) {
-  const chunk = games.slice(i, i + 10);
-  lines.push(
-    `INSERT INTO games (${GAME_COLUMNS.join(', ')}) VALUES\n` +
-      chunk.map(gameRow).join(',\n') +
-      ';'
-  );
+const gameInsertPrefix = `INSERT INTO games (${GAME_COLUMNS.join(', ')}) VALUES\n`;
+// D1 rejects SQL statements over 100 KB, and wiki rows are large, so build
+// each multi-row INSERT up to a safe byte budget instead of a fixed row count.
+const MAX_STATEMENT = 90000;
+let gameChunk = [];
+let gameChunkSize = 0;
+for (const game of games) {
+  const row = gameRow(game);
+  if (gameChunk.length > 0 && gameChunkSize + row.length + 2 > MAX_STATEMENT) {
+    lines.push(gameInsertPrefix + gameChunk.join(',\n') + ';');
+    gameChunk = [];
+    gameChunkSize = 0;
+  }
+  gameChunk.push(row);
+  gameChunkSize += row.length + 2;
+}
+if (gameChunk.length > 0) {
+  lines.push(gameInsertPrefix + gameChunk.join(',\n') + ';');
 }
 
 for (const g of games) {

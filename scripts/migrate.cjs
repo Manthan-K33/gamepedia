@@ -58,15 +58,36 @@ let skipped = 0;
 
 for (const file of files) {
   const sql = fs.readFileSync(path.join(MIGRATIONS, file), 'utf8');
-  const alter = sql.match(/ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+(\w+)/i);
-  if (alter) {
-    const [, table, column] = alter;
-    if (!known.has(table)) known.set(table, columnsFor(table));
-    if (known.get(table).has(column)) {
-      console.log(`skip  ${file} (${table}.${column} already exists)`);
-      skipped += 1;
-      continue;
+  const alters = [...sql.matchAll(/ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+(\w+)[^;]*;/gi)];
+
+  if (alters.length > 0) {
+    let touched = 0;
+    for (const match of alters) {
+      const table = match[1];
+      const column = match[2];
+      const statement = match[0];
+      if (!known.has(table)) known.set(table, columnsFor(table));
+      if (known.get(table).has(column)) {
+        console.log(`skip  ${file} (${table}.${column} already exists)`);
+        skipped += 1;
+        continue;
+      }
+      console.log(`apply ${file} (${table}.${column})`);
+      const result = wrangler([
+        'd1',
+        'execute',
+        'game-pedia',
+        ...(LOCAL ? ['--local'] : ['--remote']),
+        '--command',
+        statement,
+      ]);
+      if (result.status !== 0) process.exit(result.status ?? 1);
+      known.get(table).add(column);
+      applied += 1;
+      touched += 1;
     }
+    if (touched === 0) continue;
+    continue;
   }
 
   console.log(`apply ${file}`);

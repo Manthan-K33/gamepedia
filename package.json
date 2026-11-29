@@ -18,6 +18,7 @@
     "db:seed:generate": "node scripts/generate-seed.mjs",
     "db:migrate": "node scripts/migrate.cjs",
     "db:query": "wrangler d1 execute game-pedia --remote",
+    "enrich:games": "node scripts/enrich-games.cjs",
     "prices:resolve": "node scripts/resolve-store-ids.cjs",
     "prices:links": "node scripts/resolve-store-links.cjs",
     "prices:links:apply": "node scripts/resolve-store-links.cjs --apply",
@@ -25,6 +26,7 @@
     "prices:apply": "node scripts/sync-prices.cjs --apply"
   },
   "dependencies": {
+    "hls.js": "^1.7.4",
     "lucide-react": "^0.446.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
