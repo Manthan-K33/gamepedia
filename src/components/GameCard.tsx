@@ -138,7 +138,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
                 event.preventDefault();
                 onOpen(game.slug);
               }}
-              className="inline-block py-0.5 underline underline-offset-2 hover:text-sky-400"
+              className="inline-block py-0.5 transition-colors hover:text-sky-400"
             >
               {game.title}
             </a>

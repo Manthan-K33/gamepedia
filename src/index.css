@@ -3,7 +3,39 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  color-scheme: dark;
+  background-color: #0e0e12;
+  scrollbar-color: #343440 #0e0e12;
+  scrollbar-width: thin;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background-color: #0e0e12;
 }
+
+/* Keep the browser scrollbar in the same dark palette as the app. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e3a;
+  border: 2px solid #0e0e12;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #414150;
+}
+
+::-webkit-scrollbar-corner {
+  background: #0e0e12;
+}
+
