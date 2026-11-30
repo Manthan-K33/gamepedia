@@ -61,6 +61,15 @@ const JSON_FIELDS = [
   'wiki',
 ] as const;
 
+const CACHE_CONTROL = 'public, max-age=60, stale-while-revalidate=300';
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'content-security-policy': "frame-ancestors 'none'",
+};
+
 function parseJson(value: unknown): unknown {
   if (typeof value !== 'string' || value === '') return null;
   try {
@@ -76,7 +85,7 @@ function shapeGame(row: GameRow) {
   return game;
 }
 
-export async function onRequestGet({ env }: { env: Env }): Promise<Response> {
+async function buildCatalog(env: Env) {
   const [games, prices, platforms, meta] = await Promise.all([
     env.DB.prepare('SELECT * FROM games ORDER BY title').all<GameRow>(),
     env.DB.prepare(
@@ -134,10 +143,64 @@ export async function onRequestGet({ env }: { env: Env }): Promise<Response> {
     platforms: platforms.results,
   };
 
-  return new Response(JSON.stringify(payload), {
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'public, max-age=60, stale-while-revalidate=300',
-    },
+  return payload;
+}
+
+export async function onRequestGet({
+  request,
+  env,
+}: {
+  request: Request;
+  env: Env;
+}): Promise<Response> {
+  try {
+    const payload = await buildCatalog(env);
+    const etag = `W/"${payload.generated_at}-${payload.prices_updated_at}"`;
+
+    if (request.headers.get('if-none-match') === etag) {
+      return new Response(null, {
+        status: 304,
+        headers: {
+          etag,
+          'cache-control': CACHE_CONTROL,
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    return new Response(JSON.stringify(payload), {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': CACHE_CONTROL,
+        etag,
+        ...SECURITY_HEADERS,
+      },
+    });
+  } catch (error) {
+    console.error('catalog: failed to build response', error);
+    return new Response(
+      JSON.stringify({ error: 'Catalog temporarily unavailable' }),
+      {
+        status: 500,
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+          ...SECURITY_HEADERS,
+        },
+      }
+    );
+  }
+}
+
+// HEAD lets uptime checks and caches validate the endpoint without downloading
+// the full catalog. The body is stripped, but status and headers are preserved.
+export async function onRequestHead(context: {
+  request: Request;
+  env: Env;
+}): Promise<Response> {
+  const response = await onRequestGet(context);
+  return new Response(null, {
+    status: response.status,
+    headers: response.headers,
   });
 }

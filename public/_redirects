@@ -1,1 +1,2 @@
-/*  /index.html  200
+# Clean URLs are prerendered at build time; scripts/prerender-pages.mjs writes
+# the explicit route rules into dist/_redirects.

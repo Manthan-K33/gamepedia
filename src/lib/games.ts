@@ -11,6 +11,34 @@ interface Catalog {
 
 let cached: Promise<Catalog> | null = null;
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function assertCatalog(value: unknown): asserts value is Catalog {
+  if (!isRecord(value)) {
+    throw new Error('Catalog API returned an invalid response.');
+  }
+  if (!Array.isArray(value.games) || !Array.isArray(value.platforms)) {
+    throw new Error('Catalog API response is missing games or platforms.');
+  }
+  const validGames = value.games.every(
+    (game) =>
+      isRecord(game) &&
+      typeof game.slug === 'string' &&
+      game.slug.length > 0 &&
+      typeof game.title === 'string' &&
+      game.title.length > 0
+  );
+  if (!validGames) {
+    throw new Error('Catalog API returned a malformed game entry.');
+  }
+}
+
+export function clearCatalogCache(): void {
+  cached = null;
+}
+
 async function loadSnapshot(): Promise<Catalog> {
   const { default: snapshot } = await import('@/data/catalog.json');
   return snapshot as unknown as Catalog;
@@ -20,7 +48,9 @@ async function fetchCatalog(): Promise<Catalog> {
   try {
     const res = await fetch('/api/catalog');
     if (!res.ok) throw new Error(`Catalog API returned ${res.status}`);
-    return (await res.json()) as Catalog;
+    const data: unknown = await res.json();
+    assertCatalog(data);
+    return data;
   } catch (error) {
     // `vite dev` has no Pages Functions, so local development reads the snapshot.
     // Production surfaces the failure instead of hiding a broken database.
@@ -130,9 +160,14 @@ export function lowestPrice(game: Game): Price | null {
 }
 
 export function bestDeal(game: Game): Price | null {
-  const sale = game.game_prices.filter((p) => p.on_sale && p.price !== null);
-  if (sale.length === 0) return lowestPrice(game);
-  return sale.reduce((min, p) => (p.price! < min.price! ? p : min));
+  const priced = game.game_prices.filter((p) => p.price !== null);
+  if (priced.length === 0) return null;
+  return priced.reduce((best, p) => {
+    if (p.price! < best.price!) return p;
+    // On a tie, surface the sale so the card can show the discount.
+    if (p.price === best.price && p.on_sale && !best.on_sale) return p;
+    return best;
+  });
 }
 
 export function allGenres(games: Game[]): string[] {

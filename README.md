@@ -5,6 +5,9 @@ reception, playtime estimates, trivia, awards, platforms, and series links. Ever
 page also has optional deeper reading — a Wikipedia overview, gameplay notes, PC
 requirements, official screenshots and an embedded gameplay trailer.
 
+Pages use clean, shareable URLs and are prerendered at build time with per-game titles,
+descriptions, Open Graph tags, canonical URLs and Schema.org `VideoGame` data.
+
 Built with React 18 + TypeScript + Vite + Tailwind. Game data lives in Cloudflare D1
 (SQLite) and is served to the browser by a Pages Function at `/api/catalog`.
 
@@ -19,7 +22,8 @@ Built with React 18 + TypeScript + Vite + Tailwind. Game data lives in Cloudflar
 | Prices | Daily sync from Steam, Nintendo eShop and Xbox (GitHub Actions) |
 | Wiki text | Wikipedia REST + Action API (CC BY-SA) |
 | Media | Steam store CDN screenshots + HLS trailers (`hls.js`, lazy-loaded) |
-| Routing | Hash router (`#/`, `#/browse`, `#/game/:slug`) |
+| Routing | Clean URLs (`/browse/`, `/game/:slug/`), legacy hash redirects |
+| SEO | Prerendered meta tags, sitemap, canonical URLs, Schema.org data |
 | Hosting | Cloudflare Pages + Pages Functions |
 
 ## Local development
@@ -109,6 +113,53 @@ work. Re-run `db:seed:generate` and `db:seed` afterwards to publish it.
   instead of a fake embed. Coverage: 115/115 games have at least one screenshot,
   109 have an embedded trailer, 107 have a Wikipedia gameplay section.
 
+## URLs, SEO and metadata
+
+Game pages use clean URLs (`/game/balatro/`). Old `#/game/balatro` links are
+rewritten to the clean form on load, so existing bookmarks keep working.
+
+`npm run build` runs three steps:
+
+1. `scripts/generate-sitemap.mjs` writes `public/sitemap.xml` with the home page,
+   browse page, and every game.
+2. Vite emits the client bundle into `dist/`.
+3. `scripts/prerender-pages.mjs` writes `dist/game/<slug>/index.html`,
+   `dist/browse/index.html`, and `dist/404.html` from the built shell. Each page
+   gets its own title, description, Open Graph/Twitter tags, canonical URL and
+   Schema.org `VideoGame` JSON-LD.
+
+The client keeps the same tags in sync during navigation (`src/lib/seo.ts`), so a
+shared link and an in-app navigation show the same metadata. Cloudflare Pages
+serves the prerendered directory indexes; `public/_headers` adds security headers
+and long-lived caching for hashed assets.
+
+## Testing and CI
+
+```sh
+npm test          # Vitest: route parsing, price helpers, store links
+npm run typecheck
+npm run lint
+npm run build
+```
+
+`.github/workflows/ci.yml` runs typecheck, lint, tests, and a production build on
+every push and pull request. Dependabot checks npm and GitHub Actions weekly.
+
+## Security and backups
+
+The catalog API uses static prepared SQL, catches D1 failures, returns a JSON
+error instead of a stack trace, supports `ETag` revalidation, and sets security
+headers. `public/_headers` adds `X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options`, `Permissions-Policy`, and `frame-ancestors 'none'`.
+
+Take a D1 export before running migrations or reseeding:
+
+```sh
+wrangler d1 export game-pedia --remote --output=backup.sql
+```
+
+Migrations in `db/migrations/` are additive and applied with `npm run db:migrate`.
+
 ## Prices and store links
 
 `game_prices.updated_at` records when each store price was last verified, and the
@@ -192,11 +243,12 @@ npm run db:schema                        # create tables
 npm run db:seed                          # load the catalog
 ```
 
-`wrangler pages deploy` uploads `dist/` plus the `functions/` bundle. Pages projects
-are public by default and `public/_redirects` provides the SPA fallback
-(`/* /index.html 200`). For Git-based continuous deploys, connect the repository in
-the Cloudflare dashboard with build command `npm run build` and output directory
-`dist`; keep the D1 binding in `wrangler.toml`.
+`wrangler pages deploy` uploads `dist/` plus the `functions/` bundle. The build
+prerenders `/browse/` and every `/game/<slug>/` page, so Cloudflare Pages serves
+them as directory indexes; `public/_redirects` intentionally contains no SPA
+fallback and unknown paths get the prerendered `404.html`. For Git-based continuous
+deploys, connect the repository in the Cloudflare dashboard with build command
+`npm run build` and output directory `dist`; keep the D1 binding in `wrangler.toml`.
 
 ### Hosting requirements
 
@@ -208,11 +260,16 @@ Functions, with the binding declared in `wrangler.toml`.
 
 ```
 src/
-  App.tsx              hash routing + data loading + filter state
+  App.tsx              clean routing + data loading + filter state
   components/          Header, Footer, GameCard, GameCover, GameWiki, SectionCard
   pages/               Home, Browse, GameDetail (wiki entry)
   data/catalog.json    import snapshot, used by `vite dev` and as seed source
-  lib/                 API data access, price helpers, types
+  lib/
+    games.ts           API data access and price helpers
+    routes.ts          clean-URL parser and legacy hash redirects
+    seo.ts             per-route meta tags and VideoGame JSON-LD
+    site.ts            site-wide SEO constants
+    types.ts           catalog types
 functions/
   api/catalog.ts       Pages Function reading D1
 db/
@@ -221,6 +278,8 @@ db/
   migrations/          additive column migrations
 scripts/
   generate-seed.mjs    turns the snapshot into db/seed.sql
+  generate-sitemap.mjs writes public/sitemap.xml before the build
+  prerender-pages.mjs  writes per-game, browse, and 404 HTML after the build
   enrich-games.cjs     fills Wikipedia text and Steam media fields
   media-pins.json      media for games Steam does not sell
   wiki-overrides.json  exact Wikipedia articles for ambiguous titles
@@ -233,6 +292,8 @@ scripts/
 public/
   covers/              served cover art
   favicon.svg          site icon
+  _headers             security headers and asset caching
+  robots.txt           crawler policy and sitemap reference
 ```
 
 ## Notes

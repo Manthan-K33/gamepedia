@@ -25,6 +25,7 @@ import {
   fetchPricesUpdatedAt,
   formatPrice,
   formatSnapshotDate,
+  lowestPrice,
   storeHref,
 } from '@/lib/games';
 import { SectionCard } from '@/components/SectionCard';
@@ -37,37 +38,6 @@ import {
   WikiGameplayCard,
   WikiOverviewCard,
 } from '@/components/GameWiki';
-
-// Document title and meta tags
-const pageTitle = (game: Game) =>
-  `${game.title} - GamePedia Game Library & Price Tracker`;
-
-const metaDescription = (game: Game) =>
-  `${game.short_description || game.about || 'Information about ' + game.title}. Compare prices, check ratings, and find the best deals across stores.`;
-
-const metaKeywords = (game: Game) =>
-  [
-    game.title,
-    ...(game.genres || []),
-    ...(game.tags || []),
-    ...(game.platforms_released || []),
-  ]
-    .filter(Boolean)
-    .join(', ');
-
-// Reuses (or creates) a
-// <meta name="..."> tag so the page can carry per-game SEO data.
-function ensureMeta(name: string): HTMLMetaElement {
-  const existing = document.head.querySelector<HTMLMetaElement>(
-    `meta[name="${name}"]`
-  );
-  if (existing) return existing;
-  const tag = document.createElement('meta');
-  tag.setAttribute('name', name);
-  document.head.appendChild(tag);
-  return tag;
-}
-
 
 interface GameDetailProps {
   game: Game;
@@ -322,6 +292,10 @@ export default function GameDetail({
     return pa - pb;
   });
 
+  const cheapest = lowestPrice(game);
+  const cheapestDiscount = cheapest ? discountPercent(cheapest) : null;
+  const cheapestStore = cheapest?.platforms?.name ?? 'the store';
+
   const releaseDate = game.release_date
     ? new Date(game.release_date + 'T00:00:00').toLocaleDateString('en-US', {
         year: 'numeric',
@@ -349,25 +323,8 @@ export default function GameDetail({
     };
   }, []);
 
-  // Keep the browser tab title and meta tags in sync with the open game,
-  // restoring the previous values when the page unmounts.
-  useEffect(() => {
-    const previousTitle = document.title;
-    const descriptionTag = ensureMeta('description');
-    const keywordsTag = ensureMeta('keywords');
-    const previousDescription = descriptionTag.content;
-    const previousKeywords = keywordsTag.content;
-
-    document.title = pageTitle(game);
-    descriptionTag.setAttribute('content', metaDescription(game));
-    keywordsTag.setAttribute('content', metaKeywords(game));
-
-    return () => {
-      document.title = previousTitle;
-      descriptionTag.setAttribute('content', previousDescription);
-      keywordsTag.setAttribute('content', previousKeywords);
-    };
-  }, [game]);
+  // Keep the browser tab title and meta tags in sync with the open game.
+  // This lives in App so every route (home, browse, 404) gets consistent tags.
 
   const sections = useMemo(() => {
     const list: { id: string; label: string }[] = [
@@ -538,6 +495,58 @@ export default function GameDetail({
           </div>
         )}
       </div>
+
+      {/* Best price */}
+      {cheapest && (
+        <div className="mt-4 flex flex-col gap-4 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              Best price
+            </p>
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="text-2xl font-extrabold text-white">
+                {formatPrice(cheapest.price, cheapest.currency)}
+              </span>
+              {cheapestDiscount !== null &&
+                cheapest.regular_price !== null && (
+                  <>
+                    <span className="text-sm text-gray-400 line-through">
+                      {formatPrice(cheapest.regular_price, cheapest.currency)}
+                    </span>
+                    <span className="rounded bg-emerald-400 px-1.5 py-0.5 text-xs font-bold text-emerald-950">
+                      -{cheapestDiscount}%
+                    </span>
+                  </>
+                )}
+              <span className="text-sm text-gray-300">at {cheapestStore}</span>
+            </p>
+            <p className="mt-1 text-xs text-gray-400">
+              {cheapest.updated_at || pricesUpdatedAt
+                ? `Verified ${formatSnapshotDate(
+                    cheapest.updated_at ?? pricesUpdatedAt!
+                  )}`
+                : 'Catalog snapshot'}
+              {prices.length > 1
+                ? ` · ${prices.length} stores compared`
+                : ' · 1 store listed'}
+            </p>
+          </div>
+          <a
+            href={storeHref(cheapest, game.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              cheapest.product_url
+                ? `Buy ${game.title} on ${cheapestStore}`
+                : `Search ${cheapestStore} for ${game.title}`
+            }
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-emerald-400 px-4 py-2 text-sm font-bold text-emerald-950 transition-colors hover:bg-emerald-300"
+          >
+            {cheapest.product_url ? 'Go to store' : 'Search store'}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      )}
 
       {/* Section navigation */}
       {sections.length > 2 && (

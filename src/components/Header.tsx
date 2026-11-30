@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Gamepad2, Search } from 'lucide-react';
 import type { Game } from '@/lib/types';
 import { formatPrice, lowestPrice } from '@/lib/games';
+import { gamePath } from '@/lib/routes';
 
 interface HeaderProps {
   route: string;
@@ -110,7 +111,7 @@ export default function Header({
     setActive(-1);
     onSearch('');
     inputRef.current?.blur();
-    onNavigate(`/game/${game.slug}`);
+    onNavigate(gamePath(game.slug));
   };
 
   const seeAllResults = () => {

@@ -1,33 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
 import Browse from '@/pages/Browse';
 import GameDetail from '@/pages/GameDetail';
 import type { Filters, Game, Platform } from '@/lib/types';
-import { fetchGames, fetchPlatforms } from '@/lib/games';
+import { clearCatalogCache, fetchGames, fetchPlatforms } from '@/lib/games';
+import { gamePath, legacyHashPath, parseRoute, type Route } from '@/lib/routes';
+import { applySeo, gameSeo } from '@/lib/seo';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/lib/site';
 
-type Route =
-  | { name: 'home' }
-  | { name: 'browse' }
-  | { name: 'game'; slug: string }
-  | { name: 'notfound' };
-
-function parseRoute(hash: string): Route {
-  const clean = hash.replace(/^#/, '');
-  if (clean === '' || clean === '/') return { name: 'home' };
-  if (clean.startsWith('/browse')) return { name: 'browse' };
-  if (clean.startsWith('/game/') && clean.length > '/game/'.length) {
-    try {
-      return {
-        name: 'game',
-        slug: decodeURIComponent(clean.slice('/game/'.length)),
-      };
-    } catch {
-      return { name: 'notfound' };
-    }
-  }
-  return { name: 'notfound' };
+function initialRoute(): Route {
+  const legacy = legacyHashPath(window.location.hash);
+  if (legacy) window.history.replaceState({}, '', legacy);
+  return parseRoute(window.location.pathname);
 }
 
 const DEFAULT_FILTERS: Filters = {
@@ -42,24 +28,39 @@ const DEFAULT_FILTERS: Filters = {
 };
 
 export default function App() {
-  const [route, setRoute] = useState(() => parseRoute(window.location.hash));
+  const [route, setRoute] = useState<Route>(initialRoute);
   const [games, setGames] = useState<Game[]>([]);
   const [platforms, setPlatforms] = useState<Platform[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseRoute(window.location.hash));
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname));
       window.scrollTo(0, 0);
     };
+    const onHashChange = () => {
+      // Legacy links (`#/game/slug`) are rewritten in place, not reloaded.
+      const legacy = legacyHashPath(window.location.hash);
+      if (!legacy) return;
+      window.history.replaceState({}, '', legacy);
+      setRoute(parseRoute(legacy));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', onPopState);
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, []);
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setError(null);
     (async () => {
       try {
         const [gameData, platformData] = await Promise.all([
@@ -82,17 +83,29 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
+
+  const retry = () => {
+    clearCatalogCache();
+    setError(null);
+    setLoading(true);
+    setReloadKey((key) => key + 1);
+  };
 
   const navigate = (path: string) => {
     if (path === '-1') {
       window.history.back();
       return;
     }
-    window.location.hash = path;
+    const normalize = (value: string) =>
+      value.length > 1 ? value.replace(/\/+$/, '') : value;
+    if (normalize(window.location.pathname) === normalize(path)) return;
+    window.history.pushState({}, '', path);
+    setRoute(parseRoute(path));
+    window.scrollTo(0, 0);
   };
 
-  const openGame = (slug: string) => navigate(`/game/${slug}`);
+  const openGame = (slug: string) => navigate(gamePath(slug));
 
   const openWithFilters = (patch: Partial<Filters>) => {
     setFilters({ ...DEFAULT_FILTERS, ...patch });
@@ -134,11 +147,92 @@ export default function App() {
 
   const goBrowse = () => navigate('/browse');
 
+  const activeGame = useMemo(
+    () =>
+      route.name === 'game'
+        ? games.find((game) => game.slug === route.slug)
+        : undefined,
+    [route, games]
+  );
+
+  useEffect(() => {
+    if (loading) return;
+
+    if (error) {
+      applySeo({
+        title: 'Game library unavailable — GamePedia',
+        description: 'The game catalog could not be loaded. Please try again.',
+        path: '/',
+        noindex: true,
+      });
+      return;
+    }
+
+    if (route.name === 'game' && activeGame) {
+      applySeo(gameSeo(activeGame));
+      return;
+    }
+
+    if (route.name === 'game') {
+      applySeo({
+        title: 'Game not found — GamePedia',
+        description: 'This game is not in the GamePedia catalog.',
+        path: '/',
+        noindex: true,
+      });
+      return;
+    }
+
+    if (route.name === 'browse') {
+      applySeo({
+        title: `Browse ${games.length} Games — GamePedia`,
+        description: `Browse ${games.length} games by genre, platform, price, and rating. Compare live store prices and find your next game.`,
+        path: '/browse/',
+      });
+      return;
+    }
+
+    if (route.name === 'notfound') {
+      applySeo({
+        title: 'Page not found — GamePedia',
+        description: 'The page you are looking for does not exist.',
+        path: '/',
+        noindex: true,
+      });
+      return;
+    }
+
+    applySeo({
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      path: '/',
+    });
+  }, [route, activeGame, loading, error, games.length]);
+
   let content: React.ReactNode;
   if (loading) {
     content = (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/10 border-t-sky-400" />
+      <div
+        className="mx-auto max-w-7xl px-4 py-10 sm:px-6"
+        aria-busy="true"
+        aria-label="Loading games"
+      >
+        <div className="h-8 w-52 animate-pulse rounded bg-white/10" />
+        <div className="mt-3 h-4 w-72 max-w-full animate-pulse rounded bg-white/5" />
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {Array.from({ length: 12 }).map((_, index) => (
+            <div
+              key={index}
+              className="overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22]"
+            >
+              <div className="aspect-[3/4] animate-pulse bg-white/5" />
+              <div className="space-y-2 p-3">
+                <div className="h-3 w-4/5 animate-pulse rounded bg-white/10" />
+                <div className="h-3 w-1/2 animate-pulse rounded bg-white/5" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   } else if (error) {
@@ -149,7 +243,7 @@ export default function App() {
         </p>
         <p className="mt-2 text-sm text-gray-400">{error}</p>
         <button
-          onClick={() => window.history.back()}
+          onClick={retry}
           className="mt-6 rounded-md bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300"
         >
           Try again
@@ -157,7 +251,7 @@ export default function App() {
       </div>
     );
   } else if (route.name === 'game') {
-    const game = games.find((g) => g.slug === route.slug);
+    const game = activeGame;
     if (game) {
       const related = games
         .filter(
@@ -246,7 +340,13 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#0e0e12] font-sans text-white">
       <Header
-        route={route.name === 'game' ? '/' : `/${route.name}`}
+        route={
+          route.name === 'browse'
+            ? '/browse'
+            : route.name === 'notfound'
+              ? '/notfound'
+              : '/'
+        }
         onNavigate={navigate}
         games={games}
         search={filters.search}

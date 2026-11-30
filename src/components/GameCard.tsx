@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Heart, Star, Tag } from 'lucide-react';
 import type { Game } from '@/lib/types';
 import { bestDeal, discountPercent, formatPrice } from '@/lib/games';
+import { gamePath } from '@/lib/routes';
 import GameCover from '@/components/GameCover';
 
 interface GameCardProps {
@@ -122,10 +123,21 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-1 text-sm font-semibold text-white">
             <a
-              href={`#/game/${game.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
+              href={gamePath(game.slug)}
+              onClick={(event) => {
+                event.stopPropagation();
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey ||
+                  event.button !== 0
+                ) {
+                  return;
+                }
+                event.preventDefault();
+                onOpen(game.slug);
+              }}
               className="inline-block py-0.5 underline underline-offset-2 hover:text-sky-400"
             >
               {game.title}
