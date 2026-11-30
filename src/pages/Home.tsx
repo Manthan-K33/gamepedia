@@ -14,15 +14,14 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   const featured = games.filter((g) => g.featured);
   const hero = featured.length > 0 ? featured : games.slice(0, 4);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [slide, setSlide] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(18);
 
   if (games.length === 0) return null;
 
   const current = hero[heroIndex % hero.length];
   const currentDeal = lowestPrice(current);
-  const visible = games.slice(slide, slide + 6);
-  const canPrev = slide > 0;
-  const canNext = slide + 6 < games.length;
+  const visible = games.slice(0, visibleCount);
+  const hasMore = visibleCount < games.length;
 
   const goTo = (slug: string) => {
     // `heroIndex` indexes the featured list, not the full catalog.
@@ -136,8 +135,13 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
 
       {/* All games */}
       <section className="mt-10">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Discover</h2>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-white">Discover</h2>
+            <p className="mt-1 text-sm text-gray-500">
+              Showing {visible.length} of {games.length} games
+            </p>
+          </div>
           <button
             onClick={onBrowse}
             className="rounded px-3 py-1.5 text-sm font-semibold text-sky-400 transition-colors hover:bg-white/5 hover:text-sky-300"
@@ -150,24 +154,18 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             <GameCard key={g.slug} game={g} onOpen={onOpenGame} />
           ))}
         </div>
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <button
-            onClick={() => setSlide(Math.max(0, slide - 6))}
-            disabled={!canPrev}
-            aria-label="Previous page"
-            className="rounded-full border border-white/10 p-2 text-white transition-colors hover:bg-white/5 disabled:opacity-30"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => setSlide(slide + 6)}
-            disabled={!canNext}
-            aria-label="Next page"
-            className="rounded-full border border-white/10 p-2 text-white transition-colors hover:bg-white/5 disabled:opacity-30"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        {hasMore && (
+          <div className="mt-8 flex justify-center">
+            <button
+              onClick={() =>
+                setVisibleCount((count) => Math.min(count + 18, games.length))
+              }
+              className="rounded-full border border-white/10 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300"
+            >
+              Show more games
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );
