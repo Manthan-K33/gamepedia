@@ -236,6 +236,7 @@ function suspicious(row, next) {
   }
 
   const now = new Date().toISOString();
+  const recordedDate = now.slice(0, 10);
   if (!DRY_RUN) {
     for (const update of applied) {
       update.row.price = update.value.price;
@@ -253,11 +254,23 @@ function suspicious(row, next) {
     ];
     for (const update of applied) {
       const { price, regular_price, on_sale } = update.value;
+      const gameId = gameBySlug.get(update.slug)?.id;
       lines.push(
         `UPDATE game_prices SET price = ${price}, regular_price = ${regular_price}, on_sale = ${
           on_sale ? 1 : 0
         }, currency = 'USD', updated_at = '${now}' WHERE id = '${update.row.id}';`
       );
+      if (gameId) {
+        lines.push(
+          `INSERT INTO price_history (game_id, platform_id, price, regular_price, currency, on_sale, recorded_at) ` +
+            `VALUES ('${gameId}', ${update.row.platform_id}, ${price}, ${regular_price}, 'USD', ${
+              on_sale ? 1 : 0
+            }, '${recordedDate}') ` +
+            `ON CONFLICT (game_id, platform_id, recorded_at) DO UPDATE SET ` +
+            `price = excluded.price, regular_price = excluded.regular_price, ` +
+            `on_sale = excluded.on_sale, currency = excluded.currency;`
+        );
+      }
     }
     lines.push(
       `INSERT INTO catalog_meta (key, value) VALUES ('prices_updated_at', '${now}') ON CONFLICT (key) DO UPDATE SET value = excluded.value;`

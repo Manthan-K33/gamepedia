@@ -55,7 +55,7 @@ function gameJsonLd(game) {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
     name: game.title,
-    url: absolute(`${gamePath(game.slug)}/`),
+    url: absolute(gamePath(game.slug)),
     applicationCategory: 'Game',
     genre: game.genres ?? [],
   };
@@ -84,11 +84,39 @@ function gameJsonLd(game) {
       price: cheapest.price,
       priceCurrency: cheapest.currency || 'USD',
       availability: 'https://schema.org/InStock',
-      url: cheapest.product_url ?? cheapest.store_url ?? absolute(`${gamePath(game.slug)}/`),
+      url: cheapest.product_url ?? cheapest.store_url ?? absolute(gamePath(game.slug)),
     };
   }
 
-  return data;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { ...data, '@context': undefined },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: absolute('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Browse',
+            item: absolute('/browse'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: game.title,
+            item: absolute(gamePath(game.slug)),
+          },
+        ],
+      },
+    ],
+  };
 }
 
 function seoBlock({ title, description, path, image, noindex = false, game }) {
@@ -156,22 +184,32 @@ for (const game of games) {
   const block = seoBlock({
     title: `${game.title} — ${SITE_NAME}`,
     description,
-    path: `${gamePath(game.slug)}/`,
+    path: gamePath(game.slug),
     image: game.hero_image ?? game.box_image,
     game,
   });
-  const directory = join(dist, 'game', game.slug);
+  const directory = join(dist, 'game');
   await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, 'index.html'), renderPage(block));
+  await writeFile(join(directory, `${game.slug}.html`), renderPage(block));
 }
 
 const browseBlock = seoBlock({
   title: `Browse ${games.length} Games — ${SITE_NAME}`,
   description: `Browse ${games.length} games by genre, platform, price, and rating. Compare live store prices and find your next game.`,
-  path: '/browse/',
+  path: '/browse',
 });
-await mkdir(join(dist, 'browse'), { recursive: true });
-await writeFile(join(dist, 'browse', 'index.html'), renderPage(browseBlock));
+await writeFile(join(dist, 'browse.html'), renderPage(browseBlock));
+
+// The list itself is device-local, so this page is excluded from search and
+// the sitemap but still needs a static shell for direct /wishlist visits.
+const wishlistBlock = seoBlock({
+  title: `Your Wishlist — ${SITE_NAME}`,
+  description:
+    'Games you saved on this device, with current store prices and discounts.',
+  path: '/wishlist',
+  noindex: true,
+});
+await writeFile(join(dist, 'wishlist.html'), renderPage(wishlistBlock));
 
 const notFoundBlock = seoBlock({
   title: `Page not found — ${SITE_NAME}`,
@@ -181,14 +219,19 @@ const notFoundBlock = seoBlock({
 });
 await writeFile(join(dist, '404.html'), renderPage(notFoundBlock));
 
-// Cloudflare Pages serves directory indexes at a trailing slash and redirects
-// the extensionless path there automatically. Custom rules would loop, so the
-// generated file intentionally contains no redirect rules.
+// Pages resolves clean URLs from the flat `.html` files above. Old trailing
+// slash links are redirected to the canonical no-slash URL; there is no SPA
+// fallback, so unknown paths keep the prerendered 404.
 await writeFile(
   join(dist, '_redirects'),
-  '# No custom redirects: Cloudflare Pages resolves prerendered directory indexes.\n'
+  [
+    '/browse/ /browse 308',
+    '/wishlist/ /wishlist 308',
+    '/game/*/ /game/:splat 308',
+    '',
+  ].join('\n')
 );
 
 console.log(
-  `Prerendered ${games.length} game pages, /browse, and 404.html.`
+  `Prerendered ${games.length} game pages, /browse, /wishlist, and 404.html.`
 );

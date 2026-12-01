@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, SlidersHorizontal, X } from 'lucide-react';
-import type { Filters, Game, Platform, SortKey } from '@/lib/types';
+import type { Filters, GameSummary, Platform, SortKey } from '@/lib/types';
 import { allGenres, allTags, bestDeal } from '@/lib/games';
 import GameCard from '@/components/GameCard';
 
@@ -16,7 +16,7 @@ const DEFAULT_FILTERS: Filters = {
 };
 
 interface BrowseProps {
-  games: Game[];
+  games: GameSummary[];
   platforms: Platform[];
   filters: Filters;
   onFiltersChange: (f: Filters) => void;
@@ -181,13 +181,13 @@ export default function Browse({
       return true;
     });
 
-    const priceOf = (g: Game) => {
+    const priceOf = (g: GameSummary) => {
       const p = bestDeal(g)?.price;
       // Games with no price sort after every priced game.
       return p === null || p === undefined ? Number.POSITIVE_INFINITY : p;
     };
 
-    const relevance = (g: Game) => {
+    const relevance = (g: GameSummary) => {
       if (!q) return 0;
       const title = g.title.toLowerCase();
       let score = 0;
@@ -201,7 +201,7 @@ export default function Browse({
       return score;
     };
 
-    const byTitle = (a: Game, b: Game) => a.title.localeCompare(b.title);
+    const byTitle = (a: GameSummary, b: GameSummary) => a.title.localeCompare(b.title);
 
     switch (filters.sort) {
       case 'title-asc':

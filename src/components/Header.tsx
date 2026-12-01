@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Gamepad2, Search } from 'lucide-react';
-import type { Game } from '@/lib/types';
+import { ArrowRight, Gamepad2, Heart, Search } from 'lucide-react';
+import type { GameSummary } from '@/lib/types';
 import { formatPrice, lowestPrice } from '@/lib/games';
 import { gamePath } from '@/lib/routes';
+import { useWishlist } from '@/lib/wishlist';
 
 interface HeaderProps {
   route: string;
   onNavigate: (route: string) => void;
-  games: Game[];
+  games: GameSummary[];
   search: string;
   onSearch: (value: string) => void;
 }
@@ -18,7 +19,7 @@ const MAX_RESULTS = 6;
  * Ranks a game against the typed query. Lower is better; `null` means no match.
  * Titles win over people, people over genres, genres over tags.
  */
-function matchScore(game: Game, q: string): number | null {
+function matchScore(game: GameSummary, q: string): number | null {
   const title = game.title.toLowerCase();
   if (title === q) return 0;
   if (title.startsWith(q)) return 1;
@@ -55,6 +56,8 @@ export default function Header({
 }: HeaderProps) {
   const isBrowse = route.startsWith('/browse');
   const isHome = route === '/' || route.startsWith('/game/');
+  const isWishlist = route.startsWith('/wishlist');
+  const { count: wishlistCount } = useWishlist();
 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -68,7 +71,7 @@ export default function Header({
     if (!query) return [];
     return games
       .map((game) => ({ game, score: matchScore(game, query) }))
-      .filter((entry): entry is { game: Game; score: number } => entry.score !== null)
+      .filter((entry): entry is { game: GameSummary; score: number } => entry.score !== null)
       .sort((a, b) => a.score - b.score || a.game.title.localeCompare(b.game.title))
       .slice(0, MAX_RESULTS)
       .map((entry) => entry.game);
@@ -106,7 +109,7 @@ export default function Header({
     setActive(-1);
   };
 
-  const chooseGame = (game: Game) => {
+  const chooseGame = (game: GameSummary) => {
     setOpen(false);
     setActive(-1);
     onSearch('');
@@ -175,6 +178,24 @@ export default function Header({
               {item.label}
             </button>
           ))}
+          <button
+            onClick={() => onNavigate('/wishlist')}
+            aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
+            className={`flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold transition-colors ${
+              isWishlist ? 'text-white' : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            <Heart
+              className={`h-4 w-4 ${isWishlist ? 'text-rose-400' : ''}`}
+              fill={isWishlist ? 'currentColor' : 'none'}
+            />
+            Wishlist
+            {wishlistCount > 0 && (
+              <span className="rounded-full bg-rose-500/20 px-1.5 text-xs font-bold text-rose-300">
+                {wishlistCount}
+              </span>
+            )}
+          </button>
         </nav>
 
         <form
@@ -287,18 +308,30 @@ export default function Header({
           </div>
         </form>
 
-        <nav className="flex items-center gap-1 md:hidden">
+        <nav className="flex items-center gap-0.5 md:hidden">
           <button
             onClick={() => onNavigate('/')}
-            className={`rounded px-2 py-1.5 text-sm font-semibold ${isHome ? 'text-white' : 'text-gray-400'}`}
+            className={`rounded px-1.5 py-1.5 text-xs font-semibold sm:text-sm ${isHome ? 'text-white' : 'text-gray-400'}`}
           >
             Home
           </button>
           <button
             onClick={() => onNavigate('/browse')}
-            className={`rounded px-2 py-1.5 text-sm font-semibold ${isBrowse ? 'text-white' : 'text-gray-400'}`}
+            className={`rounded px-1.5 py-1.5 text-xs font-semibold sm:text-sm ${isBrowse ? 'text-white' : 'text-gray-400'}`}
           >
             Browse
+          </button>
+          <button
+            onClick={() => onNavigate('/wishlist')}
+            aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
+            className={`relative rounded p-1.5 ${isWishlist ? 'text-rose-400' : 'text-gray-400 hover:text-white'}`}
+          >
+            <Heart className="h-5 w-5" fill={isWishlist ? 'currentColor' : 'none'} />
+            {wishlistCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+                {wishlistCount > 99 ? '99+' : wishlistCount}
+              </span>
+            )}
           </button>
         </nav>
       </div>

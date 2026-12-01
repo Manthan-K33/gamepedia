@@ -1,48 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Heart, Star, Tag } from 'lucide-react';
-import type { Game } from '@/lib/types';
+import type { GameSummary } from '@/lib/types';
 import { bestDeal, discountPercent, formatPrice } from '@/lib/games';
 import { gamePath } from '@/lib/routes';
+import { useWishlist } from '@/lib/wishlist';
 import GameCover from '@/components/GameCover';
 
 interface GameCardProps {
-  game: Game;
+  game: GameSummary;
   onOpen: (slug: string) => void;
 }
 
 export default function GameCard({ game, onOpen }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [landscapeArt, setLandscapeArt] = useState(false);
+  const { has, toggle } = useWishlist();
 
   const cover = game.box_image ?? game.hero_image ?? '';
-  const [wishlisted, setWishlisted] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem(`wishlist-${game.slug}`) ?? 'false'
-      );
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      setWishlisted(
-        JSON.parse(localStorage.getItem(`wishlist-${game.slug}`) ?? 'false')
-      );
-    } catch {
-      setWishlisted(false);
-    }
-  }, [game.slug]);
+  const wishlisted = has(game.slug);
 
   const toggleWishlist = () => {
-    const next = !wishlisted;
-    setWishlisted(next);
-    try {
-      localStorage.setItem(`wishlist-${game.slug}`, JSON.stringify(next));
-    } catch {
-      // Storage can be unavailable (private mode); keep the in-memory state.
-    }
+    toggle(game.slug);
   };
 
   const deal = bestDeal(game);

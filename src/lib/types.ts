@@ -48,33 +48,43 @@ export interface GameWiki {
   gameplay?: string | null;
 }
 
-export interface Game {
+/**
+ * The fields every list view needs. `/api/catalog` returns this shape so the
+ * browser does not download wiki text, screenshots and trailers for 115 games
+ * before it can render the homepage.
+ */
+export interface GameSummary {
   id: string;
   slug: string;
   title: string;
   short_description: string | null;
-  about: string | null;
   developer: string | null;
   publisher: string | null;
   release_date: string | null;
   genres: string[];
   tags: string[];
-  features: string[];
   hero_image: string | null;
   box_image: string | null;
   rating: number | null;
   price_display: string | null;
   featured: boolean;
+  series: string | null;
+  metacritic_score: number | null;
+  steam_reviews_label: string | null;
+  main_story_hours: number | null;
+  completionist_hours: number | null;
+  game_prices: Price[];
+}
+
+/** The full wiki entry, fetched from `/api/game/<slug>` on a game page. */
+export interface Game extends GameSummary {
+  about: string | null;
+  features: string[];
   platforms_released: string[] | null;
   game_modes: string[] | null;
   esrb_rating: string | null;
   engine: string | null;
-  series: string | null;
-  metacritic_score: number | null;
-  steam_reviews_label: string | null;
   player_count: string | null;
-  main_story_hours: number | null;
-  completionist_hours: number | null;
   awards: string[] | null;
   trivia: string[] | null;
   steam_app_id: number | null;
@@ -86,7 +96,17 @@ export interface Game {
   wiki: GameWiki | null;
   recommendations: number | null;
   achievements: number | null;
-  game_prices: Price[];
+  price_history: PriceHistoryPoint[];
+}
+
+export interface PriceHistoryPoint {
+  platform_id: number;
+  price: number | null;
+  regular_price: number | null;
+  on_sale: boolean;
+  currency: string;
+  recorded_at: string;
+  platforms: Platform | null;
 }
 
 export interface Filters {

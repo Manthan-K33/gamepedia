@@ -69,6 +69,23 @@ CREATE TABLE IF NOT EXISTS game_prices (
 
 CREATE INDEX IF NOT EXISTS idx_prices_game     ON game_prices (game_id);
 CREATE INDEX IF NOT EXISTS idx_prices_platform ON game_prices (platform_id);
+CREATE INDEX IF NOT EXISTS idx_prices_game_platform ON game_prices (game_id, platform_id);
+
+-- One row per store per day. The sync script upserts today's row, so repeated
+-- runs do not create duplicate points.
+CREATE TABLE IF NOT EXISTS price_history (
+  game_id       TEXT NOT NULL REFERENCES games (id) ON DELETE CASCADE,
+  platform_id   INTEGER NOT NULL REFERENCES platforms (id),
+  price         REAL,
+  regular_price REAL,
+  currency      TEXT NOT NULL DEFAULT 'USD',
+  on_sale       INTEGER NOT NULL DEFAULT 0,
+  recorded_at   TEXT NOT NULL,                 -- YYYY-MM-DD
+  PRIMARY KEY (game_id, platform_id, recorded_at)
+);
+
+CREATE INDEX IF NOT EXISTS idx_history_game_date
+  ON price_history (game_id, recorded_at);
 
 CREATE TABLE IF NOT EXISTS catalog_meta (
   key   TEXT PRIMARY KEY,

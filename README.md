@@ -9,7 +9,8 @@ Pages use clean, shareable URLs and are prerendered at build time with per-game 
 descriptions, Open Graph tags, canonical URLs and Schema.org `VideoGame` data.
 
 Built with React 18 + TypeScript + Vite + Tailwind. Game data lives in Cloudflare D1
-(SQLite) and is served to the browser by a Pages Function at `/api/catalog`.
+(SQLite) and is served to the browser by two Pages Functions: `/api/catalog` for
+lightweight card summaries and `/api/game/<slug>` for the full wiki entry.
 
 ## Stack
 
@@ -17,12 +18,12 @@ Built with React 18 + TypeScript + Vite + Tailwind. Game data lives in Cloudflar
 |---|---|
 | UI | React 18, TypeScript, Tailwind CSS 3 |
 | Build | Vite 7 |
-| Data | Cloudflare D1 (`games`, `game_prices`, `platforms`) |
-| API | Pages Function `functions/api/catalog.ts` |
+| Data | Cloudflare D1 (`games`, `game_prices`, `price_history`, `platforms`) |
+| API | Pages Functions `functions/api/catalog.ts` and `functions/api/game/[slug].ts` |
 | Prices | Daily sync from Steam, Nintendo eShop and Xbox (GitHub Actions) |
 | Wiki text | Wikipedia REST + Action API (CC BY-SA) |
 | Media | Steam store CDN screenshots + HLS trailers (`hls.js`, lazy-loaded) |
-| Routing | Clean URLs (`/browse/`, `/game/:slug/`), legacy hash redirects |
+| Routing | Clean URLs (`/browse`, `/game/:slug`, `/wishlist`), legacy hash redirects |
 | SEO | Prerendered meta tags, sitemap, canonical URLs, Schema.org data |
 | Hosting | Cloudflare Pages + Pages Functions |
 
@@ -62,9 +63,11 @@ database or export step in the project.
 | `npm run db:migrate` | Apply missing migrations to remote D1 |
 | `npm run db:query` | Interactive SQL against remote D1 |
 
-The browser fetches `/api/catalog`, which the function caches for 60 seconds
-(`stale-while-revalidate=300`). Editing a row in D1 shows up within that window;
-`?cb=<timestamp>` bypasses the edge cache while testing.
+The browser fetches `/api/catalog` for list views. It returns only the fields the
+cards and filters need, and the response is cached for 120 seconds
+(`stale-while-revalidate=600`). Opening a game fetches `/api/game/<slug>` for the
+full wiki entry and 180 days of price history. Editing a row in D1 shows up within
+the cache window; `?cb=<timestamp>` bypasses the edge cache while testing.
 
 Schema changes on an existing database are applied from `db/migrations/`:
 
@@ -75,7 +78,8 @@ npm run db:migrate      # applies every migration whose column is missing
 The wiki enrichment lives in the same `games` table as JSON columns:
 `steam_app_id`, `screenshots`, `videos`, `requirements`, `languages`,
 `description_sections`, `wiki`, `recommendations`, `achievements`.
-`functions/api/catalog.ts` parses them before returning the catalog.
+`functions/api/game/[slug].ts` parses them before returning a game page; the list
+endpoint does not select them.
 
 ## Wiki content and media
 
@@ -115,7 +119,7 @@ work. Re-run `db:seed:generate` and `db:seed` afterwards to publish it.
 
 ## URLs, SEO and metadata
 
-Game pages use clean URLs (`/game/balatro/`). Old `#/game/balatro` links are
+Game pages use clean URLs (`/game/balatro`). Old `#/game/balatro` links are
 rewritten to the clean form on load, so existing bookmarks keep working.
 
 `npm run build` runs three steps:
@@ -123,20 +127,23 @@ rewritten to the clean form on load, so existing bookmarks keep working.
 1. `scripts/generate-sitemap.mjs` writes `public/sitemap.xml` with the home page,
    browse page, and every game.
 2. Vite emits the client bundle into `dist/`.
-3. `scripts/prerender-pages.mjs` writes `dist/game/<slug>/index.html`,
-   `dist/browse/index.html`, and `dist/404.html` from the built shell. Each page
-   gets its own title, description, Open Graph/Twitter tags, canonical URL and
-   Schema.org `VideoGame` JSON-LD.
+3. `scripts/prerender-pages.mjs` writes `dist/game/<slug>.html`,
+   `dist/browse.html`, `dist/wishlist.html`, and `dist/404.html` from the built
+   shell. Each page gets its own title, description, Open
+   Graph/Twitter tags, canonical URL and Schema.org JSON-LD; game pages include
+   `VideoGame` plus a `BreadcrumbList`. The wishlist shell is `noindex` because
+   its contents are stored in the browser.
 
 The client keeps the same tags in sync during navigation (`src/lib/seo.ts`), so a
 shared link and an in-app navigation show the same metadata. Cloudflare Pages
-serves the prerendered directory indexes; `public/_headers` adds security headers
+serves the prerendered flat pages at clean URLs; `public/_headers` adds security headers
 and long-lived caching for hashed assets.
 
 ## Testing and CI
 
 ```sh
-npm test          # Vitest: route parsing, price helpers, store links
+npm test          # Vitest: routes, API shaping, price helpers, price history,
+                  # recommendations, and wishlist storage
 npm run typecheck
 npm run lint
 npm run build
@@ -165,6 +172,12 @@ Migrations in `db/migrations/` are additive and applied with `npm run db:migrate
 `game_prices.updated_at` records when each store price was last verified, and the
 catalog exposes a `prices_updated_at` timestamp used by the footer and the game
 page ("Prices last checked …").
+
+`price_history` stores one point per store per day. The daily sync upserts the
+current value, and a game page graphs the last 180 days with a store selector,
+current price, lowest price and change since tracking began. The initial
+migration seeds one point for every catalog price, so charts start immediately
+and fill in as daily checks run.
 
 `game_prices.product_url` holds the direct page for that game on the store, so
 the "Visit" button on a game page opens the game itself rather than a search.
@@ -203,6 +216,19 @@ UTC. It needs two repository secrets:
 
 Without the secrets the workflow logs a notice and skips, leaving the site on the
 last applied prices. `npm run prices:apply` works locally with `wrangler login`.
+
+## Wishlist and recommendations
+
+The heart button on a card or game page saves the game to a device-local wishlist
+(`localStorage`, with automatic migration from the original one-key-per-game
+format). `/wishlist` shows the saved games and scores the catalog against them
+using shared genres, tags, studios, publishers and series. No account, email
+provider or server-side session is required, which keeps the project free and
+keyless. A future optional account layer can merge server entries through
+`mergeWishlist()` without changing the UI.
+
+Game pages also use the same scoring to rank "More like this" instead of showing
+an unranked genre match.
 
 ## Scripts
 
@@ -244,9 +270,10 @@ npm run db:seed                          # load the catalog
 ```
 
 `wrangler pages deploy` uploads `dist/` plus the `functions/` bundle. The build
-prerenders `/browse/` and every `/game/<slug>/` page, so Cloudflare Pages serves
-them as directory indexes; `public/_redirects` intentionally contains no SPA
-fallback and unknown paths get the prerendered `404.html`. For Git-based continuous
+prerenders `/browse`, `/wishlist`, and every `/game/<slug>` page as flat HTML
+files, so Cloudflare Pages serves them at clean extensionless URLs; `_redirects`
+sends old trailing-slash links to those URLs, has no SPA fallback, and unknown
+paths get the prerendered `404.html`. For Git-based continuous
 deploys, connect the repository in the Cloudflare dashboard with build command
 `npm run build` and output directory `dist`; keep the D1 binding in `wrangler.toml`.
 
@@ -261,17 +288,22 @@ Functions, with the binding declared in `wrangler.toml`.
 ```
 src/
   App.tsx              clean routing + data loading + filter state
-  components/          Header, Footer, GameCard, GameCover, GameWiki, SectionCard
-  pages/               Home, Browse, GameDetail (wiki entry)
+  components/          Header, Footer, GameCard, GameCover, GameWiki, SectionCard,
+                       PriceHistory
+  pages/               Home, Browse, GameDetail (wiki entry), Wishlist
   data/catalog.json    import snapshot, used by `vite dev` and as seed source
   lib/
     games.ts           API data access and price helpers
+    priceHistory.ts    grouping, chart projection and change calculations
+    recommendations.ts explainable similarity scoring
+    wishlist.ts        device-local wishlist state and legacy migration
     routes.ts          clean-URL parser and legacy hash redirects
-    seo.ts             per-route meta tags and VideoGame JSON-LD
+    seo.ts             per-route meta tags and JSON-LD
     site.ts            site-wide SEO constants
     types.ts           catalog types
 functions/
-  api/catalog.ts       Pages Function reading D1
+  api/catalog.ts       list API + shared D1 shaping
+  api/game/[slug].ts   full game entry and 180 days of price history
 db/
   schema.sql           D1 schema
   seed.sql             generated catalog load
@@ -303,7 +335,7 @@ public/
   empty instead of being guessed.
 - Prices are synced daily for Steam, Nintendo Switch and Xbox; Epic Games Store,
   PlayStation and GOG show the catalog snapshot and are labelled that way on each
-  game page. The API caches for 60 seconds.
+  game page. API responses cache for 120 seconds.
 - "Visit" opens the exact game page on the store. When a store does not sell the
   game (or the page is delisted), the button becomes "Search" and opens the store's
   search for that title.

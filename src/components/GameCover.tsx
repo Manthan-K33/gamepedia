@@ -14,7 +14,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react';
-import type { Game } from '@/lib/types';
+import type { GameSummary } from '@/lib/types';
 
 interface CoverStyle {
   icon: LucideIcon;
@@ -130,7 +130,7 @@ function getCoverStyle(slug: string): CoverStyle {
 }
 
 interface GameCoverProps {
-  game: Game;
+  game: Pick<GameSummary, 'slug' | 'title'>;
   variant?: 'box' | 'hero';
   className?: string;
 }

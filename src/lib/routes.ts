@@ -2,6 +2,7 @@ export type Route =
   | { name: 'home' }
   | { name: 'browse' }
   | { name: 'game'; slug: string }
+  | { name: 'wishlist' }
   | { name: 'notfound' };
 
 const GAME_PREFIX = '/game/';
@@ -17,6 +18,7 @@ export function parseRoute(pathname: string): Route {
 
   if (path === '/' || path === '') return { name: 'home' };
   if (path === '/browse') return { name: 'browse' };
+  if (path === '/wishlist') return { name: 'wishlist' };
 
   if (path.startsWith(GAME_PREFIX)) {
     const raw = path.slice(GAME_PREFIX.length);
@@ -37,11 +39,11 @@ export function gamePath(slug: string): string {
 }
 
 /**
- * Canonical game URL. Cloudflare Pages serves directory indexes at a trailing
- * slash, so SEO tags and the sitemap use this form while in-app links stay clean.
+ * Canonical game URL. In-app links, SEO tags and the sitemap all use the clean
+ * no-slash form that Cloudflare Pages resolves to the flat prerendered file.
  */
 export function gameCanonicalPath(slug: string): string {
-  return `${gamePath(slug)}/`;
+  return gamePath(slug);
 }
 
 /**

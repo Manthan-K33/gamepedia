@@ -17,8 +17,9 @@ import {
   BarChart3,
   Clock,
   Layers,
+  Heart,
 } from 'lucide-react';
-import type { Game } from '@/lib/types';
+import type { Game, GameSummary } from '@/lib/types';
 import {
   AUTO_SYNCED_STORES,
   discountPercent,
@@ -28,6 +29,8 @@ import {
   lowestPrice,
   storeHref,
 } from '@/lib/games';
+import { useWishlist } from '@/lib/wishlist';
+import PriceHistory from '@/components/PriceHistory';
 import { SectionCard } from '@/components/SectionCard';
 import {
   GameTrailer,
@@ -41,8 +44,8 @@ import {
 
 interface GameDetailProps {
   game: Game;
-  related: Game[];
-  seriesGames: Game[];
+  related: GameSummary[];
+  seriesGames: GameSummary[];
   onOpenGame: (slug: string) => void;
   onBack: () => void;
   onFilterGenre: (genre: string) => void;
@@ -248,7 +251,7 @@ function GameThumb({
   game,
   onOpen,
 }: {
-  game: Game;
+  game: GameSummary;
   onOpen: (slug: string) => void;
 }) {
   return (
@@ -307,6 +310,8 @@ export default function GameDetail({
   const mainHours = formatHours(game.main_story_hours);
   const completionHours = formatHours(game.completionist_hours);
   const progress = useScrollProgress();
+  const { has, toggle } = useWishlist();
+  const wishlisted = has(game.slug);
 
   const [pricesUpdatedAt, setPricesUpdatedAt] = useState<string | null>(null);
   useEffect(() => {
@@ -353,6 +358,8 @@ export default function GameDetail({
       list.push({ id: 'trivia', label: 'Did you know?' });
     if (game.awards && game.awards.length > 0)
       list.push({ id: 'awards', label: 'Awards' });
+    if (game.price_history.length > 0)
+      list.push({ id: 'history', label: 'Price history' });
     list.push({ id: 'pricing', label: 'Pricing' });
     return list;
   }, [game, mainHours, completionHours]);
@@ -425,28 +432,50 @@ export default function GameDetail({
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/50 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {game.title}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-300">
-            {game.rating !== null && (
-              <span className="flex items-center gap-1 font-bold text-amber-400">
-                <Star className="h-4 w-4" fill="currentColor" />
-                {Number(game.rating).toFixed(0)}
-                <span className="ml-1 font-normal text-gray-400">/ 100</span>
-              </span>
-            )}
-            <span className="flex flex-wrap items-center gap-1.5">
-              {game.genres.map((genre) => (
-                <button
-                  key={genre}
-                  onClick={() => onFilterGenre(genre)}
-                  className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-gray-200 transition-colors hover:bg-sky-400/20 hover:text-sky-100"
-                >
-                  {genre}
-                </button>
-              ))}
-            </span>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {game.title}
+              </h1>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-300">
+                {game.rating !== null && (
+                  <span className="flex items-center gap-1 font-bold text-amber-400">
+                    <Star className="h-4 w-4" fill="currentColor" />
+                    {Number(game.rating).toFixed(0)}
+                    <span className="ml-1 font-normal text-gray-400">/ 100</span>
+                  </span>
+                )}
+                <span className="flex flex-wrap items-center gap-1.5">
+                  {game.genres.map((genre) => (
+                    <button
+                      key={genre}
+                      onClick={() => onFilterGenre(genre)}
+                      className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-gray-200 transition-colors hover:bg-sky-400/20 hover:text-sky-100"
+                    >
+                      {genre}
+                    </button>
+                  ))}
+                </span>
+              </div>
+            </div>
+            <button
+              onClick={() => toggle(game.slug)}
+              aria-pressed={wishlisted}
+              aria-label={
+                wishlisted ? 'Remove from wishlist' : 'Add to wishlist'
+              }
+              className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-semibold backdrop-blur transition-colors ${
+                wishlisted
+                  ? 'border-rose-400/40 bg-rose-500/20 text-rose-200 hover:bg-rose-500/30'
+                  : 'border-white/20 bg-black/30 text-white hover:border-rose-300/50 hover:text-rose-200'
+              }`}
+            >
+              <Heart
+                className="h-4 w-4"
+                fill={wishlisted ? 'currentColor' : 'none'}
+              />
+              {wishlisted ? 'In wishlist' : 'Add to wishlist'}
+            </button>
           </div>
         </div>
       </section>
@@ -760,6 +789,10 @@ export default function GameDetail({
                 ))}
               </ul>
             </SectionCard>
+          )}
+
+          {game.price_history.length > 0 && (
+            <PriceHistory history={game.price_history} />
           )}
 
           <SectionCard id="pricing" title="Availability & pricing">

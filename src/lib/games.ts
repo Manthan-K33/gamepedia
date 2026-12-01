@@ -1,15 +1,24 @@
-import type { Game, Platform, Price } from './types';
+import type { Game, GameSummary, Platform, Price } from './types';
 
-// The catalog lives in Cloudflare D1 and is served by /api/catalog.
+// The catalog lives in Cloudflare D1 and is served by the Pages Functions:
+//   /api/catalog       summary fields for lists and search
+//   /api/game/<slug>   the full wiki entry for one game
 // `npm run db:seed` loads the checked-in snapshot into the database.
 interface Catalog {
   generated_at: string;
   prices_updated_at?: string;
-  games: Game[];
+  games: GameSummary[];
   platforms: Platform[];
 }
 
+interface GameResponse {
+  game: Game;
+  generated_at: string;
+  prices_updated_at: string;
+}
+
 let cached: Promise<Catalog> | null = null;
+const gameCache = new Map<string, Promise<Game | null>>();
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -35,8 +44,24 @@ function assertCatalog(value: unknown): asserts value is Catalog {
   }
 }
 
+function assertGame(value: unknown): asserts value is GameResponse {
+  if (!isRecord(value) || !isRecord(value.game)) {
+    throw new Error('Game API returned an invalid response.');
+  }
+  const game = value.game;
+  if (
+    typeof game.slug !== 'string' ||
+    game.slug.length === 0 ||
+    typeof game.title !== 'string' ||
+    game.title.length === 0
+  ) {
+    throw new Error('Game API returned a malformed game entry.');
+  }
+}
+
 export function clearCatalogCache(): void {
   cached = null;
+  gameCache.clear();
 }
 
 async function loadSnapshot(): Promise<Catalog> {
@@ -67,6 +92,40 @@ function catalog(): Promise<Catalog> {
     });
   }
   return cached;
+}
+
+async function fetchSnapshotGame(slug: string): Promise<Game | null> {
+  const snapshot = await loadSnapshot();
+  const game = (snapshot.games as unknown as Game[]).find(
+    (entry) => entry.slug === slug
+  );
+  return game ? normalizeGame(game) : null;
+}
+
+export async function fetchGame(slug: string): Promise<Game | null> {
+  const existing = gameCache.get(slug);
+  if (existing) return existing;
+
+  const request = (async () => {
+    try {
+      const res = await fetch(`/api/game/${encodeURIComponent(slug)}`);
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`Game API returned ${res.status}`);
+      const data: unknown = await res.json();
+      assertGame(data);
+      return normalizeGame(data.game);
+    } catch (error) {
+      // Local dev has no Functions runtime; read the checked-in snapshot.
+      if (import.meta.env.DEV) return fetchSnapshotGame(slug);
+      throw error;
+    }
+  })().catch((error) => {
+    gameCache.delete(slug);
+    throw error;
+  });
+
+  gameCache.set(slug, request);
+  return request;
 }
 
 const FALLBACK_PLATFORMS: Platform[] = [
@@ -133,33 +192,60 @@ export async function fetchPlatforms(): Promise<Platform[]> {
   return data;
 }
 
-export async function fetchGames(): Promise<Game[]> {
-  const data = (await catalog()).games;
-  if (!data) return [];
+function normalizeSeries(series: string | null | undefined): string | null {
+  // The source data used "N/A" as a placeholder; treat it as "no series".
+  return series && series.trim() && series.trim().toUpperCase() !== 'N/A'
+    ? series.trim()
+    : null;
+}
 
-  return data.map((g) => ({
-    ...g,
-    // The source data used "N/A" as a placeholder; treat it as "no series".
-    series:
-      g.series && g.series.trim() && g.series.trim().toUpperCase() !== 'N/A'
-        ? g.series.trim()
-        : null,
-    game_prices: (g.game_prices ?? []).map((p) => ({
-      ...p,
-      price: p.price !== null ? Number(p.price) : null,
-      regular_price: p.regular_price !== null ? Number(p.regular_price) : null,
-    })),
+function normalizePrices(prices: Price[] | null | undefined): Price[] {
+  return (prices ?? []).map((price) => ({
+    ...price,
+    price: price.price !== null ? Number(price.price) : null,
+    regular_price:
+      price.regular_price !== null ? Number(price.regular_price) : null,
   }));
 }
 
-export function lowestPrice(game: Game): Price | null {
+export function normalizeGameSummary(game: GameSummary): GameSummary {
+  return {
+    ...game,
+    series: normalizeSeries(game.series),
+    game_prices: normalizePrices(game.game_prices),
+  };
+}
+
+export function normalizeGame(game: Game): Game {
+  return {
+    ...game,
+    series: normalizeSeries(game.series),
+    game_prices: normalizePrices(game.game_prices),
+    price_history: Array.isArray(game.price_history)
+      ? game.price_history.map((point) => ({
+          ...point,
+          price: point.price !== null ? Number(point.price) : null,
+          regular_price:
+            point.regular_price !== null ? Number(point.regular_price) : null,
+        }))
+      : [],
+  };
+}
+
+export async function fetchGames(): Promise<GameSummary[]> {
+  const data = (await catalog()).games;
+  if (!data) return [];
+  return data.map(normalizeGameSummary);
+}
+
+export function lowestPrice(game: { game_prices: Price[] }): Price | null {
   // A price of 0 is a real listing ("Free"), not a missing price.
   const priced = game.game_prices.filter((p) => p.price !== null);
   if (priced.length === 0) return null;
   return priced.reduce((min, p) => (p.price! < min.price! ? p : min));
 }
 
-export function bestDeal(game: Game): Price | null {
+export function bestDeal(game: { game_prices: Price[] }): Price | null {
   const priced = game.game_prices.filter((p) => p.price !== null);
   if (priced.length === 0) return null;
   return priced.reduce((best, p) => {
@@ -170,11 +256,11 @@ export function bestDeal(game: Game): Price | null {
   });
 }
 
-export function allGenres(games: Game[]): string[] {
+export function allGenres(games: GameSummary[]): string[] {
   return [...new Set(games.flatMap((g) => g.genres))].sort();
 }
 
-export function allTags(games: Game[]): string[] {
+export function allTags(games: GameSummary[]): string[] {
   return [...new Set(games.flatMap((g) => g.tags))].sort();
 }
 

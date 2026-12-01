@@ -18,9 +18,9 @@ const lastmod = Number.isNaN(generated.getTime())
 
 const paths = [
   '/',
-  '/browse/',
+  '/browse',
   ...(catalog.games ?? []).map(
-    (game) => `/game/${encodeURIComponent(game.slug)}/`
+    (game) => `/game/${encodeURIComponent(game.slug)}`
   ),
 ];
 

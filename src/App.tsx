@@ -4,9 +4,16 @@ import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
 import Browse from '@/pages/Browse';
 import GameDetail from '@/pages/GameDetail';
-import type { Filters, Game, Platform } from '@/lib/types';
-import { clearCatalogCache, fetchGames, fetchPlatforms } from '@/lib/games';
+import Wishlist from '@/pages/Wishlist';
+import type { Filters, Game, GameSummary, Platform } from '@/lib/types';
+import {
+  clearCatalogCache,
+  fetchGame,
+  fetchGames,
+  fetchPlatforms,
+} from '@/lib/games';
 import { gamePath, legacyHashPath, parseRoute, type Route } from '@/lib/routes';
+import { recommendGames } from '@/lib/recommendations';
 import { applySeo, gameSeo } from '@/lib/seo';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/lib/site';
 
@@ -27,13 +34,22 @@ const DEFAULT_FILTERS: Filters = {
   sort: 'relevance',
 };
 
+interface DetailState {
+  slug: string;
+  game: Game | null;
+  loading: boolean;
+  error: string | null;
+}
+
 export default function App() {
   const [route, setRoute] = useState<Route>(initialRoute);
-  const [games, setGames] = useState<Game[]>([]);
+  const [games, setGames] = useState<GameSummary[]>([]);
   const [platforms, setPlatforms] = useState<Platform[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [detail, setDetail] = useState<DetailState | null>(null);
+  const [detailReloadKey, setDetailReloadKey] = useState(0);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
 
   useEffect(() => {
@@ -85,11 +101,50 @@ export default function App() {
     };
   }, [reloadKey]);
 
+  useEffect(() => {
+    let cancelled = false;
+    if (route.name !== 'game') {
+      setDetail(null);
+      return;
+    }
+
+    const slug = route.slug;
+    setDetail({ slug, game: null, loading: true, error: null });
+    fetchGame(slug)
+      .then((game) => {
+        if (!cancelled) {
+          setDetail({ slug, game, loading: false, error: null });
+        }
+      })
+      .catch((e) => {
+        if (!cancelled) {
+          setDetail({
+            slug,
+            game: null,
+            loading: false,
+            error:
+              e instanceof Error
+                ? e.message
+                : 'Something went wrong loading this game.',
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [route, detailReloadKey]);
+
   const retry = () => {
     clearCatalogCache();
     setError(null);
     setLoading(true);
     setReloadKey((key) => key + 1);
+  };
+
+  const retryDetail = () => {
+    setDetail(null);
+    setDetailReloadKey((key) => key + 1);
   };
 
   const navigate = (path: string) => {
@@ -147,13 +202,18 @@ export default function App() {
 
   const goBrowse = () => navigate('/browse');
 
-  const activeGame = useMemo(
+  const activeSummary = useMemo(
     () =>
       route.name === 'game'
         ? games.find((game) => game.slug === route.slug)
         : undefined,
     [route, games]
   );
+
+  const activeGame =
+    detail && route.name === 'game' && detail.slug === route.slug
+      ? detail.game
+      : null;
 
   useEffect(() => {
     if (loading) return;
@@ -168,12 +228,15 @@ export default function App() {
       return;
     }
 
-    if (route.name === 'game' && activeGame) {
-      applySeo(gameSeo(activeGame));
-      return;
-    }
-
     if (route.name === 'game') {
+      const game = activeGame ?? activeSummary;
+      if (game) {
+        applySeo(gameSeo(game));
+        return;
+      }
+      // Keep the previous metadata while the detail request is in flight; only
+      // declare "not found" once the request has actually finished.
+      if (detail?.slug === route.slug && detail.loading) return;
       applySeo({
         title: 'Game not found — GamePedia',
         description: 'This game is not in the GamePedia catalog.',
@@ -187,7 +250,18 @@ export default function App() {
       applySeo({
         title: `Browse ${games.length} Games — GamePedia`,
         description: `Browse ${games.length} games by genre, platform, price, and rating. Compare live store prices and find your next game.`,
-        path: '/browse/',
+        path: '/browse',
+      });
+      return;
+    }
+
+    if (route.name === 'wishlist') {
+      applySeo({
+        title: 'Your Wishlist — GamePedia',
+        description:
+          'Games you saved on this device, with current store prices and discounts.',
+        path: '/wishlist',
+        noindex: true,
       });
       return;
     }
@@ -207,7 +281,7 @@ export default function App() {
       description: DEFAULT_DESCRIPTION,
       path: '/',
     });
-  }, [route, activeGame, loading, error, games.length]);
+  }, [route, activeGame, activeSummary, detail, loading, error, games.length]);
 
   let content: React.ReactNode;
   if (loading) {
@@ -253,20 +327,15 @@ export default function App() {
   } else if (route.name === 'game') {
     const game = activeGame;
     if (game) {
-      const related = games
-        .filter(
-          (g) =>
-            g.slug !== game.slug &&
-            g.genres.some((gen) => game.genres.includes(gen))
-        )
-        .slice(0, 5);
-      const seriesGames = game.series
+      const seed = activeSummary ?? game;
+      const related = recommendGames(seed, games, 5);
+      const seriesGames = seed.series
         ? games
             .filter(
               (g) =>
-                g.slug !== game.slug &&
+                g.slug !== seed.slug &&
                 g.series !== null &&
-                g.series === game.series
+                g.series === seed.series
             )
             .slice(0, 5)
         : [];
@@ -282,10 +351,54 @@ export default function App() {
           onFilterPlatform={filterByPlatform}
         />
       );
+    } else if (!detail || detail.slug !== route.slug || detail.loading) {
+      content = (
+        <div
+          className="mx-auto max-w-7xl px-4 py-6 sm:px-6"
+          aria-busy="true"
+          aria-label="Loading game"
+        >
+          <div className="h-4 w-16 animate-pulse rounded bg-white/5" />
+          <div className="mt-4 h-[300px] animate-pulse rounded-xl bg-white/5 sm:h-[380px]" />
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-16 animate-pulse rounded-lg border border-white/5 bg-white/[0.03]"
+              />
+            ))}
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
+            <div className="space-y-4">
+              <div className="h-40 animate-pulse rounded-lg bg-white/5" />
+              <div className="h-64 animate-pulse rounded-lg bg-white/5" />
+            </div>
+            <div className="hidden h-96 animate-pulse rounded-lg bg-white/5 lg:block" />
+          </div>
+        </div>
+      );
+    } else if (detail.error) {
+      content = (
+        <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6">
+          <p className="text-lg font-semibold text-white">
+            We couldn't load this game
+          </p>
+          <p className="mt-2 text-sm text-gray-400">{detail.error}</p>
+          <button
+            onClick={retryDetail}
+            className="mt-6 rounded-md bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300"
+          >
+            Try again
+          </button>
+        </div>
+      );
     } else {
       content = (
         <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6">
           <p className="text-lg font-semibold text-white">Game not found</p>
+          <p className="mt-2 text-sm text-gray-400">
+            This game is not in the GamePedia catalog yet.
+          </p>
           <button
             onClick={goBrowse}
             className="mt-6 rounded-md bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300"
@@ -304,6 +417,10 @@ export default function App() {
         onFiltersChange={setFilters}
         onOpenGame={openGame}
       />
+    );
+  } else if (route.name === 'wishlist') {
+    content = (
+      <Wishlist games={games} onOpenGame={openGame} onBrowse={goBrowse} />
     );
   } else if (route.name === 'notfound') {
     content = (
@@ -343,9 +460,13 @@ export default function App() {
         route={
           route.name === 'browse'
             ? '/browse'
-            : route.name === 'notfound'
-              ? '/notfound'
-              : '/'
+            : route.name === 'wishlist'
+              ? '/wishlist'
+              : route.name === 'notfound'
+                ? '/notfound'
+                : route.name === 'game'
+                  ? gamePath(route.slug)
+                  : '/'
         }
         onNavigate={navigate}
         games={games}

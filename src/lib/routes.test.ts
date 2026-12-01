@@ -17,6 +17,11 @@ describe('parseRoute', () => {
     expect(parseRoute('/browse/')).toEqual({ name: 'browse' });
   });
 
+  it('maps the wishlist path', () => {
+    expect(parseRoute('/wishlist')).toEqual({ name: 'wishlist' });
+    expect(parseRoute('/wishlist/')).toEqual({ name: 'wishlist' });
+  });
+
   it('maps a game slug', () => {
     expect(parseRoute('/game/hades')).toEqual({ name: 'game', slug: 'hades' });
     expect(parseRoute('/game/hades/')).toEqual({ name: 'game', slug: 'hades' });
@@ -57,7 +62,7 @@ describe('gamePath', () => {
 
 describe('gameCanonicalPath', () => {
   it('matches the trailing-slash URL Cloudflare Pages serves', () => {
-    expect(gameCanonicalPath('hades')).toBe('/game/hades/');
+    expect(gameCanonicalPath('hades')).toBe('/game/hades');
   });
 });
 

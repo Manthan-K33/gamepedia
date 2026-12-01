@@ -6,7 +6,12 @@ import {
   SITE_NAME,
   SITE_URL,
 } from './site';
-import type { Game } from './types';
+import type { GameSummary } from './types';
+
+export interface SeoGame extends GameSummary {
+  about?: string | null;
+  platforms_released?: string[] | null;
+}
 
 export interface SeoInput {
   title: string;
@@ -14,7 +19,7 @@ export interface SeoInput {
   path: string;
   image?: string | null;
   noindex?: boolean;
-  game?: Game;
+  game?: SeoGame;
 }
 
 function absolute(value: string): string {
@@ -80,9 +85,9 @@ function setJsonLd(data: unknown | null): void {
   if (!existing) document.head.appendChild(script);
 }
 
-function gameJsonLd(game: Game): Record<string, unknown> {
+function gameJsonLd(game: SeoGame): Record<string, unknown> {
   const cheapest = lowestPrice(game);
-  const description = game.short_description ?? game.about ?? game.wiki?.extract;
+  const description = game.short_description ?? game.about;
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -103,7 +108,6 @@ function gameJsonLd(game: Game): Record<string, unknown> {
   if (game.platforms_released?.length) {
     data.operatingSystem = game.platforms_released.join(', ');
   }
-  if (game.wiki?.url) data.sameAs = game.wiki.url;
 
   const images = [game.hero_image, game.box_image]
     .filter((image): image is string => Boolean(image))
@@ -120,14 +124,43 @@ function gameJsonLd(game: Game): Record<string, unknown> {
     };
   }
 
-  return data;
+  const canonical = absolute(gameCanonicalPath(game.slug));
+  delete data['@context'];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      data,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: absolute('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Browse',
+            item: absolute('/browse'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: game.title,
+            item: canonical,
+          },
+        ],
+      },
+    ],
+  };
 }
 
-export function gameSeo(game: Game): SeoInput {
+export function gameSeo(game: SeoGame): SeoInput {
   const description =
     game.short_description ??
     game.about ??
-    game.wiki?.extract ??
     `Game information, screenshots, trailers, and store prices for ${game.title}.`;
 
   return {

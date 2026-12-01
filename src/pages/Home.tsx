@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Star, Info } from 'lucide-react';
-import type { Game } from '@/lib/types';
+import type { GameSummary } from '@/lib/types';
 import { formatPrice, lowestPrice } from '@/lib/games';
 import GameCard from '@/components/GameCard';
 
 interface HomeProps {
-  games: Game[];
+  games: GameSummary[];
   onOpenGame: (slug: string) => void;
   onBrowse: () => void;
 }
@@ -80,14 +80,14 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         <button
           onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
           aria-label="Previous game"
-          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70"
+          className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70 sm:block"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
         <button
           onClick={() => setHeroIndex((heroIndex + 1) % hero.length)}
           aria-label="Next game"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70"
+          className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70 sm:block"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
