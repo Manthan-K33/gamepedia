@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import catalog from '@/data/catalog.json';
 import manifest from '@/data/image-manifest.json';
-import { heroFit, heroSrcSet, imageSrcSet, isTransparentHero } from './images';
+import { boxFit, heroFit, heroSrcSet, imageSrcSet, isTransparentHero } from './images';
 
 const games = catalog.games as {
   slug: string;
@@ -63,6 +63,16 @@ describe('optimized images', () => {
     expect(heroFit('/covers/fortnite.png')).toBe('contain');
     expect(heroFit('/covers/elden-ring.hero.jpg')).toBe('cover');
     expect(heroFit(null)).toBe('cover');
+  });
+
+  it('keeps square key art and wordmarks off the poster crop', () => {
+    expect(boxFit('/covers/animal-crossing-new-horizons.jpg')).toBe('contain');
+    expect(boxFit('/covers/cyberpunk-2077.jpg')).toBe('contain');
+    expect(boxFit('/covers/grand-theft-auto-v.png')).toBe('contain');
+    expect(boxFit('/covers/fortnite.png')).toBe('logo');
+    expect(boxFit('/covers/minecraft.png')).toBe('logo');
+    expect(boxFit('/covers/hades.box.jpg')).toBe('cover');
+    expect(boxFit(null)).toBe('cover');
   });
 
   it('marks transparent logo art for a light backing', () => {

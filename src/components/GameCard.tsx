@@ -4,7 +4,7 @@ import type { GameSummary } from '@/lib/types';
 import { bestDeal, discountPercent, formatPrice } from '@/lib/games';
 import { gamePath } from '@/lib/routes';
 import { useWishlist } from '@/lib/wishlist';
-import { imageSrcSet } from '@/lib/images';
+import { boxFit, imageSrcSet } from '@/lib/images';
 import GameCover from '@/components/GameCover';
 
 interface GameCardProps {
@@ -14,10 +14,13 @@ interface GameCardProps {
 
 export default function GameCard({ game, onOpen }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
-  const [landscapeArt, setLandscapeArt] = useState(false);
+  const [wideArt, setWideArt] = useState(false);
   const { has, toggle } = useWishlist();
 
   const cover = game.box_image ?? game.hero_image ?? '';
+  const artFit = boxFit(cover);
+  const showLogo = artFit === 'logo';
+  const showContained = artFit === 'contain' || (artFit === 'cover' && wideArt);
   const wishlisted = has(game.slug);
 
   const deal = bestDeal(game);
@@ -26,12 +29,12 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
 
   return (
     <article className="group relative overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22] transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-500/10 focus-within:border-sky-400/40">
-      <div className="relative aspect-[3/4] overflow-hidden bg-[#14141b]">
+      <div className="relative aspect-[2/3] overflow-hidden bg-[#14141b]">
         {!cover || imageFailed ? (
           <GameCover game={game} />
-        ) : landscapeArt ? (
-          // Wide logo art (Fortnite, Minecraft) is a title card, not a poster:
-          // show the whole logo on a light panel instead of cropping it.
+        ) : showLogo ? (
+          // Wide transparent wordmarks (Fortnite, Minecraft) are title cards,
+          // not posters: show the whole logo on a light panel.
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#dfe7f3] via-[#f3f6fb] to-[#c9d5e8] p-5">
             <img
               src={cover}
@@ -41,6 +44,31 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
               loading="lazy"
               decoding="async"
               className="max-h-[42%] w-[88%] object-contain drop-shadow-sm"
+              onError={() => setImageFailed(true)}
+            />
+          </div>
+        ) : showContained ? (
+          // Square key art stays whole over a blurred copy instead of being
+          // cropped down to a narrow poster.
+          <div className="h-full w-full">
+            <img
+              src={cover}
+              srcSet={imageSrcSet(cover)}
+              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-lg"
+            />
+            <img
+              src={cover}
+              srcSet={imageSrcSet(cover)}
+              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
+              alt={`${game.title} cover art`}
+              loading="lazy"
+              decoding="async"
+              className="relative h-full w-full object-contain p-2"
               onError={() => setImageFailed(true)}
             />
           </div>
@@ -55,7 +83,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
             onLoad={(event) => {
               const { naturalWidth, naturalHeight } = event.currentTarget;
               if (naturalHeight > 0 && naturalWidth / naturalHeight > 1.15) {
-                setLandscapeArt(true);
+                setWideArt(true);
               }
             }}
             onError={() => setImageFailed(true)}
@@ -94,27 +122,29 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
 
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-1 text-sm font-semibold text-white">
-            <a
-              href={gamePath(game.slug)}
-              onClick={(event) => {
-                if (
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey ||
-                  event.button !== 0
-                ) {
-                  return;
-                }
-                event.preventDefault();
-                onOpen(game.slug);
-              }}
-              className="inline-block py-0.5 transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-sky-400"
-            >
-              {game.title}
-            </a>
-          </h3>
+          <div className="min-w-0 flex-1">
+            <h3 className="line-clamp-1 text-sm font-semibold text-white">
+              <a
+                href={gamePath(game.slug)}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    event.button !== 0
+                  ) {
+                    return;
+                  }
+                  event.preventDefault();
+                  onOpen(game.slug);
+                }}
+                className="py-0.5 transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-sky-400"
+              >
+                {game.title}
+              </a>
+            </h3>
+          </div>
           {game.rating !== null && (
             <span className="flex shrink-0 items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-xs font-semibold text-amber-400">
               <Star className="h-3 w-3" fill="currentColor" />

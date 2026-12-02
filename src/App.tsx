@@ -310,7 +310,7 @@ export default function App() {
               key={index}
               className="overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22]"
             >
-              <div className="aspect-[3/4] animate-pulse bg-white/5" />
+              <div className="aspect-[2/3] animate-pulse bg-white/5" />
               <div className="space-y-2 p-3">
                 <div className="h-3 w-4/5 animate-pulse rounded bg-white/10" />
                 <div className="h-3 w-1/2 animate-pulse rounded bg-white/5" />

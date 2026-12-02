@@ -267,7 +267,7 @@ function GameThumb({
         alt={`${game.title} cover art`}
         loading="lazy"
         decoding="async"
-        className="aspect-[3/4] w-full object-contain"
+        className="aspect-[2/3] w-full object-contain"
       />
       <div className="p-2.5">
         <p className="truncate text-sm font-semibold text-white">
@@ -936,7 +936,7 @@ export default function GameDetail({
               alt={`${game.title} cover art`}
               loading="lazy"
               decoding="async"
-              className="aspect-[3/4] w-full object-contain"
+              className="aspect-[2/3] w-full object-contain"
             />
           </div>
 

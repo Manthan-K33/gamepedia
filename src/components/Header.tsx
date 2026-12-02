@@ -266,7 +266,7 @@ export default function Header({
                               src={game.box_image ?? game.hero_image ?? ''}
                               alt=""
                               loading="lazy"
-                              className="h-12 w-9 shrink-0 rounded object-cover object-center bg-white/5"
+                              className="h-12 w-8 shrink-0 rounded object-cover object-center bg-white/5"
                             />
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-sm font-semibold text-white">

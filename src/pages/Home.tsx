@@ -38,14 +38,40 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
       {/* Hero */}
       <section className="relative h-[380px] overflow-hidden rounded-xl border border-white/5 sm:h-[440px]">
         {heroArt && heroIsContained && !heroIsLogo && (
-          <img
-            src={heroArt}
-            srcSet={heroSrcSet(heroArt)}
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
-          />
+          <>
+            <img
+              src={heroArt}
+              srcSet={heroSrcSet(heroArt)}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+            />
+            <div className="absolute inset-x-0 top-0 flex h-[58%] items-center justify-center px-8 sm:hidden">
+              <img
+                src={heroArt}
+                srcSet={heroSrcSet(heroArt)}
+                sizes="100vw"
+                alt=""
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+                className="h-full w-full object-contain drop-shadow-2xl"
+              />
+            </div>
+            <div className="absolute right-0 top-0 bottom-10 hidden w-[34%] items-center justify-center p-6 sm:flex sm:p-10">
+              <img
+                src={heroArt}
+                srcSet={heroSrcSet(heroArt)}
+                sizes="(min-width: 1280px) 400px, 34vw"
+                alt=""
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+                className="h-full w-full object-contain drop-shadow-2xl"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e12]/80 via-[#0e0e12]/30 to-transparent"
+            />
+          </>
         )}
         {heroArt && heroIsLogo && (
           <>
@@ -65,22 +91,22 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             </div>
           </>
         )}
-        {heroArt && !heroIsLogo && (
+        {heroArt && !heroIsLogo && !heroIsContained && (
           <img
             src={heroArt}
             srcSet={heroSrcSet(heroArt)}
             sizes="(min-width: 1280px) 1216px, 100vw"
             alt=""
             {...({ fetchpriority: 'high' } as Record<string, string>)}
-            className={
-              heroIsContained
-                ? 'absolute inset-0 h-full w-full object-contain p-6 pb-36 sm:pb-40'
-                : 'absolute inset-0 h-full w-full object-cover object-top'
-            }
+            className="absolute inset-0 h-full w-full object-cover object-top"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+        <div
+          className={`absolute inset-x-0 bottom-0 p-6 sm:p-10 ${
+            heroIsContained && !heroIsLogo ? 'sm:max-w-[60%]' : ''
+          }`}
+        >
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
             Featured
           </span>
