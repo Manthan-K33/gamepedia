@@ -1,0 +1,3880 @@
+{
+  "/covers/among-us.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/among-us.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/among-us.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/animal-crossing-new-horizons.jpg": {
+    "width": 316,
+    "height": 316,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/animal-crossing-new-horizons-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/animal-crossing-new-horizons-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 316,
+      "height": 316,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/animal-crossing-new-horizons-316.webp",
+          "width": 316
+        }
+      ]
+    }
+  },
+  "/covers/apex-legends.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/apex-legends.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/apex-legends.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/ark-survival-evolved.box.jpg": {
+    "width": 600,
+    "height": 900,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ark-survival-evolved.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/ark-survival-evolved.box-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/opt/ark-survival-evolved.box-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/covers/baldur-s-gate-3.jpg": {
+    "width": 258,
+    "height": 387,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/baldur-s-gate-3-240.webp",
+        "width": 240
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/baldur-s-gate-3-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/baldur-s-gate-3-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/baldur-s-gate-3-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/cities-skylines.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/cities-skylines.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/cities-skylines.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/counter-strike-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/counter-strike-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/counter-strike-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/cyberpunk-2077.jpg": {
+    "width": 291,
+    "height": 342,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/cyberpunk-2077-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/cyberpunk-2077-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/cyberpunk-2077-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/cyberpunk-2077-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/cyberpunk-2077-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/dark-souls-iii.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dark-souls-iii.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dark-souls-iii.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/dead-by-daylight.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dead-by-daylight.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dead-by-daylight.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/death-stranding.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/death-stranding.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/death-stranding.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/devil-may-cry-5.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/devil-may-cry-5.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/devil-may-cry-5.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/doom-eternal.png": {
+    "width": 273,
+    "height": 365,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/doom-eternal-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/doom-eternal-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/doom-eternal-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/doom-eternal-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/doom-eternal-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/ea-sports-fc-24.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ea-sports-fc-24.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/ea-sports-fc-24.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/elden-ring.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/elden-ring.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/elden-ring.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/fall-guys.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/fall-guys.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/fall-guys.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/fortnite.png": {
+    "width": 500,
+    "height": 140,
+    "alpha": true,
+    "variants": [
+      {
+        "url": "/opt/fortnite-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/fortnite-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/opt/fortnite-600.webp",
+        "width": 600
+      }
+    ],
+    "hero": {
+      "width": 500,
+      "height": 140,
+      "alpha": true,
+      "variants": [
+        {
+          "url": "/opt/fortnite-640.webp",
+          "width": 640
+        }
+      ]
+    }
+  },
+  "/covers/forza-horizon-5.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/forza-horizon-5.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/forza-horizon-5.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/garrys-mod.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/garrys-mod.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/garrys-mod.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/ghost-of-tsushima.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ghost-of-tsushima.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/ghost-of-tsushima.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/god-of-war-ragnarok.jpg": {
+    "width": 287,
+    "height": 352,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/god-of-war-ragnarok-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/god-of-war-ragnarok-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/god-of-war-ragnarok-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/god-of-war-ragnarok-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/god-of-war-ragnarok-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/grand-theft-auto-v.png": {
+    "width": 284,
+    "height": 351,
+    "alpha": true,
+    "variants": [
+      {
+        "url": "/opt/grand-theft-auto-v-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/grand-theft-auto-v-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/grand-theft-auto-v-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/grand-theft-auto-v-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/grand-theft-auto-v-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/hades.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hades.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/hades.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/hogwarts-legacy.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hogwarts-legacy.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/hogwarts-legacy.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/hollow-knight.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hollow-knight.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/hollow-knight.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/it-takes-two.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/it-takes-two.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/it-takes-two.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/left-4-dead-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/left-4-dead-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/left-4-dead-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/minecraft.png": {
+    "width": 1024,
+    "height": 176,
+    "alpha": true,
+    "variants": [
+      {
+        "url": "/opt/minecraft-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/minecraft-360.webp",
+        "width": 360
+      },
+      {
+        "url": "/opt/minecraft-600.webp",
+        "width": 600
+      }
+    ],
+    "hero": {
+      "width": 1024,
+      "height": 176,
+      "alpha": true,
+      "variants": [
+        {
+          "url": "/opt/minecraft-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/minecraft-960.webp",
+          "width": 960
+        }
+      ]
+    }
+  },
+  "/covers/monster-hunter-world.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-world.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/monster-hunter-world.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/nba-2k24.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/nba-2k24.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/nba-2k24.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/overwatch-2.jpg": {
+    "width": 258,
+    "height": 387,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/overwatch-2-240.webp",
+        "width": 240
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/overwatch-2-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/overwatch-2-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/overwatch-2-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/persona-5-royal.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/persona-5-royal.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/persona-5-royal.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/portal-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/portal-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/portal-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/pubg-battlegrounds.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/pubg-battlegrounds.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/pubg-battlegrounds.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/red-dead-redemption-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/red-dead-redemption-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/red-dead-redemption-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/resident-evil-4-remake.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-4-remake.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/resident-evil-4-remake.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/rocket-league.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/rocket-league.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/rocket-league.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/rust.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/rust.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/rust.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/sekiro-shadows-die-twice.jpg": {
+    "width": 280,
+    "height": 350,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/sekiro-shadows-die-twice-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/sekiro-shadows-die-twice-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/sekiro-shadows-die-twice-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/sekiro-shadows-die-twice-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/sekiro-shadows-die-twice-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/civilization-vi.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/civilization-vi.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/civilization-vi.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/stardew-valley.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/stardew-valley.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/stardew-valley.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/team-fortress-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/team-fortress-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/team-fortress-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/terraria.jpg": {
+    "width": 258,
+    "height": 387,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/terraria-240.webp",
+        "width": 240
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/terraria-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/terraria-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/terraria-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/the-last-of-us-part-i.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-last-of-us-part-i.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/the-last-of-us-part-i.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/the-legend-of-zelda-tears-of-the-kingdom.jpg": {
+    "width": 268,
+    "height": 372,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-360.webp",
+        "width": 360
+      }
+    ],
+    "hero": {
+      "width": 268,
+      "height": 372,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-268.webp",
+          "width": 268
+        }
+      ]
+    }
+  },
+  "/covers/the-sims-4.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-sims-4.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/the-sims-4.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/the-witcher-3-wild-hunt.jpg": {
+    "width": 258,
+    "height": 387,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-witcher-3-wild-hunt-240.webp",
+        "width": 240
+      }
+    ],
+    "hero": {
+      "width": 1920,
+      "height": 620,
+      "alpha": false,
+      "variants": [
+        {
+          "url": "/opt/the-witcher-3-wild-hunt-640.webp",
+          "width": 640
+        },
+        {
+          "url": "/opt/the-witcher-3-wild-hunt-960.webp",
+          "width": 960
+        },
+        {
+          "url": "/opt/the-witcher-3-wild-hunt-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  },
+  "/covers/valheim.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/valheim.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/valheim.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/dark-souls-remastered.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dark-souls-remastered.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dark-souls-remastered.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/the-elder-scrolls-v-skyrim.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-elder-scrolls-v-skyrim.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/the-elder-scrolls-v-skyrim.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/fallout-new-vegas.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/fallout-new-vegas.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/fallout-new-vegas.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/mass-effect-legendary-edition.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/mass-effect-legendary-edition.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/mass-effect-legendary-edition.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/god-of-war.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/god-of-war.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/god-of-war.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/uncharted-legacy-of-thieves.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/uncharted-legacy-of-thieves.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/uncharted-legacy-of-thieves.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/marvels-spider-man-remastered.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/marvels-spider-man-remastered.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/marvels-spider-man-remastered.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/monster-hunter-rise.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-rise.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/monster-hunter-rise.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/monster-hunter-wilds.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-wilds.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/monster-hunter-wilds.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/resident-evil-village.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-village.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/resident-evil-village.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/resident-evil-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/resident-evil-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/street-fighter-6.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/street-fighter-6.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/street-fighter-6.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/tekken-8.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/tekken-8.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/tekken-8.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/persona-3-reload.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/persona-3-reload.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/persona-3-reload.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/metaphor-refantazio.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/metaphor-refantazio.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/metaphor-refantazio.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/yakuza-like-a-dragon.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/yakuza-like-a-dragon.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/yakuza-like-a-dragon.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/final-fantasy-vii-remake-intergrade.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-vii-remake-intergrade.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/final-fantasy-vii-remake-intergrade.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/nier-automata.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/nier-automata.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/nier-automata.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/dragon-quest-xi-s.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dragon-quest-xi-s.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dragon-quest-xi-s.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/ori-and-the-will-of-the-wisps.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ori-and-the-will-of-the-wisps.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/ori-and-the-will-of-the-wisps.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/assassins-creed-valhalla.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/assassins-creed-valhalla.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/assassins-creed-valhalla.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/far-cry-6.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/far-cry-6.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/far-cry-6.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/tom-clancys-rainbow-six-siege.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/tom-clancys-rainbow-six-siege.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/tom-clancys-rainbow-six-siege.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/destiny-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/destiny-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/destiny-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/warframe.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/warframe.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/warframe.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/path-of-exile.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/path-of-exile.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/path-of-exile.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/final-fantasy-xiv-online.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-xiv-online.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/final-fantasy-xiv-online.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/total-war-three-kingdoms.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/total-war-three-kingdoms.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/total-war-three-kingdoms.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/crusader-kings-iii.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/crusader-kings-iii.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/crusader-kings-iii.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/stellaris.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/stellaris.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/stellaris.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/age-of-empires-iv.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/age-of-empires-iv.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/age-of-empires-iv.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/halo-infinite.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/halo-infinite.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/halo-infinite.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/halo-the-master-chief-collection.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/halo-the-master-chief-collection.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/halo-the-master-chief-collection.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/a-way-out.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/a-way-out.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/a-way-out.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/overcooked-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/overcooked-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/overcooked-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/human-fall-flat.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/human-fall-flat.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/human-fall-flat.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/sons-of-the-forest.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/sons-of-the-forest.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/sons-of-the-forest.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/phasmophobia.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/phasmophobia.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/phasmophobia.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/lethal-company.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/lethal-company.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/lethal-company.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/helldivers-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/helldivers-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/helldivers-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/palworld.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/palworld.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/palworld.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/divinity-original-sin-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/divinity-original-sin-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/divinity-original-sin-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/final-fantasy-xvi.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-xvi.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/final-fantasy-xvi.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/horizon-forbidden-west.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/horizon-forbidden-west.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/horizon-forbidden-west.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/watch-dogs-legion.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/watch-dogs-legion.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/watch-dogs-legion.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/microsoft-flight-simulator.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/microsoft-flight-simulator.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/microsoft-flight-simulator.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/ratchet-and-clank-rift-apart.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ratchet-and-clank-rift-apart.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/ratchet-and-clank-rift-apart.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/returnal.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/returnal.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/returnal.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/days-gone.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/days-gone.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/days-gone.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/marvels-spider-man-miles-morales.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/marvels-spider-man-miles-morales.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/marvels-spider-man-miles-morales.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/shadow-of-the-tomb-raider.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/shadow-of-the-tomb-raider.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/shadow-of-the-tomb-raider.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/batman-arkham-knight.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/batman-arkham-knight.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/batman-arkham-knight.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/bioshock-infinite.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/bioshock-infinite.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/bioshock-infinite.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/dishonored-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dishonored-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dishonored-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/prey-2017.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/prey-2017.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/prey-2017.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/doom-2016.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/doom-2016.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/doom-2016.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/titanfall-2.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/titanfall-2.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/titanfall-2.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/control.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/control.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/control.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/outer-wilds.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/outer-wilds.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/outer-wilds.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/disco-elysium.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/disco-elysium.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/disco-elysium.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/celeste.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/celeste.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/celeste.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/vampire-survivors.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/vampire-survivors.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/vampire-survivors.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/factorio.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/factorio.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/factorio.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/balatro.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/balatro.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/balatro.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/cuphead.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/cuphead.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/cuphead.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/dead-cells.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dead-cells.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/dead-cells.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/slay-the-spire.box.jpg": {
+    "width": 300,
+    "height": 450,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/slay-the-spire.box-240.webp",
+        "width": 240
+      },
+      {
+        "url": "/opt/slay-the-spire.box-360.webp",
+        "width": 360
+      }
+    ]
+  },
+  "/covers/among-us.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/among-us.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/among-us.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/among-us.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/apex-legends.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/apex-legends.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/apex-legends.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/apex-legends.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/ark-survival-evolved.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ark-survival-evolved.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/ark-survival-evolved.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/ark-survival-evolved.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/cities-skylines.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/cities-skylines.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/cities-skylines.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/cities-skylines.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/counter-strike-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/counter-strike-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/counter-strike-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/counter-strike-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dark-souls-iii.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dark-souls-iii.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dark-souls-iii.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dark-souls-iii.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dead-by-daylight.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dead-by-daylight.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dead-by-daylight.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dead-by-daylight.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/death-stranding.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/death-stranding.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/death-stranding.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/death-stranding.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/devil-may-cry-5.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/devil-may-cry-5.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/devil-may-cry-5.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/devil-may-cry-5.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/ea-sports-fc-24.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ea-sports-fc-24.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/ea-sports-fc-24.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/ea-sports-fc-24.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/elden-ring.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/elden-ring.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/elden-ring.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/elden-ring.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/fall-guys.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/fall-guys.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/fall-guys.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/fall-guys.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/forza-horizon-5.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/forza-horizon-5.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/forza-horizon-5.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/forza-horizon-5.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/garrys-mod.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/garrys-mod.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/garrys-mod.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/garrys-mod.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/ghost-of-tsushima.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ghost-of-tsushima.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/ghost-of-tsushima.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/ghost-of-tsushima.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/hades.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hades.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/hades.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/hades.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/hogwarts-legacy.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hogwarts-legacy.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/hogwarts-legacy.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/hogwarts-legacy.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/hollow-knight.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/hollow-knight.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/hollow-knight.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/hollow-knight.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/it-takes-two.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/it-takes-two.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/it-takes-two.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/it-takes-two.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/left-4-dead-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/left-4-dead-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/left-4-dead-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/left-4-dead-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/monster-hunter-world.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-world.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/monster-hunter-world.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/monster-hunter-world.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/nba-2k24.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/nba-2k24.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/nba-2k24.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/nba-2k24.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/persona-5-royal.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/persona-5-royal.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/persona-5-royal.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/persona-5-royal.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/portal-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/portal-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/portal-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/portal-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/pubg-battlegrounds.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/pubg-battlegrounds.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/pubg-battlegrounds.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/pubg-battlegrounds.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/red-dead-redemption-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/red-dead-redemption-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/red-dead-redemption-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/red-dead-redemption-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/resident-evil-4-remake.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-4-remake.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/resident-evil-4-remake.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/resident-evil-4-remake.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/rocket-league.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/rocket-league.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/rocket-league.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/rocket-league.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/rust.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/rust.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/rust.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/rust.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/civilization-vi.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/civilization-vi.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/civilization-vi.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/civilization-vi.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/stardew-valley.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/stardew-valley.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/stardew-valley.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/stardew-valley.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/team-fortress-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/team-fortress-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/team-fortress-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/team-fortress-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/the-last-of-us-part-i.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-last-of-us-part-i.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/the-last-of-us-part-i.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/the-last-of-us-part-i.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/the-sims-4.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-sims-4.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/the-sims-4.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/the-sims-4.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/valheim.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/valheim.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/valheim.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/valheim.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dark-souls-remastered.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dark-souls-remastered.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dark-souls-remastered.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dark-souls-remastered.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/the-elder-scrolls-v-skyrim.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-elder-scrolls-v-skyrim.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/the-elder-scrolls-v-skyrim.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/the-elder-scrolls-v-skyrim.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/fallout-new-vegas.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/fallout-new-vegas.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/fallout-new-vegas.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/fallout-new-vegas.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/mass-effect-legendary-edition.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/mass-effect-legendary-edition.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/mass-effect-legendary-edition.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/mass-effect-legendary-edition.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/god-of-war.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/god-of-war.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/god-of-war.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/god-of-war.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/uncharted-legacy-of-thieves.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/uncharted-legacy-of-thieves.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/uncharted-legacy-of-thieves.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/uncharted-legacy-of-thieves.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/marvels-spider-man-remastered.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/marvels-spider-man-remastered.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/marvels-spider-man-remastered.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/marvels-spider-man-remastered.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/monster-hunter-rise.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-rise.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/monster-hunter-rise.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/monster-hunter-rise.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/monster-hunter-wilds.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/monster-hunter-wilds.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/monster-hunter-wilds.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/monster-hunter-wilds.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/resident-evil-village.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-village.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/resident-evil-village.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/resident-evil-village.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/resident-evil-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/resident-evil-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/resident-evil-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/resident-evil-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/street-fighter-6.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/street-fighter-6.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/street-fighter-6.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/street-fighter-6.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/tekken-8.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/tekken-8.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/tekken-8.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/tekken-8.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/persona-3-reload.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/persona-3-reload.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/persona-3-reload.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/persona-3-reload.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/metaphor-refantazio.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/metaphor-refantazio.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/metaphor-refantazio.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/metaphor-refantazio.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/yakuza-like-a-dragon.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/yakuza-like-a-dragon.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/yakuza-like-a-dragon.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/yakuza-like-a-dragon.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/final-fantasy-vii-remake-intergrade.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-vii-remake-intergrade.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/final-fantasy-vii-remake-intergrade.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/final-fantasy-vii-remake-intergrade.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/nier-automata.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/nier-automata.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/nier-automata.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/nier-automata.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dragon-quest-xi-s.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dragon-quest-xi-s.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dragon-quest-xi-s.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dragon-quest-xi-s.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/ori-and-the-will-of-the-wisps.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ori-and-the-will-of-the-wisps.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/ori-and-the-will-of-the-wisps.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/ori-and-the-will-of-the-wisps.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/assassins-creed-valhalla.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/assassins-creed-valhalla.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/assassins-creed-valhalla.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/assassins-creed-valhalla.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/far-cry-6.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/far-cry-6.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/far-cry-6.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/far-cry-6.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/tom-clancys-rainbow-six-siege.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/tom-clancys-rainbow-six-siege.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/tom-clancys-rainbow-six-siege.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/tom-clancys-rainbow-six-siege.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/destiny-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/destiny-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/destiny-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/destiny-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/warframe.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/warframe.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/warframe.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/warframe.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/path-of-exile.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/path-of-exile.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/path-of-exile.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/path-of-exile.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/final-fantasy-xiv-online.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-xiv-online.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/final-fantasy-xiv-online.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/final-fantasy-xiv-online.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/total-war-three-kingdoms.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/total-war-three-kingdoms.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/total-war-three-kingdoms.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/total-war-three-kingdoms.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/crusader-kings-iii.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/crusader-kings-iii.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/crusader-kings-iii.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/crusader-kings-iii.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/stellaris.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/stellaris.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/stellaris.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/stellaris.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/age-of-empires-iv.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/age-of-empires-iv.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/age-of-empires-iv.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/age-of-empires-iv.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/halo-infinite.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/halo-infinite.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/halo-infinite.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/halo-infinite.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/halo-the-master-chief-collection.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/halo-the-master-chief-collection.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/halo-the-master-chief-collection.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/halo-the-master-chief-collection.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/a-way-out.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/a-way-out.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/a-way-out.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/a-way-out.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/overcooked-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/overcooked-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/overcooked-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/overcooked-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/human-fall-flat.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/human-fall-flat.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/human-fall-flat.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/human-fall-flat.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/sons-of-the-forest.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/sons-of-the-forest.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/sons-of-the-forest.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/sons-of-the-forest.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/phasmophobia.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/phasmophobia.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/phasmophobia.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/phasmophobia.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/lethal-company.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/lethal-company.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/lethal-company.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/lethal-company.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/helldivers-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/helldivers-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/helldivers-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/helldivers-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/palworld.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/palworld.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/palworld.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/palworld.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/divinity-original-sin-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/divinity-original-sin-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/divinity-original-sin-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/divinity-original-sin-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/final-fantasy-xvi.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/final-fantasy-xvi.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/final-fantasy-xvi.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/final-fantasy-xvi.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/horizon-forbidden-west.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/horizon-forbidden-west.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/horizon-forbidden-west.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/horizon-forbidden-west.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/watch-dogs-legion.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/watch-dogs-legion.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/watch-dogs-legion.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/watch-dogs-legion.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/microsoft-flight-simulator.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/microsoft-flight-simulator.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/microsoft-flight-simulator.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/microsoft-flight-simulator.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/ratchet-and-clank-rift-apart.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/ratchet-and-clank-rift-apart.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/ratchet-and-clank-rift-apart.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/ratchet-and-clank-rift-apart.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/returnal.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/returnal.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/returnal.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/returnal.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/days-gone.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/days-gone.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/days-gone.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/days-gone.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/marvels-spider-man-miles-morales.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/marvels-spider-man-miles-morales.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/marvels-spider-man-miles-morales.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/marvels-spider-man-miles-morales.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/shadow-of-the-tomb-raider.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/shadow-of-the-tomb-raider.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/shadow-of-the-tomb-raider.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/shadow-of-the-tomb-raider.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/batman-arkham-knight.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/batman-arkham-knight.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/batman-arkham-knight.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/batman-arkham-knight.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/bioshock-infinite.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/bioshock-infinite.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/bioshock-infinite.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/bioshock-infinite.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dishonored-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dishonored-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dishonored-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dishonored-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/prey-2017.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/prey-2017.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/prey-2017.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/prey-2017.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/doom-2016.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/doom-2016.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/doom-2016.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/doom-2016.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/titanfall-2.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/titanfall-2.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/titanfall-2.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/titanfall-2.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/control.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/control.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/control.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/control.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/outer-wilds.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/outer-wilds.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/outer-wilds.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/outer-wilds.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/disco-elysium.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/disco-elysium.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/disco-elysium.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/disco-elysium.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/celeste.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/celeste.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/celeste.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/celeste.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/vampire-survivors.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/vampire-survivors.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/vampire-survivors.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/vampire-survivors.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/factorio.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/factorio.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/factorio.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/factorio.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/balatro.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/balatro.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/balatro.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/balatro.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/cuphead.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/cuphead.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/cuphead.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/cuphead.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/dead-cells.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/dead-cells.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/dead-cells.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/dead-cells.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/slay-the-spire.hero.jpg": {
+    "width": 1920,
+    "height": 620,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/slay-the-spire.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/slay-the-spire.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/slay-the-spire.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  }
+}

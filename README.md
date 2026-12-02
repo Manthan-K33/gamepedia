@@ -238,6 +238,7 @@ an unranked genre match.
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the built output locally |
 | `npm run enrich:games` | Fetch Wikipedia overviews, gameplay notes and Steam media |
+| `npm run images:optimize` | Regenerate responsive WebP covers/heroes and `src/data/image-manifest.json` |
 | `npm run prices:resolve` | Re-resolve store product IDs |
 | `npm run prices:links` | Re-resolve direct store pages |
 | `npm run prices:links:apply` | Re-resolve direct store pages and push them to D1 |

@@ -153,6 +153,7 @@ export default function Header({
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <button
           onClick={() => onNavigate('/')}
+          aria-label="GamePedia home"
           className="flex shrink-0 items-center gap-2 text-white"
         >
           <Gamepad2 className="h-7 w-7 text-sky-400" strokeWidth={2.2} />
@@ -311,20 +312,20 @@ export default function Header({
         <nav className="flex items-center gap-0.5 md:hidden">
           <button
             onClick={() => onNavigate('/')}
-            className={`rounded px-1.5 py-1.5 text-xs font-semibold sm:text-sm ${isHome ? 'text-white' : 'text-gray-400'}`}
+            className={`min-h-11 rounded px-2 py-2.5 text-xs font-semibold sm:text-sm ${isHome ? 'text-white' : 'text-gray-400'}`}
           >
             Home
           </button>
           <button
             onClick={() => onNavigate('/browse')}
-            className={`rounded px-1.5 py-1.5 text-xs font-semibold sm:text-sm ${isBrowse ? 'text-white' : 'text-gray-400'}`}
+            className={`min-h-11 rounded px-2 py-2.5 text-xs font-semibold sm:text-sm ${isBrowse ? 'text-white' : 'text-gray-400'}`}
           >
             Browse
           </button>
           <button
             onClick={() => onNavigate('/wishlist')}
             aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
-            className={`relative rounded p-1.5 ${isWishlist ? 'text-rose-400' : 'text-gray-400 hover:text-white'}`}
+            className={`relative flex min-h-11 min-w-11 items-center justify-center rounded p-2.5 ${isWishlist ? 'text-rose-400' : 'text-gray-400 hover:text-white'}`}
           >
             <Heart className="h-5 w-5" fill={isWishlist ? 'currentColor' : 'none'} />
             {wishlistCount > 0 && (

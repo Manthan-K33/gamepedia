@@ -110,7 +110,7 @@ export default function Wishlist({ games, onOpenGame, onBrowse }: WishlistProps)
               <h2 className="text-lg font-bold text-white">
                 Because you saved these
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-400">
                 Picked from shared genres, tags, and studios.
               </p>
             </div>

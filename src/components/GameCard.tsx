@@ -4,6 +4,7 @@ import type { GameSummary } from '@/lib/types';
 import { bestDeal, discountPercent, formatPrice } from '@/lib/games';
 import { gamePath } from '@/lib/routes';
 import { useWishlist } from '@/lib/wishlist';
+import { imageSrcSet } from '@/lib/images';
 import GameCover from '@/components/GameCover';
 
 interface GameCardProps {
@@ -19,27 +20,12 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
   const cover = game.box_image ?? game.hero_image ?? '';
   const wishlisted = has(game.slug);
 
-  const toggleWishlist = () => {
-    toggle(game.slug);
-  };
-
   const deal = bestDeal(game);
   const discount = deal ? discountPercent(deal) : null;
   const platformCount = game.game_prices.length;
 
   return (
-    <div
-      onClick={() => onOpen(game.slug)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onOpen(game.slug);
-        }
-      }}
-      className="group cursor-pointer overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22] transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-500/10"
-    >
+    <article className="group relative overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22] transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-500/10 focus-within:border-sky-400/40">
       <div className="relative aspect-[3/4] overflow-hidden bg-[#14141b]">
         {!cover || imageFailed ? (
           <GameCover game={game} />
@@ -49,8 +35,11 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#dfe7f3] via-[#f3f6fb] to-[#c9d5e8] p-5">
             <img
               src={cover}
+              srcSet={imageSrcSet(cover)}
+              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
               alt={`${game.title} logo`}
               loading="lazy"
+              decoding="async"
               className="max-h-[42%] w-[88%] object-contain drop-shadow-sm"
               onError={() => setImageFailed(true)}
             />
@@ -58,8 +47,11 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
         ) : (
           <img
             src={cover}
+            srcSet={imageSrcSet(cover)}
+            sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
             alt={`${game.title} cover art`}
             loading="lazy"
+            decoding="async"
             onLoad={(event) => {
               const { naturalWidth, naturalHeight } = event.currentTarget;
               if (naturalHeight > 0 && naturalWidth / naturalHeight > 1.15) {
@@ -70,7 +62,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a22] via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a1a22] via-transparent to-transparent" />
         {discount !== null && (
           <span className="absolute left-2 top-2 rounded bg-emerald-400 px-1.5 py-0.5 text-xs font-bold text-emerald-950">
             -{discount}%
@@ -82,12 +74,15 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
           </span>
         )}
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleWishlist();
-          }}
-          aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute bottom-2 right-2 rounded-full p-1.5 backdrop-blur transition-colors ${
+          type="button"
+          onClick={() => toggle(game.slug)}
+          aria-label={
+            wishlisted
+              ? `Remove ${game.title} from wishlist`
+              : `Add ${game.title} to wishlist`
+          }
+          aria-pressed={wishlisted}
+          className={`absolute bottom-2 right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur transition-colors ${
             wishlisted
               ? 'bg-rose-500 text-white'
               : 'bg-black/50 text-gray-300 hover:bg-black/70 hover:text-white'
@@ -103,7 +98,6 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
             <a
               href={gamePath(game.slug)}
               onClick={(event) => {
-                event.stopPropagation();
                 if (
                   event.metaKey ||
                   event.ctrlKey ||
@@ -116,7 +110,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
                 event.preventDefault();
                 onOpen(game.slug);
               }}
-              className="inline-block py-0.5 transition-colors hover:text-sky-400"
+              className="inline-block py-0.5 transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-sky-400"
             >
               {game.title}
             </a>
@@ -152,6 +146,6 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
           </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

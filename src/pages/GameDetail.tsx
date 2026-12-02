@@ -30,6 +30,7 @@ import {
   storeHref,
 } from '@/lib/games';
 import { useWishlist } from '@/lib/wishlist';
+import { heroFit, heroSrcSet, imageSrcSet, isTransparentHero } from '@/lib/images';
 import PriceHistory from '@/components/PriceHistory';
 import { SectionCard } from '@/components/SectionCard';
 import {
@@ -261,8 +262,11 @@ function GameThumb({
     >
       <img
         src={game.box_image ?? game.hero_image ?? ''}
+        srcSet={imageSrcSet(game.box_image ?? game.hero_image)}
+        sizes="(min-width: 1024px) 160px, 30vw"
         alt={`${game.title} cover art`}
         loading="lazy"
+        decoding="async"
         className="aspect-[3/4] w-full object-contain"
       />
       <div className="p-2.5">
@@ -298,6 +302,9 @@ export default function GameDetail({
   const cheapest = lowestPrice(game);
   const cheapestDiscount = cheapest ? discountPercent(cheapest) : null;
   const cheapestStore = cheapest?.platforms?.name ?? 'the store';
+  const heroArt = game.hero_image ?? '';
+  const heroIsContained = heroFit(heroArt) === 'contain';
+  const heroIsLogo = isTransparentHero(heroArt);
 
   const releaseDate = game.release_date
     ? new Date(game.release_date + 'T00:00:00').toLocaleDateString('en-US', {
@@ -406,7 +413,7 @@ export default function GameDetail({
 
       <button
         onClick={onBack}
-        className="mb-4 text-sm font-semibold text-gray-400 transition-colors hover:text-white"
+        className="-ml-2 mb-3 inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-gray-400 transition-colors hover:text-white"
       >
         &larr; Back
       </button>
@@ -414,19 +421,46 @@ export default function GameDetail({
       {/* Hero banner */}
       <section className="relative overflow-hidden rounded-xl border border-white/5">
         <div className="relative h-[300px] w-full bg-[#0b0b10] sm:h-[380px]">
-          {game.hero_image && (
+          {heroArt && heroIsContained && !heroIsLogo && (
             <img
-              src={game.hero_image}
+              src={heroArt}
+              srcSet={heroSrcSet(heroArt)}
+              sizes="(min-width: 1280px) 1216px, 100vw"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-center scale-110 opacity-30 blur-2xl"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
             />
           )}
-          {game.hero_image && (
+          {heroArt && heroIsLogo && (
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
+              />
+              <div className="absolute inset-x-0 bottom-[12rem] top-0 flex items-center justify-center px-8 pt-6 sm:px-16">
+                <img
+                  src={heroArt}
+                  srcSet={heroSrcSet(heroArt)}
+                  sizes="(min-width: 1280px) 1216px, 100vw"
+                  alt=""
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </>
+          )}
+          {heroArt && !heroIsLogo && (
             <img
-              src={game.hero_image}
-              alt={game.title}
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              src={heroArt}
+              srcSet={heroSrcSet(heroArt)}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              alt=""
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
+              className={
+                heroIsContained
+                  ? 'absolute inset-0 h-full w-full object-contain p-6 pb-24'
+                  : 'absolute inset-0 h-full w-full object-cover object-center'
+              }
             />
           )}
         </div>
@@ -450,7 +484,7 @@ export default function GameDetail({
                     <button
                       key={genre}
                       onClick={() => onFilterGenre(genre)}
-                      className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-gray-200 transition-colors hover:bg-sky-400/20 hover:text-sky-100"
+                      className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-gray-200 transition-colors hover:bg-sky-400/20 hover:text-sky-100"
                     >
                       {genre}
                     </button>
@@ -461,9 +495,6 @@ export default function GameDetail({
             <button
               onClick={() => toggle(game.slug)}
               aria-pressed={wishlisted}
-              aria-label={
-                wishlisted ? 'Remove from wishlist' : 'Add to wishlist'
-              }
               className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-semibold backdrop-blur transition-colors ${
                 wishlisted
                   ? 'border-rose-400/40 bg-rose-500/20 text-rose-200 hover:bg-rose-500/30'
@@ -566,8 +597,8 @@ export default function GameDetail({
             rel="noopener noreferrer"
             aria-label={
               cheapest.product_url
-                ? `Buy ${game.title} on ${cheapestStore}`
-                : `Search ${cheapestStore} for ${game.title}`
+                ? `Go to store: ${cheapestStore} for ${game.title}`
+                : `Search store: ${cheapestStore} for ${game.title}`
             }
             className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-emerald-400 px-4 py-2 text-sm font-bold text-emerald-950 transition-colors hover:bg-emerald-300"
           >
@@ -900,7 +931,11 @@ export default function GameDetail({
           <div className="overflow-hidden rounded-lg border border-white/5 bg-[#1a1a22]">
             <img
               src={game.box_image ?? game.hero_image ?? ''}
+              srcSet={imageSrcSet(game.box_image ?? game.hero_image)}
+              sizes="(min-width: 1024px) 320px, 50vw"
               alt={`${game.title} cover art`}
+              loading="lazy"
+              decoding="async"
               className="aspect-[3/4] w-full object-contain"
             />
           </div>

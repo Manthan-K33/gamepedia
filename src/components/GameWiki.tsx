@@ -21,6 +21,7 @@ import type {
   Screenshot,
 } from '@/lib/types';
 import { SectionCard } from '@/components/SectionCard';
+import { useModalFocus } from '@/lib/useModalFocus';
 
 function RichText({ text }: { text: string }) {
   const blocks = text.split(/\n{2,}/).filter((block) => block.trim());
@@ -61,11 +62,19 @@ export function ScreenshotGallery({
   shots: Screenshot[];
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useModalFocus(
+    openIndex !== null,
+    dialogRef,
+    () => setOpenIndex(null),
+    closeRef
+  );
 
   useEffect(() => {
     if (openIndex === null) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpenIndex(null);
       if (event.key === 'ArrowRight') {
         setOpenIndex((current) =>
           current === null ? current : (current + 1) % shots.length
@@ -78,12 +87,7 @@ export function ScreenshotGallery({
       }
     };
     document.addEventListener('keydown', onKey);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previousOverflow;
-    };
+    return () => document.removeEventListener('keydown', onKey);
   }, [openIndex, shots.length]);
 
   const visible = shots.slice(0, 6);
@@ -123,17 +127,20 @@ export function ScreenshotGallery({
 
       {current && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={`${title} screenshots`}
+          tabIndex={-1}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
           onClick={() => setOpenIndex(null)}
         >
           <button
+            ref={closeRef}
             type="button"
             onClick={() => setOpenIndex(null)}
             aria-label="Close screenshots"
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+            className="absolute right-4 top-4 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
           >
             <X className="h-5 w-5" />
           </button>
@@ -146,7 +153,7 @@ export function ScreenshotGallery({
               );
             }}
             aria-label="Previous screenshot"
-            className="absolute left-2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:left-6"
+            className="absolute left-2 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -172,7 +179,7 @@ export function ScreenshotGallery({
               );
             }}
             aria-label="Next screenshot"
-            className="absolute right-2 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:right-6"
+            className="absolute right-2 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -263,7 +270,6 @@ export function GameTrailer({
         <button
           type="button"
           onClick={() => setActive(true)}
-          aria-label={`Play the ${video.name} trailer for ${title}`}
           className="group relative mt-4 block w-full overflow-hidden rounded-lg border border-white/5 bg-black"
         >
           {video.poster && (
@@ -282,6 +288,7 @@ export function GameTrailer({
           </span>
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-left">
             <span className="block text-sm font-semibold text-white">
+              <span className="sr-only">Play </span>
               {video.name}
             </span>
             <span className="block text-xs text-gray-300">
@@ -405,7 +412,7 @@ export function GameplayCard({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
         )}
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">
+      <p className="mt-3 text-[11px] text-gray-400">
         Description from the Steam store page.
       </p>
     </SectionCard>
@@ -447,7 +454,7 @@ export function WikiGameplayCard({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
         )}
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">
+      <p className="mt-3 text-[11px] text-gray-400">
         Gameplay summary from{' '}
         {url ? (
           <a
@@ -523,7 +530,7 @@ export function RequirementsCard({
           ))}
         </div>
       )}
-      <p className="mt-3 text-[11px] text-gray-500">
+      <p className="mt-3 text-[11px] text-gray-400">
         PC specifications from the Steam store page.
       </p>
     </SectionCard>
@@ -556,7 +563,7 @@ export function WikiOverviewCard({ wiki }: { wiki: GameWiki }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
         )}
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-400">
         <a
           href={wiki.url}
           target="_blank"
@@ -596,7 +603,7 @@ export function LanguagesCard({ languages }: { languages: string[] }) {
           {open ? 'Show fewer' : `+${languages.length - 8} more`}
         </button>
       )}
-      <p className="mt-2 text-[11px] text-gray-500">
+      <p className="mt-2 text-[11px] text-gray-400">
         Interface and subtitle languages listed by the store.
       </p>
     </SectionCard>

@@ -92,7 +92,7 @@ export default function PriceHistory({
               : '—'}
           </strong>
           {active.lowest !== null && (
-            <span className="ml-3 text-xs text-gray-500">
+            <span className="ml-3 text-xs text-gray-400">
               Low {money(active.lowest, currency)}
             </span>
           )}
@@ -116,7 +116,7 @@ export default function PriceHistory({
 
         {pricedCount > 1 ? (
           <div className="mt-1 w-full pb-3">
-            <div className="flex justify-between text-[10px] text-gray-500">
+            <div className="flex justify-between text-[10px] text-gray-400">
               <span>{money(chart.max, currency)}</span>
               <span>{money(chart.min, currency)}</span>
             </div>
@@ -163,7 +163,7 @@ export default function PriceHistory({
                 </circle>
               ))}
             </svg>
-            <div className="flex justify-between text-[11px] text-gray-500">
+            <div className="flex justify-between text-[11px] text-gray-400">
               <span>{firstDate ? shortDate(firstDate) : ''}</span>
               <span>{lastDate ? shortDate(lastDate) : ''}</span>
             </div>
@@ -174,7 +174,7 @@ export default function PriceHistory({
               Tracking began{' '}
               {firstPriced ? shortDate(firstPriced.recorded_at) : 'recently'}
             </p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-gray-400">
               Not enough history for a chart yet. This store&apos;s price is
               recorded with every daily check, so the chart appears after the
               next one.

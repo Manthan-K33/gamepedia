@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Star, Info } from 'lucide-react';
 import type { GameSummary } from '@/lib/types';
 import { formatPrice, lowestPrice } from '@/lib/games';
+import { heroFit, heroSrcSet, isTransparentHero } from '@/lib/images';
 import GameCard from '@/components/GameCard';
 
 interface HomeProps {
@@ -20,6 +21,9 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
 
   const current = hero[heroIndex % hero.length];
   const currentDeal = lowestPrice(current);
+  const heroArt = current.hero_image ?? '';
+  const heroIsContained = heroFit(heroArt) === 'contain';
+  const heroIsLogo = isTransparentHero(heroArt);
   const visible = games.slice(0, visibleCount);
   const hasMore = visibleCount < games.length;
 
@@ -32,12 +36,49 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-xl border border-white/5">
-        <img
-          src={current.hero_image ?? ''}
-          alt={current.title}
-          className="h-[380px] w-full object-cover object-top sm:h-[440px]"
-        />
+      <section className="relative h-[380px] overflow-hidden rounded-xl border border-white/5 sm:h-[440px]">
+        {heroArt && heroIsContained && !heroIsLogo && (
+          <img
+            src={heroArt}
+            srcSet={heroSrcSet(heroArt)}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+          />
+        )}
+        {heroArt && heroIsLogo && (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
+            />
+            <div className="absolute inset-x-0 bottom-[15rem] top-0 flex items-center justify-center px-6 pt-6 sm:px-16 sm:pt-8">
+              <img
+                src={heroArt}
+                srcSet={heroSrcSet(heroArt)}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                alt=""
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </>
+        )}
+        {heroArt && !heroIsLogo && (
+          <img
+            src={heroArt}
+            srcSet={heroSrcSet(heroArt)}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            alt=""
+            {...({ fetchpriority: 'high' } as Record<string, string>)}
+            className={
+              heroIsContained
+                ? 'absolute inset-0 h-full w-full object-contain p-6 pb-36 sm:pb-40'
+                : 'absolute inset-0 h-full w-full object-cover object-top'
+            }
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/60 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
@@ -55,7 +96,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             )}
             {current.genres.join(' • ')}
           </p>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-400">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-300">
             {current.short_description}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -80,14 +121,14 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         <button
           onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
           aria-label="Previous game"
-          className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70 sm:block"
+          className="absolute left-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70 sm:flex"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
         <button
           onClick={() => setHeroIndex((heroIndex + 1) % hero.length)}
           aria-label="Next game"
-          className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur transition-colors hover:bg-black/70 sm:block"
+          className="absolute right-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70 sm:flex"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -115,6 +156,8 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           <button
             key={g.slug}
             onClick={() => goTo(g.slug)}
+            aria-pressed={g.slug === current.slug}
+            aria-label={`Show ${g.title} in the featured carousel`}
             className={`overflow-hidden rounded-lg border text-left transition-all ${
               g.slug === current.slug
                 ? 'border-sky-400 ring-1 ring-sky-400/50'
@@ -122,9 +165,17 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             }`}
           >
             <img
-              src={g.box_image ?? ''}
-              alt={`${g.title} cover art`}
-              className="h-20 w-full object-cover object-top"
+              src={g.hero_image ?? ''}
+              srcSet={heroSrcSet(g.hero_image)}
+              sizes="(min-width: 640px) 25vw, 45vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={
+                isTransparentHero(g.hero_image)
+                  ? 'aspect-[16/7] w-full bg-gradient-to-br from-slate-200 to-slate-500 object-contain p-2'
+                  : 'aspect-[16/7] w-full object-cover object-center'
+              }
             />
             <span className="block truncate px-2 py-1.5 text-xs font-semibold text-white">
               {g.title}
@@ -138,7 +189,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold text-white">Discover</h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-400">
               Showing {visible.length} of {games.length} games
             </p>
           </div>

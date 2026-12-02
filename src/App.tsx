@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
@@ -51,6 +51,17 @@ export default function App() {
   const [detail, setDetail] = useState<DetailState | null>(null);
   const [detailReloadKey, setDetailReloadKey] = useState(0);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const isFirstRoute = useRef(true);
+
+  // Move focus into the page on client-side navigation so keyboard and screen
+  // reader users do not stay on a control that may have unmounted.
+  useEffect(() => {
+    if (isFirstRoute.current) {
+      isFirstRoute.current = false;
+      return;
+    }
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  }, [route]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -456,6 +467,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0e0e12] font-sans text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-sky-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950"
+      >
+        Skip to content
+      </a>
       <Header
         route={
           route.name === 'browse'
@@ -473,7 +490,9 @@ export default function App() {
         search={filters.search}
         onSearch={searchChanged}
       />
-      <main className="flex-1">{content}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        {content}
+      </main>
       <Footer />
     </div>
   );

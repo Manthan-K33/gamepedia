@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, SlidersHorizontal, X } from 'lucide-react';
 import type { Filters, GameSummary, Platform, SortKey } from '@/lib/types';
 import { allGenres, allTags, bestDeal } from '@/lib/games';
+import { useModalFocus } from '@/lib/useModalFocus';
 import GameCard from '@/components/GameCard';
 
 const DEFAULT_FILTERS: Filters = {
@@ -49,11 +50,15 @@ function FilterGroup({
   defaultOpen?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const contentId = useId();
   return (
     <div className="border-b border-white/10 py-3">
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white"
+        aria-expanded={open}
+        aria-controls={contentId}
+        className="flex min-h-7 w-full items-center justify-between py-1 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white"
       >
         {title}
         {open ? (
@@ -62,7 +67,11 @@ function FilterGroup({
           <ChevronDown className="h-4 w-4" />
         )}
       </button>
-      {open && <div className="mt-3 space-y-1.5">{children}</div>}
+      {open && (
+        <div id={contentId} className="mt-3 space-y-1.5">
+          {children}
+        </div>
+      )}
     </div>
   );
 }
@@ -102,15 +111,25 @@ export default function Browse({
   onOpenGame,
 }: BrowseProps) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const filterPanelRef = useRef<HTMLElement>(null);
+  const filterCloseRef = useRef<HTMLButtonElement>(null);
 
+  useModalFocus(
+    mobileFiltersOpen,
+    filterPanelRef,
+    () => setMobileFiltersOpen(false),
+    filterCloseRef
+  );
+
+  // The sheet only exists below the desktop breakpoint; close it if the
+  // viewport grows while it is open so focus and scroll are not trapped.
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMobileFiltersOpen(false);
-      }
+    const media = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => {
+      if (media.matches) setMobileFiltersOpen(false);
     };
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, []);
 
   const genres = allGenres(games);
@@ -246,7 +265,7 @@ export default function Browse({
     return list;
   }, [games, filters]);
 
-  const sidebar = (
+  const renderSidebar = (idPrefix: string) => (
     <div>
       <FilterGroup title="Genre">
         {genres.map((gen) => (
@@ -289,13 +308,15 @@ export default function Browse({
             return (
               <button
                 key={opt.label}
+                type="button"
                 onClick={() =>
                   set({
                     freeOnly: opt.free,
                     maxPrice: opt.free ? null : opt.max,
                   })
                 }
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                aria-pressed={active}
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? 'border-sky-400 bg-sky-500/15 text-sky-300'
                     : 'border-white/10 text-gray-400 hover:border-white/25 hover:text-white'
@@ -307,24 +328,33 @@ export default function Browse({
           })}
         </div>
         <div className="pt-2">
+          <label
+            htmlFor={`${idPrefix}-price-max`}
+            className="flex items-center justify-between text-xs text-gray-400"
+          >
+            <span>Maximum price</span>
+            <span className="font-semibold text-white">
+              {filters.maxPrice === null ? 'Any' : `$${filters.maxPrice}`}
+            </span>
+          </label>
           <input
+            id={`${idPrefix}-price-max`}
             type="range"
             min={0}
             max={MAX_PRICE}
             step={5}
             value={filters.maxPrice ?? MAX_PRICE}
+            aria-valuetext={
+              filters.maxPrice === null ? 'Any price' : `$${filters.maxPrice}`
+            }
             onChange={(e) =>
               set({
                 maxPrice: Number(e.target.value) >= MAX_PRICE ? null : Number(e.target.value),
                 freeOnly: false,
               })
             }
-            className="w-full accent-sky-500"
+            className="mt-2 w-full accent-sky-500"
           />
-          <p className="text-xs text-gray-400">
-            Max:{' '}
-            {filters.maxPrice === null ? 'Any' : `$${filters.maxPrice}`}
-          </p>
         </div>
       </FilterGroup>
 
@@ -346,8 +376,10 @@ export default function Browse({
           {tags.map((tag) => (
             <button
               key={tag}
+              type="button"
               onClick={() => set({ tags: toggle(filters.tags, tag) })}
-              className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+              aria-pressed={filters.tags.includes(tag)}
+              className={`rounded-full border px-2.5 py-1.5 text-xs transition-colors ${
                 filters.tags.includes(tag)
                   ? 'border-sky-400 bg-sky-500/15 text-sky-300'
                   : 'border-white/10 text-gray-400 hover:border-white/25 hover:text-white'
@@ -374,7 +406,11 @@ export default function Browse({
         </div>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setMobileFiltersOpen((o) => !o)}
+            aria-expanded={mobileFiltersOpen}
+            aria-controls="mobile-filters"
+            aria-haspopup="dialog"
             className="flex items-center gap-2 rounded-md border border-white/10 px-3 py-2 text-sm font-semibold text-gray-300 hover:text-white lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
@@ -405,23 +441,28 @@ export default function Browse({
           {filters.genres.map((gen) => (
             <button
               key={gen}
+              type="button"
               onClick={() => set({ genres: toggle(filters.genres, gen) })}
+              aria-label={`Remove ${gen} filter`}
               className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300"
             >
-              {gen} <X className="h-3 w-3" />
+              {gen} <X className="h-3 w-3" aria-hidden="true" />
             </button>
           ))}
           {filters.platforms.map((pid) => (
             <button
               key={pid}
+              type="button"
               onClick={() => set({ platforms: toggle(filters.platforms, pid) })}
+              aria-label={`Remove ${platforms.find((p) => p.id === pid)?.name ?? 'platform'} filter`}
               className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300"
             >
               {platforms.find((p) => p.id === pid)?.name}{' '}
-              <X className="h-3 w-3" />
+              <X className="h-3 w-3" aria-hidden="true" />
             </button>
           ))}
           <button
+            type="button"
             onClick={() => onFiltersChange(DEFAULT_FILTERS)}
             className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white"
           >
@@ -431,14 +472,29 @@ export default function Browse({
       )}
 
       <div className="flex gap-6">
-        <aside className="hidden w-60 shrink-0 lg:block">{sidebar}</aside>
+        <aside className="hidden w-60 shrink-0 lg:block">
+          {renderSidebar('desktop')}
+        </aside>
 
         {mobileFiltersOpen && (
-          <aside className="fixed inset-x-0 bottom-16 top-16 z-40 overflow-y-auto bg-[#121216] p-4 lg:hidden">
-            {sidebar}
+          <aside
+            ref={filterPanelRef}
+            id="mobile-filters"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filters"
+            tabIndex={-1}
+            className="fixed inset-x-0 bottom-16 top-16 z-40 overflow-y-auto bg-[#121216] p-4 lg:hidden"
+          >
+            <h2 className="mb-2 pr-14 text-xs font-bold uppercase tracking-wider text-gray-400">
+              Filters
+            </h2>
+            {renderSidebar('mobile')}
             <button
+              ref={filterCloseRef}
+              type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="absolute top-4 right-4 rounded-full bg-white/10 p-2 hover:bg-white/20 transition-colors text-white"
+              className="absolute top-3 right-3 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
               aria-label="Close filters"
             >
               <X className="h-5 w-5" />

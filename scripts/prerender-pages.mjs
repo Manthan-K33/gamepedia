@@ -11,6 +11,9 @@ const DEFAULT_IMAGE = '/covers/cyberpunk-2077.jpg';
 const catalog = JSON.parse(
   await readFile(join(root, 'src', 'data', 'catalog.json'), 'utf8')
 );
+const imageManifest = JSON.parse(
+  await readFile(join(root, 'src', 'data', 'image-manifest.json'), 'utf8')
+);
 const games = catalog.games ?? [];
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -41,6 +44,19 @@ const truncate = (value, max = 158) => {
 };
 
 const gamePath = (slug) => `/game/${encodeURIComponent(slug)}`;
+
+function heroPreload(game) {
+  const entry = imageManifest[game.hero_image];
+  const variants = entry?.hero?.variants ?? entry?.variants;
+  if (!variants || variants.length === 0) return null;
+  const largest = variants[variants.length - 1];
+  const srcset = variants
+    .map((variant) => `${variant.url} ${variant.width}w`)
+    .join(', ');
+  return `<link rel="preload" as="image" href="${escapeHtml(
+    largest.url
+  )}" imagesrcset="${escapeHtml(srcset)}" imagesizes="100vw" type="image/webp" />`;
+}
 
 function gameJsonLd(game) {
   const priced = (game.game_prices ?? []).filter(
@@ -129,6 +145,10 @@ function seoBlock({ title, description, path, image, noindex = false, game }) {
     `<meta name="description" content="${escapeHtml(summary)}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+  ];
+  const preload = game ? heroPreload(game) : null;
+  if (preload) lines.push(preload);
+  lines.push(
     '',
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     '<meta property="og:type" content="website" />',
@@ -144,7 +164,7 @@ function seoBlock({ title, description, path, image, noindex = false, game }) {
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(summary)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
-  ];
+  );
 
   if (game) {
     const keywords = [game.title, ...(game.genres ?? []), ...(game.tags ?? [])]
