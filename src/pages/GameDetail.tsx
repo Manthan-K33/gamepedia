@@ -436,7 +436,7 @@ export default function GameDetail({
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
               />
-              <div className="relative flex h-[240px] items-center justify-center px-8 pt-4 sm:hidden">
+              <div className="relative z-10 flex h-[240px] items-center justify-center px-8 pt-4 sm:hidden">
                 <img
                   src={heroArt}
                   srcSet={heroSrcSet(heroArt)}
@@ -446,7 +446,7 @@ export default function GameDetail({
                   className="h-full w-full object-contain drop-shadow-2xl"
                 />
               </div>
-              <div className="absolute right-4 top-4 bottom-4 hidden w-[30%] items-center justify-center sm:flex lg:right-8">
+              <div className="absolute right-4 top-4 bottom-4 z-10 hidden w-[30%] items-center justify-center sm:flex lg:right-8">
                 <img
                   src={heroArt}
                   srcSet={heroSrcSet(heroArt)}
@@ -503,7 +503,7 @@ export default function GameDetail({
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[2rem] lg:text-4xl">
                 {game.title}
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-300">

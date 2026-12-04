@@ -36,7 +36,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Hero */}
-      <section className="relative h-[380px] overflow-hidden rounded-xl border border-white/5 sm:h-[440px]">
+      <section className="relative h-[380px] overflow-hidden rounded-xl border border-white/5 sm:h-[400px] lg:h-[440px]">
         {heroArt && heroIsContained && !heroIsLogo && (
           <>
             <img
@@ -57,7 +57,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
                 className="h-full w-full object-contain drop-shadow-2xl"
               />
             </div>
-            <div className="absolute right-0 top-0 bottom-10 hidden w-[34%] items-center justify-center p-6 sm:flex sm:p-10">
+            <div className="absolute right-0 top-10 bottom-10 z-10 hidden w-[36%] items-center justify-center p-6 sm:flex lg:w-[34%] lg:p-10">
               <img
                 src={heroArt}
                 srcSet={heroSrcSet(heroArt)}
@@ -103,14 +103,14 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/60 to-transparent" />
         <div
-          className={`absolute inset-x-0 bottom-0 p-6 sm:p-10 ${
-            heroIsContained && !heroIsLogo ? 'sm:max-w-[60%]' : ''
+          className={`absolute inset-x-0 bottom-0 p-6 lg:p-10 ${
+            heroIsContained && !heroIsLogo ? 'sm:max-w-[62%] lg:max-w-[60%]' : ''
           }`}
         >
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
             Featured
           </span>
-          <h1 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-[2rem] lg:text-4xl">
             {current.title}
           </h1>
           <p className="mt-2 flex items-center gap-3 text-sm text-gray-300">
@@ -144,7 +144,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           </div>
         </div>
 
-        <div className="absolute right-3 top-3 hidden items-center gap-2 sm:flex">
+        <div className="absolute right-3 top-3 z-20 hidden items-center gap-2 sm:flex">
           <button
             onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
             aria-label="Previous game"
