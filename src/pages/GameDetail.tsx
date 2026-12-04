@@ -306,6 +306,7 @@ export default function GameDetail({
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
   const heroIsPoster = heroIsContained && !heroIsLogo;
+  const heroIsWide = !heroIsContained && !heroIsLogo;
 
   const releaseDate = game.release_date
     ? new Date(game.release_date + 'T00:00:00').toLocaleDateString('en-US', {
@@ -423,7 +424,11 @@ export default function GameDetail({
       <section className="relative overflow-hidden rounded-xl border border-white/5">
         <div
           className={`relative w-full bg-[#0b0b10] ${
-            heroIsPoster ? 'sm:h-[380px]' : 'h-[300px] sm:h-[380px]'
+            heroIsPoster
+              ? 'sm:h-[380px]'
+              : heroIsWide
+                ? 'h-[300px] sm:h-auto sm:min-h-[220px] sm:aspect-[3.1/1]'
+                : 'h-[300px] sm:h-[380px]'
           }`}
         >
           {heroArt && heroIsPoster && (

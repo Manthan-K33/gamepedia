@@ -14,13 +14,10 @@ interface GameCardProps {
 
 export default function GameCard({ game, onOpen }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
-  const [wideArt, setWideArt] = useState(false);
   const { has, toggle } = useWishlist();
 
   const cover = game.box_image ?? game.hero_image ?? '';
-  const artFit = boxFit(cover);
-  const showLogo = artFit === 'logo';
-  const showContained = artFit === 'contain' || (artFit === 'cover' && wideArt);
+  const showLogo = boxFit(cover) === 'logo';
   const wishlisted = has(game.slug);
 
   const deal = bestDeal(game);
@@ -34,43 +31,24 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
           <GameCover game={game} />
         ) : showLogo ? (
           // Wide transparent wordmarks (Fortnite, Minecraft) are title cards,
-          // not posters: show the whole logo on a light panel.
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#dfe7f3] via-[#f3f6fb] to-[#c9d5e8] p-5">
-            <img
-              src={cover}
-              srcSet={imageSrcSet(cover)}
-              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
-              alt={`${game.title} logo`}
-              loading="lazy"
-              decoding="async"
-              className="max-h-[42%] w-[88%] object-contain drop-shadow-sm"
-              onError={() => setImageFailed(true)}
-            />
-          </div>
-        ) : showContained ? (
-          // Square key art stays whole over a blurred copy instead of being
-          // cropped down to a narrow poster.
-          <div className="h-full w-full">
-            <img
-              src={cover}
-              srcSet={imageSrcSet(cover)}
-              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
-              alt=""
+          // not posters: show the whole logo on a light plate over dark art.
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#12121a] p-5">
+            <div
               aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-lg"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#2b2b38_0%,#14141b_70%)]"
             />
-            <img
-              src={cover}
-              srcSet={imageSrcSet(cover)}
-              sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
-              alt={`${game.title} cover art`}
-              loading="lazy"
-              decoding="async"
-              className="relative h-full w-full object-contain p-2"
-              onError={() => setImageFailed(true)}
-            />
+            <div className="relative flex w-full items-center justify-center rounded-2xl bg-[#f4f6fa] px-4 py-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)] ring-1 ring-white/60">
+              <img
+                src={cover}
+                srcSet={imageSrcSet(cover)}
+                sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
+                alt={`${game.title} logo`}
+                loading="lazy"
+                decoding="async"
+                className="max-h-24 w-full object-contain"
+                onError={() => setImageFailed(true)}
+              />
+            </div>
           </div>
         ) : (
           <img
@@ -80,12 +58,6 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
             alt={`${game.title} cover art`}
             loading="lazy"
             decoding="async"
-            onLoad={(event) => {
-              const { naturalWidth, naturalHeight } = event.currentTarget;
-              if (naturalHeight > 0 && naturalWidth / naturalHeight > 1.15) {
-                setWideArt(true);
-              }
-            }}
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
           />

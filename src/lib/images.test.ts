@@ -65,10 +65,10 @@ describe('optimized images', () => {
     expect(heroFit(null)).toBe('cover');
   });
 
-  it('keeps square key art and wordmarks off the poster crop', () => {
-    expect(boxFit('/covers/animal-crossing-new-horizons.jpg')).toBe('contain');
-    expect(boxFit('/covers/cyberpunk-2077.jpg')).toBe('contain');
-    expect(boxFit('/covers/grand-theft-auto-v.png')).toBe('contain');
+  it('fills every card cover and keeps only wordmarks on a panel', () => {
+    expect(boxFit('/covers/animal-crossing-new-horizons.jpg')).toBe('cover');
+    expect(boxFit('/covers/cyberpunk-2077.jpg')).toBe('cover');
+    expect(boxFit('/covers/grand-theft-auto-v.png')).toBe('cover');
     expect(boxFit('/covers/fortnite.png')).toBe('logo');
     expect(boxFit('/covers/minecraft.png')).toBe('logo');
     expect(boxFit('/covers/hades.box.jpg')).toBe('cover');

@@ -63,16 +63,16 @@ export function heroFit(src?: string | null): 'cover' | 'contain' {
 }
 
 /**
- * Card covers are 2:3. Nearly every box image matches that ratio, but a few
- * are near-square key art or transparent wordmarks that should not be cropped.
+ * Card covers are 2:3. Every non-wordmark box image fills the frame edge to
+ * edge, which keeps the grid uniform. Transparent, very wide wordmarks get a
+ * title panel instead of a crop.
  */
-export function boxFit(src?: string | null): 'cover' | 'contain' | 'logo' {
+export function boxFit(src?: string | null): 'cover' | 'logo' {
   const entry = imageEntry(src);
   if (!entry || !entry.height) return 'cover';
   const ratio = entry.width / entry.height;
-  if (ratio < 0.78) return 'cover';
-  if (ratio > 0.95 && entry.alpha) return 'logo';
-  return 'contain';
+  if (entry.alpha && ratio > 1.5) return 'logo';
+  return 'cover';
 }
 
 /** Transparent logo artwork needs a light backing to stay legible. */

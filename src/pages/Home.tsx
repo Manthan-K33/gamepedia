@@ -24,6 +24,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   const heroArt = current.hero_image ?? '';
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
+  const heroIsWide = !heroIsContained && !heroIsLogo;
   const visible = games.slice(0, visibleCount);
   const hasMore = visibleCount < games.length;
 
@@ -36,7 +37,13 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Hero */}
-      <section className="relative h-[380px] overflow-hidden rounded-xl border border-white/5 sm:h-[400px] lg:h-[440px]">
+      <section
+        className={`relative overflow-hidden rounded-xl border border-white/5 ${
+          heroIsWide
+            ? 'h-[300px] sm:h-auto sm:min-h-[250px] sm:aspect-[3.1/1]'
+            : 'h-[380px] sm:h-[400px] lg:h-[440px]'
+        }`}
+      >
         {heroArt && heroIsContained && !heroIsLogo && (
           <>
             <img
@@ -103,7 +110,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/60 to-transparent" />
         <div
-          className={`absolute inset-x-0 bottom-0 p-6 lg:p-10 ${
+          className={`absolute inset-x-0 bottom-0 p-6 pb-12 sm:pb-6 lg:p-10 ${
             heroIsContained && !heroIsLogo ? 'sm:max-w-[62%] lg:max-w-[60%]' : ''
           }`}
         >
@@ -122,7 +129,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             )}
             {current.genres.join(' • ')}
           </p>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-300">
+          <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-gray-300 lg:block">
             {current.short_description}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">

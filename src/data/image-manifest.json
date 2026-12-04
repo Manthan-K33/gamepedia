@@ -135,8 +135,8 @@
     ]
   },
   "/covers/cyberpunk-2077.jpg": {
-    "width": 291,
-    "height": 342,
+    "width": 600,
+    "height": 900,
     "alpha": false,
     "variants": [
       {
@@ -146,6 +146,10 @@
       {
         "url": "/opt/cyberpunk-2077-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/cyberpunk-2077-600.webp",
+        "width": 600
       }
     ],
     "hero": {
@@ -229,8 +233,8 @@
     ]
   },
   "/covers/doom-eternal.png": {
-    "width": 273,
-    "height": 365,
+    "width": 600,
+    "height": 900,
     "alpha": false,
     "variants": [
       {
@@ -240,6 +244,10 @@
       {
         "url": "/opt/doom-eternal-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/doom-eternal-600.webp",
+        "width": 600
       }
     ],
     "hero": {
@@ -383,8 +391,8 @@
     ]
   },
   "/covers/god-of-war-ragnarok.jpg": {
-    "width": 287,
-    "height": 352,
+    "width": 600,
+    "height": 900,
     "alpha": false,
     "variants": [
       {
@@ -394,6 +402,10 @@
       {
         "url": "/opt/god-of-war-ragnarok-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/god-of-war-ragnarok-600.webp",
+        "width": 600
       }
     ],
     "hero": {
@@ -417,9 +429,9 @@
     }
   },
   "/covers/grand-theft-auto-v.png": {
-    "width": 284,
-    "height": 351,
-    "alpha": true,
+    "width": 600,
+    "height": 900,
+    "alpha": false,
     "variants": [
       {
         "url": "/opt/grand-theft-auto-v-240.webp",
@@ -428,6 +440,10 @@
       {
         "url": "/opt/grand-theft-auto-v-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/grand-theft-auto-v-600.webp",
+        "width": 600
       }
     ],
     "hero": {
@@ -725,8 +741,8 @@
     ]
   },
   "/covers/sekiro-shadows-die-twice.jpg": {
-    "width": 280,
-    "height": 350,
+    "width": 600,
+    "height": 900,
     "alpha": false,
     "variants": [
       {
@@ -736,6 +752,10 @@
       {
         "url": "/opt/sekiro-shadows-die-twice-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/sekiro-shadows-die-twice-600.webp",
+        "width": 600
       }
     ],
     "hero": {
