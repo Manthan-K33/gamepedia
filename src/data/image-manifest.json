@@ -15,8 +15,8 @@
     ]
   },
   "/covers/animal-crossing-new-horizons.jpg": {
-    "width": 316,
-    "height": 316,
+    "width": 528,
+    "height": 704,
     "alpha": false,
     "variants": [
       {
@@ -26,16 +26,20 @@
       {
         "url": "/opt/animal-crossing-new-horizons-360.webp",
         "width": 360
+      },
+      {
+        "url": "/opt/animal-crossing-new-horizons-600.webp",
+        "width": 600
       }
     ],
     "hero": {
-      "width": 316,
-      "height": 316,
+      "width": 528,
+      "height": 704,
       "alpha": false,
       "variants": [
         {
-          "url": "/opt/animal-crossing-new-horizons-316.webp",
-          "width": 316
+          "url": "/opt/animal-crossing-new-horizons-640.webp",
+          "width": 640
         }
       ]
     }
