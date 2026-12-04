@@ -305,6 +305,7 @@ export default function GameDetail({
   const heroArt = game.hero_image ?? '';
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
+  const heroIsPoster = heroIsContained && !heroIsLogo;
 
   const releaseDate = game.release_date
     ? new Date(game.release_date + 'T00:00:00').toLocaleDateString('en-US', {
@@ -420,16 +421,42 @@ export default function GameDetail({
 
       {/* Hero banner */}
       <section className="relative overflow-hidden rounded-xl border border-white/5">
-        <div className="relative h-[300px] w-full bg-[#0b0b10] sm:h-[380px]">
-          {heroArt && heroIsContained && !heroIsLogo && (
-            <img
-              src={heroArt}
-              srcSet={heroSrcSet(heroArt)}
-              sizes="(min-width: 1280px) 1216px, 100vw"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
-            />
+        <div
+          className={`relative w-full bg-[#0b0b10] ${
+            heroIsPoster ? 'sm:h-[380px]' : 'h-[300px] sm:h-[380px]'
+          }`}
+        >
+          {heroArt && heroIsPoster && (
+            <>
+              <img
+                src={heroArt}
+                srcSet={heroSrcSet(heroArt)}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
+              />
+              <div className="relative flex h-[240px] items-center justify-center px-8 pt-4 sm:hidden">
+                <img
+                  src={heroArt}
+                  srcSet={heroSrcSet(heroArt)}
+                  sizes="100vw"
+                  alt=""
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
+                  className="h-full w-full object-contain drop-shadow-2xl"
+                />
+              </div>
+              <div className="absolute right-4 top-4 bottom-4 hidden w-[30%] items-center justify-center sm:flex lg:right-8">
+                <img
+                  src={heroArt}
+                  srcSet={heroSrcSet(heroArt)}
+                  sizes="(min-width: 1280px) 360px, 30vw"
+                  alt=""
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
+                  className="h-full w-full object-contain drop-shadow-2xl"
+                />
+              </div>
+            </>
           )}
           {heroArt && heroIsLogo && (
             <>
@@ -449,23 +476,31 @@ export default function GameDetail({
               </div>
             </>
           )}
-          {heroArt && !heroIsLogo && (
+          {heroArt && !heroIsLogo && !heroIsPoster && (
             <img
               src={heroArt}
               srcSet={heroSrcSet(heroArt)}
               sizes="(min-width: 1280px) 1216px, 100vw"
               alt=""
               {...({ fetchpriority: 'high' } as Record<string, string>)}
-              className={
-                heroIsContained
-                  ? 'absolute inset-0 h-full w-full object-contain p-6 pb-24'
-                  : 'absolute inset-0 h-full w-full object-cover object-center'
-              }
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
           )}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/50 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+        {heroIsPoster && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0e0e12]/85 via-[#0e0e12]/35 to-transparent sm:block"
+          />
+        )}
+        <div
+          className={
+            heroIsPoster
+              ? 'relative p-6 sm:absolute sm:inset-x-0 sm:bottom-0 sm:max-w-[64%] sm:p-8'
+              : 'absolute inset-x-0 bottom-0 p-6 sm:p-8'
+          }
+        >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">

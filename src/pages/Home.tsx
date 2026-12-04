@@ -144,20 +144,22 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           </div>
         </div>
 
-        <button
-          onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
-          aria-label="Previous game"
-          className="absolute left-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70 sm:flex"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <button
-          onClick={() => setHeroIndex((heroIndex + 1) % hero.length)}
-          aria-label="Next game"
-          className="absolute right-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70 sm:flex"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+        <div className="absolute right-3 top-3 hidden items-center gap-2 sm:flex">
+          <button
+            onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
+            aria-label="Previous game"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={() => setHeroIndex((heroIndex + 1) % hero.length)}
+            aria-label="Next game"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
         <div className="absolute bottom-2 right-4 flex gap-1.5">
           {hero.map((g) => (
             <button
