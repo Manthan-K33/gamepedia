@@ -885,18 +885,7 @@
         "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-360.webp",
         "width": 360
       }
-    ],
-    "hero": {
-      "width": 268,
-      "height": 372,
-      "alpha": false,
-      "variants": [
-        {
-          "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-268.webp",
-          "width": 268
-        }
-      ]
-    }
+    ]
   },
   "/covers/the-sims-4.box.jpg": {
     "width": 300,
@@ -2586,6 +2575,25 @@
       },
       {
         "url": "/opt/the-last-of-us-part-i.hero-1440.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/covers/the-legend-of-zelda-tears-of-the-kingdom-hero.jpg": {
+    "width": 1920,
+    "height": 619,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/the-legend-of-zelda-tears-of-the-kingdom-hero-1440.webp",
         "width": 1440
       }
     ]

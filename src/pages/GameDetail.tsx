@@ -427,7 +427,7 @@ export default function GameDetail({
             heroIsPoster
               ? 'sm:h-[380px] lg:h-[420px]'
               : heroIsWide
-                ? 'h-[300px] sm:h-auto sm:min-h-[220px] sm:aspect-[3.1/1]'
+                ? 'h-[300px] sm:h-auto sm:min-h-[210px] sm:aspect-[3.1/1]'
                 : 'h-[300px] sm:h-[380px]'
           }`}
         >

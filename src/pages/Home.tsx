@@ -118,13 +118,13 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           className={`absolute inset-x-0 bottom-0 p-6 pb-12 lg:p-10 ${
             heroIsPoster
               ? 'sm:max-w-[62%] sm:pb-10 lg:max-w-[60%]'
-              : 'sm:pb-6'
+              : 'sm:pb-5'
           }`}
         >
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
             Featured
           </span>
-          <h1 className="mt-3 max-w-2xl text-balance text-3xl font-extrabold tracking-tight text-white sm:text-[2rem] lg:text-4xl">
+          <h1 className="mt-3 max-w-2xl text-balance text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
             {current.title}
           </h1>
           <p className="mt-2 flex items-center gap-3 text-sm text-gray-300">
@@ -139,7 +139,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-gray-300 lg:block">
             {current.short_description}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-3">
             <button
               onClick={() => onOpenGame(current.slug)}
               className="flex items-center gap-2 rounded-md bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-sky-300"
@@ -161,7 +161,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         <div
           className={`absolute right-3 top-3 z-20 hidden items-center gap-2 sm:flex ${
             heroIsPoster ? 'sm:right-[38%]' : ''
-          }`}
+          } ${heroIsWide ? 'sm:top-auto sm:bottom-8 sm:right-4' : ''}`}
         >
           <button
             onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
