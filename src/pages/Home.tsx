@@ -38,9 +38,9 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Hero */}
       <section
-        className={`relative overflow-hidden rounded-xl border border-white/5 ${
+        className={`relative w-full overflow-hidden rounded-xl border border-white/5 ${
           heroIsWide
-            ? 'h-[300px] sm:h-auto sm:min-h-[250px] sm:aspect-[3.1/1]'
+            ? 'h-[300px] sm:h-auto sm:min-h-[210px] sm:aspect-[3.1/1]'
             : 'h-[380px] sm:h-[400px] lg:h-[440px]'
         }`}
       >
