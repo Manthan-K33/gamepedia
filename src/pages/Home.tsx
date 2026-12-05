@@ -24,6 +24,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   const heroArt = current.hero_image ?? '';
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
+  const heroIsPoster = heroIsContained && !heroIsLogo;
   const heroIsWide = !heroIsContained && !heroIsLogo;
   const visible = games.slice(0, visibleCount);
   const hasMore = visibleCount < games.length;
@@ -44,7 +45,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             : 'h-[380px] sm:h-[400px] lg:h-[440px]'
         }`}
       >
-        {heroArt && heroIsContained && !heroIsLogo && (
+        {heroArt && heroIsPoster && (
           <>
             <img
               src={heroArt}
@@ -52,7 +53,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
               sizes="(min-width: 1280px) 1216px, 100vw"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl saturate-150"
             />
             <div className="absolute inset-x-0 top-0 flex h-[58%] items-center justify-center px-8 sm:hidden">
               <img
@@ -64,19 +65,23 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
                 className="h-full w-full object-contain drop-shadow-2xl"
               />
             </div>
-            <div className="absolute right-0 top-10 bottom-10 z-10 hidden w-[36%] items-center justify-center p-6 sm:flex lg:w-[34%] lg:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[4%] top-1/2 hidden h-[78%] w-[30%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,203,255,0.28)_0%,rgba(56,189,248,0.10)_45%,transparent_72%)] blur-3xl sm:block"
+            />
+            <div className="absolute inset-y-3 right-0 z-10 hidden w-[38%] items-center justify-center pl-4 sm:flex lg:inset-y-0 lg:pl-6">
               <img
                 src={heroArt}
                 srcSet={heroSrcSet(heroArt)}
-                sizes="(min-width: 1280px) 400px, 34vw"
+                sizes="(min-width: 1280px) 460px, 38vw"
                 alt=""
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
-                className="h-full w-full object-contain drop-shadow-2xl"
+                className="h-full w-full object-contain object-right drop-shadow-[0_22px_44px_rgba(0,0,0,0.6)]"
               />
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e0e12]/80 via-[#0e0e12]/30 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[74%] bg-gradient-to-r from-[#0e0e12]/95 via-[#0e0e12]/45 to-transparent"
             />
           </>
         )}
@@ -110,8 +115,10 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e12] via-black/60 to-transparent" />
         <div
-          className={`absolute inset-x-0 bottom-0 p-6 pb-12 sm:pb-6 lg:p-10 ${
-            heroIsContained && !heroIsLogo ? 'sm:max-w-[62%] lg:max-w-[60%]' : ''
+          className={`absolute inset-x-0 bottom-0 p-6 pb-12 lg:p-10 ${
+            heroIsPoster
+              ? 'sm:max-w-[62%] sm:pb-10 lg:max-w-[60%]'
+              : 'sm:pb-6'
           }`}
         >
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
@@ -151,7 +158,11 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           </div>
         </div>
 
-        <div className="absolute right-3 top-3 z-20 hidden items-center gap-2 sm:flex">
+        <div
+          className={`absolute right-3 top-3 z-20 hidden items-center gap-2 sm:flex ${
+            heroIsPoster ? 'sm:right-[38%]' : ''
+          }`}
+        >
           <button
             onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
             aria-label="Previous game"
@@ -167,7 +178,11 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
-        <div className="absolute bottom-2 right-4 flex gap-1.5">
+        <div
+          className={`absolute bottom-2 right-4 flex gap-1.5 ${
+            heroIsPoster ? 'sm:right-[38%]' : ''
+          }`}
+        >
           {hero.map((g) => (
             <button
               key={g.slug}

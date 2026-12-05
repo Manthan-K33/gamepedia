@@ -425,7 +425,7 @@ export default function GameDetail({
         <div
           className={`relative w-full bg-[#0b0b10] ${
             heroIsPoster
-              ? 'sm:h-[380px]'
+              ? 'sm:h-[380px] lg:h-[420px]'
               : heroIsWide
                 ? 'h-[300px] sm:h-auto sm:min-h-[220px] sm:aspect-[3.1/1]'
                 : 'h-[300px] sm:h-[380px]'
@@ -439,7 +439,7 @@ export default function GameDetail({
                 sizes="(min-width: 1280px) 1216px, 100vw"
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl saturate-150"
               />
               <div className="relative z-10 flex h-[240px] items-center justify-center px-8 pt-4 sm:hidden">
                 <img
@@ -451,14 +451,18 @@ export default function GameDetail({
                   className="h-full w-full object-contain drop-shadow-2xl"
                 />
               </div>
-              <div className="absolute right-4 top-4 bottom-4 z-10 hidden w-[30%] items-center justify-center sm:flex lg:right-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-[4%] top-1/2 hidden h-[78%] w-[30%] -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,203,255,0.28)_0%,rgba(56,189,248,0.10)_45%,transparent_72%)] blur-3xl sm:block"
+              />
+              <div className="absolute inset-y-3 right-0 z-10 hidden w-[34%] items-center justify-center pl-4 sm:flex lg:inset-y-0 lg:pl-6">
                 <img
                   src={heroArt}
                   srcSet={heroSrcSet(heroArt)}
-                  sizes="(min-width: 1280px) 360px, 30vw"
+                  sizes="(min-width: 1280px) 420px, 34vw"
                   alt=""
                   {...({ fetchpriority: 'high' } as Record<string, string>)}
-                  className="h-full w-full object-contain drop-shadow-2xl"
+                  className="h-full w-full object-contain object-right drop-shadow-[0_22px_44px_rgba(0,0,0,0.6)]"
                 />
               </div>
             </>
@@ -496,7 +500,7 @@ export default function GameDetail({
         {heroIsPoster && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0e0e12]/85 via-[#0e0e12]/35 to-transparent sm:block"
+            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[74%] bg-gradient-to-r from-[#0e0e12]/95 via-[#0e0e12]/45 to-transparent sm:block"
           />
         )}
         <div
