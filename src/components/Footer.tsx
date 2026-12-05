@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2 text-white">
             <Gamepad2 className="h-6 w-6 text-sky-400" />
-            <span className="font-extrabold tracking-tight">
+            <span className="font-display font-extrabold tracking-tight">
               GAME<span className="text-sky-400">PEDIA</span>
             </span>
           </div>

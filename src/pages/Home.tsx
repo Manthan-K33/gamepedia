@@ -124,7 +124,7 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
           <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
             Featured
           </span>
-          <h1 className="mt-3 max-w-2xl text-balance text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
+          <h1 className="mt-3 max-w-2xl text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
             {current.title}
           </h1>
           <p className="mt-2 flex items-center gap-3 text-sm text-gray-300">

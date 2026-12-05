@@ -157,7 +157,7 @@ export default function Header({
           className="flex shrink-0 items-center gap-2 text-white"
         >
           <Gamepad2 className="h-7 w-7 text-sky-400" strokeWidth={2.2} />
-          <span className="hidden text-lg font-extrabold tracking-tight sm:inline">
+          <span className="hidden font-display text-lg font-extrabold tracking-tight sm:inline">
             GAME<span className="text-sky-400">PEDIA</span>
           </span>
         </button>

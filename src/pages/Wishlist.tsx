@@ -58,7 +58,7 @@ export default function Wishlist({ games, onOpenGame, onBrowse }: WishlistProps)
             <Heart className="h-4 w-4" fill="currentColor" />
             Saved games
           </p>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Your wishlist
           </h1>
           <p className="mt-1 text-sm text-gray-400">

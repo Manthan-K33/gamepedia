@@ -439,7 +439,7 @@ export default function App() {
         <p className="text-xs font-bold uppercase tracking-wider text-sky-400">
           404
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-white">Page not found</h1>
+        <h1 className="mt-2 font-display text-2xl font-bold text-white">Page not found</h1>
         <p className="mt-2 text-sm text-gray-400">
           The page you&apos;re looking for doesn&apos;t exist or may have moved.
         </p>

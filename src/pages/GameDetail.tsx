@@ -512,7 +512,7 @@ export default function GameDetail({
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-[2rem] lg:text-4xl">
+              <h1 className="text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:text-[2rem] lg:text-4xl">
                 {game.title}
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-gray-300">
