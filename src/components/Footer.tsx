@@ -89,11 +89,13 @@ export default function Footer({
               An independent game wiki and price tracker. Screenshots, trailers,
               requirements, and store prices in one place.
             </p>
-            {updatedAt && (
-              <p className="mt-4 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-400">
-                Prices checked {formatSnapshotDate(updatedAt)}
-              </p>
-            )}
+            <div className="mt-4 h-6">
+              {updatedAt && (
+                <p className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-400">
+                  Prices checked {formatSnapshotDate(updatedAt)}
+                </p>
+              )}
+            </div>
           </div>
 
           <FooterColumn title="Explore">

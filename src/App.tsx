@@ -498,11 +498,13 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {content}
       </main>
-      <Footer
-        onNavigate={navigate}
-        onBrowseFilters={openWithFilters}
-        gameCount={games.length}
-      />
+      {!loading && (
+        <Footer
+          onNavigate={navigate}
+          onBrowseFilters={openWithFilters}
+          gameCount={games.length}
+        />
+      )}
     </div>
   );
 }
