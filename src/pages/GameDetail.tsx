@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -435,6 +435,19 @@ export default function GameDetail({
 
   const sectionIds = useMemo(() => sections.map((s) => s.id), [sections]);
   const activeSection = useActiveSection(sectionIds);
+  const sectionNavRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = sectionNavRef.current;
+    if (!container) return;
+    const button = container.querySelector<HTMLElement>(
+      `[data-section="${activeSection}"]`
+    );
+    if (!button) return;
+    const left =
+      button.offsetLeft - (container.clientWidth - button.offsetWidth) / 2;
+    container.scrollTo({ left, behavior: 'smooth' });
+  }, [activeSection]);
 
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
@@ -459,10 +472,14 @@ export default function GameDetail({
 
       {sections.length > 2 && (
         <nav className="sticky top-16 z-30 -mx-4 mt-6 border-y border-white/5 bg-[#0e0e12]/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
-          <div className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            ref={sectionNavRef}
+            className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {sections.map((section) => (
               <button
                 key={section.id}
+                data-section={section.id}
                 onClick={() => jumpTo(section.id)}
                 className={`shrink-0 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
                   activeSection === section.id

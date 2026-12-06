@@ -160,6 +160,7 @@ export default function PriceHistory({
     (max, point) => Math.max(max, Number(point.price)),
     0
   );
+  const flat = pricedCount > 0 && highest === active.lowest;
   // Describe the selected store's own tracking window; the number of checks
   // should match the points plotted for that store, not the whole catalog.
   const span = historySpan(active.points);
@@ -247,69 +248,125 @@ export default function PriceHistory({
         </div>
 
         {pricedCount >= 3 ? (
-          <div className="mt-1 w-full pb-3">
-            <div className="flex justify-between text-[10px] text-gray-400">
-              <span>{money(highest, currency)}</span>
-              <span>
-                {active.lowest !== null ? money(active.lowest, currency) : ''}
-              </span>
-            </div>
-            <svg
-              viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-              className="h-40 w-full"
-              role="img"
-              aria-label={`${active.platform.name} price history from ${shortDate(
-                firstPriced?.recorded_at ?? ''
-              )} to ${shortDate(
-                lastPriced?.recorded_at ?? ''
-              )}, ${pricedCount} priced checks`}
-            >
-              {[0.25, 0.5, 0.75].map((ratio) => (
+          flat ? (
+            <div className="mt-2 w-full pb-3">
+              <p className="text-xs text-gray-400">
+                Held at{' '}
+                <strong className="font-semibold text-gray-200">
+                  {money(highest, currency)}
+                </strong>{' '}
+                across {pricedCount} checks
+              </p>
+              <svg
+                viewBox={`0 0 ${WIDTH} 40`}
+                className="mt-1 h-10 w-full"
+                role="img"
+                aria-label={`${active.platform.name} price held at ${money(
+                  highest,
+                  currency
+                )} across ${pricedCount} checks from ${shortDate(
+                  firstPriced?.recorded_at ?? ''
+                )} to ${shortDate(lastPriced?.recorded_at ?? '')}`}
+              >
                 <line
-                  key={ratio}
-                  x1="0"
-                  x2={WIDTH}
-                  y1={HEIGHT * ratio}
-                  y2={HEIGHT * ratio}
-                  stroke="rgba(255,255,255,0.06)"
+                  x1="16"
+                  x2={WIDTH - 16}
+                  y1="20"
+                  y2="20"
+                  stroke="rgba(255,255,255,0.12)"
                   strokeWidth="1"
                 />
-              ))}
-              <polyline
-                points={chart!.path}
-                fill="none"
-                stroke={active.platform.color}
-                strokeWidth="2"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-              {chart!.points.map(({ x, y, point }) => (
-                <circle
-                  key={`${point.recorded_at}-${point.price}`}
-                  cx={x}
-                  cy={y}
-                  r="3"
-                  fill={active.platform.color}
-                  stroke="#0e0e12"
-                  strokeWidth="1.5"
-                >
-                  <title>
-                    {shortDate(point.recorded_at)}:{' '}
-                    {money(point.price as number, point.currency)}
-                  </title>
-                </circle>
-              ))}
-            </svg>
-            <div className="flex justify-between text-[11px] text-gray-400">
-              <span>
-                {firstPriced ? shortDate(firstPriced.recorded_at) : ''}
-              </span>
-              <span>
-                {lastPriced ? shortDate(lastPriced.recorded_at) : ''}
-              </span>
+                {chart!.points.map(({ x, point }) => (
+                  <circle
+                    key={`${point.recorded_at}-${point.price}`}
+                    cx={x}
+                    cy="20"
+                    r="3.5"
+                    fill={active.platform.color}
+                    stroke="#0e0e12"
+                    strokeWidth="1.5"
+                  >
+                    <title>
+                      {shortDate(point.recorded_at)}:{' '}
+                      {money(point.price as number, point.currency)}
+                    </title>
+                  </circle>
+                ))}
+              </svg>
+              <div className="flex justify-between text-[11px] text-gray-400">
+                <span>
+                  {firstPriced ? shortDate(firstPriced.recorded_at) : ''}
+                </span>
+                <span>
+                  {lastPriced ? shortDate(lastPriced.recorded_at) : ''}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="mt-1 w-full pb-3">
+              <div className="flex justify-between text-[10px] text-gray-400">
+                <span>{money(highest, currency)}</span>
+                <span>
+                  {active.lowest !== null ? money(active.lowest, currency) : ''}
+                </span>
+              </div>
+              <svg
+                viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+                className="h-40 w-full"
+                role="img"
+                aria-label={`${active.platform.name} price history from ${shortDate(
+                  firstPriced?.recorded_at ?? ''
+                )} to ${shortDate(
+                  lastPriced?.recorded_at ?? ''
+                )}, ${pricedCount} priced checks`}
+              >
+                {[0.25, 0.5, 0.75].map((ratio) => (
+                  <line
+                    key={ratio}
+                    x1="0"
+                    x2={WIDTH}
+                    y1={HEIGHT * ratio}
+                    y2={HEIGHT * ratio}
+                    stroke="rgba(255,255,255,0.06)"
+                    strokeWidth="1"
+                  />
+                ))}
+                <polyline
+                  points={chart!.path}
+                  fill="none"
+                  stroke={active.platform.color}
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {chart!.points.map(({ x, y, point }) => (
+                  <circle
+                    key={`${point.recorded_at}-${point.price}`}
+                    cx={x}
+                    cy={y}
+                    r="3"
+                    fill={active.platform.color}
+                    stroke="#0e0e12"
+                    strokeWidth="1.5"
+                  >
+                    <title>
+                      {shortDate(point.recorded_at)}:{' '}
+                      {money(point.price as number, point.currency)}
+                    </title>
+                  </circle>
+                ))}
+              </svg>
+              <div className="flex justify-between text-[11px] text-gray-400">
+                <span>
+                  {firstPriced ? shortDate(firstPriced.recorded_at) : ''}
+                </span>
+                <span>
+                  {lastPriced ? shortDate(lastPriced.recorded_at) : ''}
+                </span>
+              </div>
+            </div>
+          )
         ) : (
           <div className="mb-3 mt-2 w-full rounded-md border border-dashed border-white/10 px-4 py-4 text-center">
             <p className="text-sm font-semibold text-gray-300">
