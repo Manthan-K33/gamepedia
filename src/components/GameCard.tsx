@@ -45,9 +45,10 @@ export default function GameCard({ game, onOpen, priority = false }: GameCardPro
                 sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
                 alt={`${game.title} logo`}
                 loading={priority ? 'eager' : 'lazy'}
-                {...(priority
-                  ? ({ fetchpriority: 'high' } as Record<string, string>)
-                  : {})}
+                {...({ fetchpriority: priority ? 'high' : 'low' } as Record<
+                  string,
+                  string
+                >)}
                 decoding="async"
                 className="max-h-24 w-full object-contain"
                 onError={() => setImageFailed(true)}
@@ -61,9 +62,10 @@ export default function GameCard({ game, onOpen, priority = false }: GameCardPro
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
             alt={`${game.title} cover art`}
             loading={priority ? 'eager' : 'lazy'}
-            {...(priority
-              ? ({ fetchpriority: 'high' } as Record<string, string>)
-              : {})}
+            {...({ fetchpriority: priority ? 'high' : 'low' } as Record<
+              string,
+              string
+            >)}
             decoding="async"
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"

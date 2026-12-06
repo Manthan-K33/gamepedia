@@ -101,7 +101,7 @@ export default function Wishlist({ games, onOpenGame, onBrowse }: WishlistProps)
               key={game.slug}
               game={game}
               onOpen={onOpenGame}
-              priority={index < 4}
+              priority={index < 2}
             />
           ))}
         </div>
