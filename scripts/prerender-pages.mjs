@@ -6,7 +6,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const SITE_URL = 'https://gamepedia-2q9.pages.dev';
 const SITE_NAME = 'GamePedia';
-const DEFAULT_IMAGE = '/covers/cyberpunk-2077.jpg';
+const DEFAULT_IMAGE = '/og/default.jpg';
+const ogImage = (slug) => `/og/${slug}.jpg`;
 
 const catalog = JSON.parse(
   await readFile(join(root, 'src', 'data', 'catalog.json'), 'utf8')
@@ -115,7 +116,12 @@ function gameJsonLd(game) {
   }
   if (game.wiki?.url) data.sameAs = game.wiki.url;
 
-  const images = [heroBackdrops[game.hero_image], game.hero_image, game.box_image]
+  const images = [
+    ogImage(game.slug),
+    heroBackdrops[game.hero_image],
+    game.hero_image,
+    game.box_image,
+  ]
     .filter(Boolean)
     .map(absolute);
   if (images.length > 0) data.image = images;
@@ -317,7 +323,7 @@ for (const game of games) {
     title: `${game.title} — ${SITE_NAME}`,
     description,
     path: gamePath(game.slug),
-    image: heroBackdrops[game.hero_image] ?? game.hero_image ?? game.box_image,
+    image: ogImage(game.slug),
     game,
     preloads: [apiPreload(`/api/game/${encodeURIComponent(game.slug)}`)],
   });

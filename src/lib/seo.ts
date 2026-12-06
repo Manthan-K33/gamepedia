@@ -6,6 +6,7 @@ import {
   DEFAULT_IMAGE,
   SITE_NAME,
   SITE_URL,
+  ogImage,
 } from './site';
 import type { GameSummary } from './types';
 
@@ -111,6 +112,7 @@ function gameJsonLd(game: SeoGame): Record<string, unknown> {
   }
 
   const images = [
+    ogImage(game.slug),
     logoHeroBackdrop(game.hero_image),
     game.hero_image,
     game.box_image,
@@ -172,11 +174,7 @@ export function gameSeo(game: SeoGame): SeoInput {
     title: `${game.title} — ${SITE_NAME}`,
     description: truncateDescription(description),
     path: gameCanonicalPath(game.slug),
-    image:
-      logoHeroBackdrop(game.hero_image) ??
-      game.hero_image ??
-      game.box_image ??
-      DEFAULT_IMAGE,
+    image: ogImage(game.slug),
     game,
   };
 }

@@ -19,6 +19,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:og": "node scripts/generate-og.mjs",
     "db:schema": "wrangler d1 execute game-pedia --remote --file=db/schema.sql",
     "db:seed": "wrangler d1 execute game-pedia --remote --file=db/seed.sql",
     "db:seed:generate": "node scripts/generate-seed.mjs",

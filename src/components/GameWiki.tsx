@@ -238,12 +238,16 @@ function TrailerBody({
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const video = videos[index] ?? null;
+  const youtubeId = video?.youtube?.trim() || null;
+  const poster =
+    video?.poster ||
+    (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : '');
   const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
     `${title} gameplay`
   )}`;
 
   useEffect(() => {
-    if (!active || !videoRef.current || !video) return;
+    if (!active || !videoRef.current || !video || youtubeId) return;
     const element = videoRef.current;
     let instance: HlsType | null = null;
     let cancelled = false;
@@ -281,7 +285,7 @@ function TrailerBody({
       cancelled = true;
       instance?.destroy();
     };
-  }, [active, video]);
+  }, [active, video, youtubeId]);
 
   return (
     <>
@@ -304,9 +308,9 @@ function TrailerBody({
           onClick={() => setActive(true)}
           className="group relative mt-3 block w-full overflow-hidden rounded-lg border border-white/5 bg-black"
         >
-          {video.poster && (
+          {poster && (
             <img
-              src={video.poster}
+              src={poster}
               alt=""
               loading="lazy"
               decoding="async"
@@ -324,7 +328,7 @@ function TrailerBody({
               {video.name}
             </span>
             <span className="block text-xs text-gray-300">
-              Official trailer · plays here, no account needed
+              Official video · plays here, no account needed
             </span>
           </span>
         </button>
@@ -347,18 +351,41 @@ function TrailerBody({
 
       {active && video && (
         <div className="mt-3">
-          <video
-            key={video.hls}
-            ref={videoRef}
-            controls
-            autoPlay
-            playsInline
-            poster={video.poster}
-            className="aspect-video w-full rounded-lg bg-black"
-          />
+          {youtubeId ? (
+            <iframe
+              key={youtubeId}
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+              title={`${video.name} — ${title}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="aspect-video w-full rounded-lg border-0 bg-black"
+            />
+          ) : (
+            <video
+              key={video.hls}
+              ref={videoRef}
+              controls
+              autoPlay
+              playsInline
+              poster={poster}
+              className="aspect-video w-full rounded-lg bg-black"
+            />
+          )}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-gray-400">{video.name}</p>
             <div className="flex items-center gap-2">
+              {youtubeId && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-xs font-semibold text-gray-400 hover:text-sky-300"
+                >
+                  YouTube
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
               {videos.length > 1 && (
                 <button
                   type="button"

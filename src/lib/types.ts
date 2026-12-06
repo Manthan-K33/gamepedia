@@ -26,8 +26,10 @@ export interface Screenshot {
 export interface GameVideo {
   name: string;
   poster: string;
-  hls: string;
+  hls?: string;
   dash?: string;
+  /** Official YouTube video id, used when no HLS stream is available. */
+  youtube?: string;
 }
 
 export interface GameRequirements {

@@ -259,7 +259,14 @@ async function fetchWikiGameplay(pageTitle) {
       `${WIKI_API}?action=parse&format=json&prop=sections&page=` + encodeURIComponent(pageTitle)
     );
     const list = sections?.parse?.sections ?? [];
-    const hit = list.find((section) => /gameplay/i.test(section.line || ''));
+    // Some articles describe play under "Game modes", "Features" or
+    // "Contents" instead of a dedicated "Gameplay" heading.
+    const headings = [/^gameplay$/i, /gameplay/i, /game modes/i, /features/i, /contents/i];
+    let hit = null;
+    for (const heading of headings) {
+      hit = list.find((section) => heading.test((section.line || '').trim()));
+      if (hit) break;
+    }
     if (!hit) return null;
     const parsed = await getJson(
       `${WIKI_API}?action=parse&format=json&prop=text&disableeditsection=1&section=${hit.index}&page=` +
