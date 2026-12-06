@@ -67,8 +67,8 @@
       "game_prices": [
         {
           "id": "aea4434c-df12-41b0-9030-a17f9c5efd77",
-          "price": 2.99,
-          "on_sale": true,
+          "price": 4.99,
+          "on_sale": false,
           "currency": "USD",
           "platforms": {
             "id": 1,
@@ -79,7 +79,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 4.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/945360/"
         },
         {
@@ -112,7 +112,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 5,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000036098/"
         }
       ],
@@ -278,7 +278,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000027619/"
         }
       ],
@@ -374,7 +374,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1172470/"
         },
         {
@@ -391,7 +391,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/apex-legends/BV9ML45J2Q5V"
         },
         {
@@ -561,7 +561,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/346110/"
         },
         {
@@ -578,7 +578,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/ark-survival-evolved/BNBLC4ZGFNKB"
         },
         {
@@ -611,7 +611,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000010940/"
         }
       ],
@@ -803,7 +803,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 69.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/baldurs-gate-3/9ND58LQTG09T"
         },
         {
@@ -835,7 +835,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1086940/"
         }
       ],
@@ -999,7 +999,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/255710/"
         },
         {
@@ -1187,7 +1187,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/730/"
         }
       ],
@@ -1396,7 +1396,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/cyberpunk-2077/BX3M8L83BBRW"
         },
         {
@@ -1429,7 +1429,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1091500/"
         }
       ],
@@ -1593,7 +1593,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/374320/"
         },
         {
@@ -1611,7 +1611,7 @@
           "platform_id": 3,
           "regular_price": 59.99,
           "product_url": "https://www.xbox.com/en-US/games/store/dark-souls-iii/BW2XDRNSCCPZ",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "15053884-0dab-4ab8-a237-4cd25dd3cfa2",
@@ -1788,7 +1788,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/381210/"
         },
         {
@@ -1805,7 +1805,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/dead-by-daylight/C0N22P73QZ60"
         },
         {
@@ -1838,7 +1838,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000016124/"
         }
       ],
@@ -2008,7 +2008,7 @@
           "platform_id": 3,
           "regular_price": 39.99,
           "product_url": "https://www.xbox.com/en-US/games/store/death-stranding/9NQGN8TGNT8P",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "405a0508-b56b-4d04-89ec-a38c6cfa547f",
@@ -2190,7 +2190,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/601150/"
         },
         {
@@ -2392,7 +2392,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/doom-eternal/9P5S26314HWQ"
         },
         {
@@ -2425,7 +2425,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/782330/"
         }
       ],
@@ -2838,7 +2838,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/elden-ring/9P3J32CTXLRZ"
         },
         {
@@ -3086,7 +3086,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/fall-guys/9PMXH5249DG5"
         },
         {
@@ -3265,7 +3265,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000010192/"
         },
         {
@@ -3298,7 +3298,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/fortnite/BT5P2X999VH2"
         },
         {
@@ -3454,7 +3454,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1551360/"
         }
       ],
@@ -3639,7 +3639,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/4000/"
         }
       ],
@@ -4238,7 +4238,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 44.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/3240220/"
         }
       ],
@@ -4422,7 +4422,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000033131/"
         },
         {
@@ -4455,7 +4455,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/hades/9P8DL6W0JBB8"
         },
         {
@@ -4488,7 +4488,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1145360/"
         }
       ],
@@ -4669,7 +4669,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/990080/"
         },
         {
@@ -4686,7 +4686,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 69.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/hogwarts-legacy/9MT5NJ5W7B8Z"
         },
         {
@@ -4719,7 +4719,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000014724/"
         }
       ],
@@ -4865,7 +4865,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 15,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000003208/"
         },
         {
@@ -4899,7 +4899,7 @@
           "platform_id": 3,
           "regular_price": 14.99,
           "product_url": "https://www.xbox.com/en-US/games/store/hollow-knight/9MW9469V91LM",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "27e5a1bd-5fec-4223-b235-70602c689543",
@@ -4930,7 +4930,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/367520/"
         }
       ],
@@ -5106,7 +5106,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70070000014924/"
         },
         {
@@ -5171,7 +5171,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1426210/"
         }
       ],
@@ -5343,7 +5343,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/550/"
         }
       ],
@@ -5526,7 +5526,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000000964/"
         },
         {
@@ -5681,7 +5681,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/582010/"
         },
         {
@@ -5698,7 +5698,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/monster-hunter-world/BNG91PT95LQN"
         },
         {
@@ -6134,7 +6134,7 @@
           "platform_id": 3,
           "regular_price": 0,
           "product_url": "https://www.xbox.com/en-US/games/store/overwatch-2/C1C4DZJPBC2V",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "c6318b36-3e0a-4fa3-9c3e-c7143c294a3e",
@@ -6165,7 +6165,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2357570/"
         }
       ],
@@ -6322,7 +6322,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1687950/"
         },
         {
@@ -6339,7 +6339,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/persona-5-royal/9NZDHXL9SJJ8"
         },
         {
@@ -6372,7 +6372,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000043147/"
         }
       ],
@@ -6535,7 +6535,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/620/"
         }
       ],
@@ -6713,7 +6713,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/578080/"
         }
       ],
@@ -6896,7 +6896,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1174180/"
         }
       ],
@@ -7063,7 +7063,7 @@
           "platform_id": 3,
           "regular_price": 39.99,
           "product_url": "https://www.xbox.com/en-US/games/store/resident-evil-4-2023/9N7JCPPCPN37",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "360f688f-683e-48ea-b16a-cd1da845341a",
@@ -7079,7 +7079,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2050650/"
         }
       ],
@@ -7277,7 +7277,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/rocket-league/C125W9BG2K0V"
         },
         {
@@ -7310,7 +7310,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000000457/"
         }
       ],
@@ -7460,7 +7460,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/252490/"
         },
         {
@@ -7693,7 +7693,7 @@
           "platform_id": 3,
           "regular_price": 59.99,
           "product_url": "https://www.xbox.com/en-US/games/store/sekiro-shadows-die-twice/BQD5WRRP2D6Q",
-          "updated_at": "2026-12-05T14:32:03.694Z"
+          "updated_at": "2026-12-06T14:32:48.850Z"
         },
         {
           "id": "c311172b-c366-40a0-8592-c10b4e007560",
@@ -7724,7 +7724,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/814380/"
         }
       ],
@@ -7877,7 +7877,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/289070/"
         },
         {
@@ -7894,7 +7894,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/sid-meiers-civilization-vi/9N4RSG99KV1X"
         },
         {
@@ -7927,7 +7927,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000013704/"
         },
         {
@@ -8109,7 +8109,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000001801/"
         },
         {
@@ -8142,7 +8142,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/stardew-valley/C3D891Z6TNQM"
         },
         {
@@ -8174,7 +8174,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/413150/"
         }
       ],
@@ -8329,7 +8329,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/440/"
         }
       ],
@@ -8527,7 +8527,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000001702/"
         },
         {
@@ -8560,7 +8560,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/terraria/BTNPS60N3114"
         },
         {
@@ -8577,7 +8577,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/105600/"
         }
       ],
@@ -8766,7 +8766,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1888930/"
         }
       ],
@@ -8948,7 +8948,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 69.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000063714/"
         }
       ],
@@ -9038,7 +9038,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1222670/"
         },
         {
@@ -9242,7 +9242,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/the-witcher-3-wild-hunt/C261457LCNMJ"
         },
         {
@@ -9275,7 +9275,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/292030/"
         }
       ],
@@ -9437,7 +9437,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/892970/"
         },
         {
@@ -9454,7 +9454,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/valheim/9NCBL78CG9N7"
         }
       ],
@@ -9612,7 +9612,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/570940/"
         },
         {
@@ -9629,7 +9629,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/dark-souls-remastered/BS18VCF4NLQ9"
         },
         {
@@ -9662,7 +9662,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000008122/"
         }
       ],
@@ -9805,7 +9805,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/489830/"
         },
         {
@@ -9822,7 +9822,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/the-elder-scrolls-v-skyrim/BQ1W1T1FC14W"
         },
         {
@@ -9855,7 +9855,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000001369/"
         }
       ],
@@ -10005,7 +10005,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/22380/"
         },
         {
@@ -10022,7 +10022,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/fallout-new-vegas/BX3JNK07Z6QK"
         }
       ],
@@ -10167,7 +10167,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1328670/"
         },
         {
@@ -10184,7 +10184,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/mass-effect-legendary-edition/9PKWHT7G60WQ"
         },
         {
@@ -10368,7 +10368,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1593500/"
         },
         {
@@ -10547,7 +10547,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1659420/"
         },
         {
@@ -10721,7 +10721,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1817070/"
         }
       ],
@@ -10891,7 +10891,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1446780/"
         },
         {
@@ -10908,7 +10908,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/monster-hunter-rise/9N1VP8WDQK4D"
         },
         {
@@ -10941,7 +10941,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000029016/"
         }
       ],
@@ -11093,7 +11093,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2246340/"
         },
         {
@@ -11110,7 +11110,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/monster-hunter-wilds/9NMT6XFN0LVD"
         }
       ],
@@ -11268,7 +11268,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1196590/"
         },
         {
@@ -11285,7 +11285,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/resident-evil-village/9N2S04LGXXH4"
         }
       ],
@@ -11443,7 +11443,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/883710/"
         },
         {
@@ -11460,7 +11460,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/resident-evil-2/BWMH951M3G3P"
         },
         {
@@ -11633,7 +11633,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1364780/"
         },
         {
@@ -11650,7 +11650,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/street-fighter-6/9NM79B7N9JM6"
         },
         {
@@ -11828,7 +11828,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1778820/"
         },
         {
@@ -11845,7 +11845,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/tekken-8/9PPSM14VKCLW"
         },
         {
@@ -12018,7 +12018,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2161700/"
         },
         {
@@ -12035,7 +12035,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/persona-3-reload/9NKK6Z0K3RH2"
         },
         {
@@ -12217,7 +12217,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2679460/"
         },
         {
@@ -12234,7 +12234,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/metaphor-refantazio/9N5DV8310XP7"
         },
         {
@@ -12404,7 +12404,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1235140/"
         },
         {
@@ -12421,7 +12421,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/yakuza-like-a-dragon/9NXCSWCQTNFG"
         },
         {
@@ -12601,7 +12601,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1462040/"
         },
         {
@@ -12755,7 +12755,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/524220/"
         },
         {
@@ -12772,7 +12772,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/nier-automata/BPPZVT8BZ15N"
         },
         {
@@ -12805,7 +12805,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000045182/"
         }
       ],
@@ -12958,7 +12958,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1295510/"
         },
         {
@@ -12975,7 +12975,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/dragon-quest-xi-s-echoes-of-an-elusive-age/9PBDC0XZ8TXK"
         },
         {
@@ -12992,7 +12992,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000021451/"
         }
       ],
@@ -13165,7 +13165,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1057090/"
         },
         {
@@ -13182,7 +13182,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/ori-and-the-will-of-the-wisps/9N8CD0XZKLP4"
         },
         {
@@ -13199,7 +13199,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000034725/"
         }
       ],
@@ -13361,7 +13361,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2208920/"
         },
         {
@@ -13378,7 +13378,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/assassins-creed-valhalla/9P4NJFH17MRT"
         }
       ],
@@ -13536,7 +13536,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2369390/"
         }
       ],
@@ -13701,7 +13701,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/359550/"
         }
       ],
@@ -13884,7 +13884,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1085660/"
         }
       ],
@@ -14037,7 +14037,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/230410/"
         }
       ],
@@ -14212,7 +14212,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/238960/"
         }
       ],
@@ -14371,7 +14371,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/39210/"
         }
       ],
@@ -14520,7 +14520,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/779340/"
         }
       ],
@@ -14693,7 +14693,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1158310/"
         },
         {
@@ -14710,7 +14710,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/crusader-kings-iii/9MZ8RZSD0NFQ"
         },
         {
@@ -14876,7 +14876,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/281990/"
         },
         {
@@ -14893,7 +14893,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/stellaris/9NXQPGMR917R"
         },
         {
@@ -15076,7 +15076,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1466860/"
         }
       ],
@@ -15246,7 +15246,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 0,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1240440/"
         },
         {
@@ -15263,7 +15263,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/halo-infinite/9NP1P1WFS0LB"
         }
       ],
@@ -15432,7 +15432,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/976730/"
         },
         {
@@ -15449,7 +15449,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/halo-the-master-chief-collection/9MT8PTGVHX2P"
         }
       ],
@@ -15617,7 +15617,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1222700/"
         },
         {
@@ -15634,7 +15634,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/a-way-out/BWVBNCMF22ZK"
         },
         {
@@ -15795,7 +15795,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/728880/"
         },
         {
@@ -15812,7 +15812,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/overcooked-2/BVJLKDG2TX8H"
         },
         {
@@ -15829,7 +15829,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000003402/"
         }
       ],
@@ -16007,7 +16007,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/477160/"
         },
         {
@@ -16024,7 +16024,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/human-fall-flat/BSMZH25V6V46"
         },
         {
@@ -16057,7 +16057,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000001204/"
         }
       ],
@@ -16221,7 +16221,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1326470/"
         }
       ],
@@ -16403,7 +16403,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/739630/"
         },
         {
@@ -16588,7 +16588,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 9.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1966720/"
         }
       ],
@@ -16726,7 +16726,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/553850/"
         },
         {
@@ -16921,7 +16921,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1623730/"
         },
         {
@@ -16938,7 +16938,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/palworld/9NKV34XDW014"
         }
       ],
@@ -17106,7 +17106,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 44.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/435150/"
         },
         {
@@ -17123,7 +17123,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/divinity-original-sin-2/BW8PVL4CJ2Q6"
         },
         {
@@ -17308,7 +17308,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2515020/"
         }
       ],
@@ -17466,7 +17466,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2420110/"
         },
         {
@@ -17644,7 +17644,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2239550/"
         },
         {
@@ -17661,7 +17661,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/watch-dogs-legion/C1WRX8ZD77M9"
         },
         {
@@ -17821,7 +17821,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1250410/"
         }
       ],
@@ -17970,7 +17970,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1895880/"
         },
         {
@@ -18170,7 +18170,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 59.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1649240/"
         },
         {
@@ -18357,7 +18357,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1259420/"
         },
         {
@@ -18537,7 +18537,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 49.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1817190/"
         }
       ],
@@ -18704,7 +18704,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/750920/"
         }
       ],
@@ -18859,7 +18859,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/208650/"
         },
         {
@@ -18876,7 +18876,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/batman-arkham-knight/C3DRG5G7FCB5"
         },
         {
@@ -19050,7 +19050,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/8870/"
         },
         {
@@ -19067,7 +19067,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/bioshock-infinite/C4XX6JL0N0DM"
         }
       ],
@@ -19224,7 +19224,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/403640/"
         },
         {
@@ -19241,7 +19241,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/dishonored-2/BSZM480TSWGP"
         },
         {
@@ -19430,7 +19430,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/480490/"
         },
         {
@@ -19447,7 +19447,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/prey/BVPGZMMDDZ0M"
         },
         {
@@ -19634,7 +19634,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/379720/"
         },
         {
@@ -19651,7 +19651,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/doom/C3QH42WRGM3R"
         },
         {
@@ -19684,7 +19684,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000001367/"
         }
       ],
@@ -19844,7 +19844,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1237970/"
         },
         {
@@ -19861,7 +19861,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/titanfall-2/C0X2HNVH08FB"
         },
         {
@@ -20018,7 +20018,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/870780/"
         },
         {
@@ -20035,7 +20035,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 29.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/control/BZ6W9LRPC26W"
         },
         {
@@ -20196,8 +20196,8 @@
       "game_prices": [
         {
           "id": "aa91367a-b4f7-4363-a98a-c5ea1d0917a1",
-          "price": 12.49,
-          "on_sale": true,
+          "price": 24.99,
+          "on_sale": false,
           "currency": "USD",
           "platforms": {
             "id": 1,
@@ -20208,7 +20208,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/753640/"
         },
         {
@@ -20225,7 +20225,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/outer-wilds/C596FKDKMQN7"
         },
         {
@@ -20258,7 +20258,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000038712/"
         }
       ],
@@ -20403,7 +20403,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 39.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/632470/"
         }
       ],
@@ -20560,7 +20560,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/504230/"
         },
         {
@@ -20593,7 +20593,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000006442/"
         }
       ],
@@ -20743,7 +20743,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 4.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/1794680/"
         },
         {
@@ -20760,7 +20760,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 4.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/vampire-survivors/9PD5BM2Z8C4L"
         },
         {
@@ -20793,7 +20793,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 4.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000059002/"
         }
       ],
@@ -20951,7 +20951,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 35,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/427520/"
         },
         {
@@ -20968,7 +20968,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 35,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000056818/"
         }
       ],
@@ -21146,7 +21146,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/2379780/"
         },
         {
@@ -21163,7 +21163,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/balatro/9PK087LNGJC5"
         },
         {
@@ -21196,7 +21196,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 14.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000072051/"
         }
       ],
@@ -21350,7 +21350,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/268910/"
         },
         {
@@ -21367,7 +21367,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/cuphead/9NJRX71M5X9P"
         },
         {
@@ -21400,7 +21400,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 19.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000016330/"
         }
       ],
@@ -21556,7 +21556,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/588650/"
         },
         {
@@ -21573,7 +21573,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/dead-cells/BQSCNS1T8PHQ"
         },
         {
@@ -21606,7 +21606,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000007706/"
         }
       ],
@@ -21759,7 +21759,7 @@
           "store_url": "https://store.steampowered.com",
           "platform_id": 1,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://store.steampowered.com/app/646570/"
         },
         {
@@ -21776,7 +21776,7 @@
           "store_url": "https://www.xbox.com/store",
           "platform_id": 3,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.xbox.com/en-US/games/store/slay-the-spire/9P6W46XMDJM5"
         },
         {
@@ -21809,7 +21809,7 @@
           "store_url": "https://www.nintendo.com/us/store",
           "platform_id": 5,
           "regular_price": 24.99,
-          "updated_at": "2026-12-05T14:32:03.694Z",
+          "updated_at": "2026-12-06T14:32:48.850Z",
           "product_url": "https://www.nintendo.com/us/store/products/70010000012389/"
         }
       ],
@@ -21934,5 +21934,5 @@
       "color": "#86328c"
     }
   ],
-  "prices_updated_at": "2026-12-05T14:32:03.694Z"
+  "prices_updated_at": "2026-12-06T14:32:48.850Z"
 }
