@@ -114,13 +114,7 @@ export default function Home({
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       {/* Hero */}
-      <section
-        className={`relative w-full overflow-hidden rounded-xl border border-white/5 ${
-          heroIsWide
-            ? 'h-[300px] sm:h-auto sm:min-h-[240px] sm:aspect-[3.1/1]'
-            : 'h-[380px] sm:h-[400px] lg:h-[440px]'
-        }`}
-      >
+      <section className="relative h-[300px] w-full overflow-hidden rounded-xl border border-white/5 sm:h-[360px] lg:h-[440px]">
         {heroArt && heroIsPoster && (
           <>
             <img
