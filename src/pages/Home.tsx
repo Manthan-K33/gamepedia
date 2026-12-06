@@ -268,7 +268,7 @@ export default function Home({
         <div
           className={`absolute right-3 top-3 z-20 hidden items-center gap-2 sm:flex ${
             heroIsPoster ? 'sm:right-[38%]' : ''
-          } ${heroIsWide ? 'sm:top-auto sm:bottom-8 sm:right-4' : ''}`}
+          } ${heroIsWide || heroIsLogo ? 'sm:top-auto sm:bottom-8 sm:right-4' : ''}`}
         >
           <button
             onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
