@@ -3908,5 +3908,24 @@
         "width": 1440
       }
     ]
+  },
+  "/covers/fortnite.hero.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "alpha": false,
+    "variants": [
+      {
+        "url": "/opt/fortnite.hero-640.webp",
+        "width": 640
+      },
+      {
+        "url": "/opt/fortnite.hero-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/opt/fortnite.hero-1440.webp",
+        "width": 1440
+      }
+    ]
   }
 }

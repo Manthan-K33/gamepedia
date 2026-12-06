@@ -20,7 +20,13 @@ import {
   storeHref,
 } from '@/lib/games';
 import { useWishlist } from '@/lib/wishlist';
-import { heroFit, heroSrcSet, imageSrcSet, isTransparentHero } from '@/lib/images';
+import {
+  heroFit,
+  heroSrcSet,
+  imageSrcSet,
+  isTransparentHero,
+  logoHeroBackdrop,
+} from '@/lib/images';
 import PriceHistory from '@/components/PriceHistory';
 import { SectionCard } from '@/components/SectionCard';
 import {
@@ -163,6 +169,7 @@ export function GameHero({ game, onBack, onFilterGenre }: GameHeroProps) {
   const heroArt = game.hero_image ?? '';
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
+  const heroLogoBackdrop = heroIsLogo ? logoHeroBackdrop(heroArt) : undefined;
   const heroIsPoster = heroIsContained && !heroIsLogo;
   const heroIsWide = !heroIsContained && !heroIsLogo;
   const score = game.metacritic_score ?? game.rating;
@@ -185,7 +192,7 @@ export function GameHero({ game, onBack, onFilterGenre }: GameHeroProps) {
             heroIsPoster
               ? 'sm:h-[380px] lg:h-[420px]'
               : heroIsWide
-                ? 'h-[300px] sm:h-auto sm:min-h-[210px] sm:aspect-[3.1/1]'
+                ? 'h-[300px] sm:h-auto sm:min-h-[240px] sm:aspect-[3.1/1]'
                 : 'h-[300px] sm:h-[380px]'
           }`}
         >
@@ -227,18 +234,50 @@ export function GameHero({ game, onBack, onFilterGenre }: GameHeroProps) {
           )}
           {heroArt && heroIsLogo && (
             <>
+              {heroLogoBackdrop ? (
+                <>
+                  <img
+                    src={heroLogoBackdrop}
+                    srcSet={heroSrcSet(heroLogoBackdrop)}
+                    sizes="(min-width: 1280px) 1216px, 100vw"
+                    alt=""
+                    aria-hidden="true"
+                    {...({ fetchpriority: 'high' } as Record<string, string>)}
+                    className="absolute inset-0 h-full w-full object-cover object-[68%_25%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(90deg,#0b0e15_0%,rgba(11,14,21,0.96)_22%,rgba(11,14,21,0.78)_42%,rgba(11,14,21,0.32)_64%,rgba(11,14,21,0.05)_100%)]"
+                  />
+                </>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
+                />
+              )}
               <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
-              />
-              <div className="absolute inset-x-0 bottom-[12rem] top-0 flex items-center justify-center px-8 pt-6 sm:px-16">
+                className={
+                  heroLogoBackdrop
+                    ? 'absolute left-0 top-0 z-10 hidden w-[min(52%,480px)] px-6 pt-6 sm:block sm:px-8 sm:pt-8'
+                    : 'absolute inset-x-0 bottom-[12rem] top-0 flex items-center justify-center px-8 pt-6 sm:px-16'
+                }
+              >
                 <img
                   src={heroArt}
                   srcSet={heroSrcSet(heroArt)}
-                  sizes="(min-width: 1280px) 1216px, 100vw"
+                  sizes={
+                    heroLogoBackdrop
+                      ? '(min-width: 1024px) 400px, 52vw'
+                      : '(min-width: 1280px) 1216px, 100vw'
+                  }
                   alt=""
                   {...({ fetchpriority: 'high' } as Record<string, string>)}
-                  className="h-full w-full object-contain"
+                  className={
+                    heroLogoBackdrop
+                      ? 'h-auto w-full brightness-0 invert drop-shadow-[0_16px_36px_rgba(0,0,0,0.6)]'
+                      : 'h-full w-full object-contain'
+                  }
                 />
               </div>
             </>

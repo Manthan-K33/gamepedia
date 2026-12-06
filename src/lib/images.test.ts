@@ -2,8 +2,16 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import catalog from '@/data/catalog.json';
+import heroBackdrops from '@/data/hero-backdrops.json';
 import manifest from '@/data/image-manifest.json';
-import { boxFit, heroFit, heroSrcSet, imageSrcSet, isTransparentHero } from './images';
+import {
+  boxFit,
+  heroFit,
+  heroSrcSet,
+  imageSrcSet,
+  isTransparentHero,
+  logoHeroBackdrop,
+} from './images';
 
 const games = catalog.games as {
   slug: string;
@@ -12,11 +20,12 @@ const games = catalog.games as {
 }[];
 
 const sources = [
-  ...new Set(
-    games
+  ...new Set([
+    ...games
       .flatMap((game) => [game.box_image, game.hero_image])
-      .filter((source): source is string => Boolean(source))
-  ),
+      .filter((source): source is string => Boolean(source)),
+    ...Object.values(heroBackdrops as Record<string, string>),
+  ]),
 ];
 
 interface Entry {
@@ -80,5 +89,13 @@ describe('optimized images', () => {
     expect(isTransparentHero('/covers/minecraft.png')).toBe(true);
     expect(isTransparentHero('/covers/elden-ring.hero.jpg')).toBe(false);
     expect(isTransparentHero(null)).toBe(false);
+  });
+
+  it('pairs the Fortnite wordmark with official key art', () => {
+    expect(logoHeroBackdrop('/covers/fortnite.png')).toBe(
+      '/covers/fortnite.hero.jpg'
+    );
+    expect(logoHeroBackdrop('/covers/minecraft.png')).toBeUndefined();
+    expect(logoHeroBackdrop(null)).toBeUndefined();
   });
 });

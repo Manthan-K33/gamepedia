@@ -1,4 +1,5 @@
 import { lowestPrice, storeHref } from './games';
+import { logoHeroBackdrop } from './images';
 import { gameCanonicalPath } from './routes';
 import {
   DEFAULT_DESCRIPTION,
@@ -109,7 +110,11 @@ function gameJsonLd(game: SeoGame): Record<string, unknown> {
     data.operatingSystem = game.platforms_released.join(', ');
   }
 
-  const images = [game.hero_image, game.box_image]
+  const images = [
+    logoHeroBackdrop(game.hero_image),
+    game.hero_image,
+    game.box_image,
+  ]
     .filter((image): image is string => Boolean(image))
     .map(absolute);
   if (images.length > 0) data.image = images;
@@ -167,7 +172,11 @@ export function gameSeo(game: SeoGame): SeoInput {
     title: `${game.title} — ${SITE_NAME}`,
     description: truncateDescription(description),
     path: gameCanonicalPath(game.slug),
-    image: game.hero_image ?? game.box_image ?? DEFAULT_IMAGE,
+    image:
+      logoHeroBackdrop(game.hero_image) ??
+      game.hero_image ??
+      game.box_image ??
+      DEFAULT_IMAGE,
     game,
   };
 }

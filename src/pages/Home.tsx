@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import type { Filters, GameSummary } from '@/lib/types';
 import { discountPercent, formatPrice, lowestPrice } from '@/lib/games';
-import { heroFit, heroSrcSet, isTransparentHero } from '@/lib/images';
+import { heroFit, heroSrcSet, isTransparentHero, logoHeroBackdrop } from '@/lib/images';
 import GameCard from '@/components/GameCard';
 import { EditorialCard } from '@/components/editorial/EditorialCard';
 import { SectionHeader } from '@/components/editorial/SectionHeader';
@@ -56,6 +56,7 @@ export default function Home({
   const heroArt = current.hero_image ?? '';
   const heroIsContained = heroFit(heroArt) === 'contain';
   const heroIsLogo = isTransparentHero(heroArt);
+  const heroLogoBackdrop = heroIsLogo ? logoHeroBackdrop(heroArt) : undefined;
   const heroIsPoster = heroIsContained && !heroIsLogo;
   const heroIsWide = !heroIsContained && !heroIsLogo;
 
@@ -116,7 +117,7 @@ export default function Home({
       <section
         className={`relative w-full overflow-hidden rounded-xl border border-white/5 ${
           heroIsWide
-            ? 'h-[300px] sm:h-auto sm:min-h-[210px] sm:aspect-[3.1/1]'
+            ? 'h-[300px] sm:h-auto sm:min-h-[240px] sm:aspect-[3.1/1]'
             : 'h-[380px] sm:h-[400px] lg:h-[440px]'
         }`}
       >
@@ -162,18 +163,50 @@ export default function Home({
         )}
         {heroArt && heroIsLogo && (
           <>
+            {heroLogoBackdrop ? (
+              <>
+                <img
+                  src={heroLogoBackdrop}
+                  srcSet={heroSrcSet(heroLogoBackdrop)}
+                  sizes="(min-width: 1280px) 1216px, 100vw"
+                  alt=""
+                  aria-hidden="true"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
+                  className="absolute inset-0 h-full w-full object-cover object-[68%_25%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(90deg,#0b0e15_0%,rgba(11,14,21,0.96)_22%,rgba(11,14,21,0.78)_42%,rgba(11,14,21,0.32)_64%,rgba(11,14,21,0.05)_100%)]"
+                />
+              </>
+            ) : (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
+              />
+            )}
             <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#e2e8f0_0%,#a8b6c6_55%,#475569_100%)]"
-            />
-            <div className="absolute inset-x-0 bottom-[15rem] top-0 flex items-center justify-center px-6 pt-6 sm:px-16 sm:pt-8">
+              className={
+                heroLogoBackdrop
+                  ? 'absolute left-0 top-0 z-10 hidden w-[min(52%,480px)] px-6 pt-6 sm:block sm:px-10 sm:pt-8 lg:pt-10'
+                  : 'absolute inset-x-0 bottom-[15rem] top-0 flex items-center justify-center px-6 pt-6 sm:px-16 sm:pt-8'
+              }
+            >
               <img
                 src={heroArt}
                 srcSet={heroSrcSet(heroArt)}
-                sizes="(min-width: 1280px) 1216px, 100vw"
+                sizes={
+                  heroLogoBackdrop
+                    ? '(min-width: 1024px) 400px, 52vw'
+                    : '(min-width: 1280px) 1216px, 100vw'
+                }
                 alt=""
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
-                className="h-full w-full object-contain"
+                className={
+                  heroLogoBackdrop
+                    ? 'h-auto w-full brightness-0 invert drop-shadow-[0_16px_36px_rgba(0,0,0,0.6)]'
+                    : 'h-full w-full object-contain'
+                }
               />
             </div>
           </>
@@ -196,7 +229,7 @@ export default function Home({
               : 'sm:pb-5'
           }`}
         >
-          <span className="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+          <span className="rounded border border-sky-300/25 bg-slate-950/70 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-200 backdrop-blur-sm">
             Featured game
           </span>
           <h1 className="mt-3 max-w-2xl text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
@@ -282,7 +315,7 @@ export default function Home({
             title="Featured this week"
             action={<ViewAll onClick={onBrowse} label="All games" />}
           />
-          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
             {railGames.map((game) => (
               <EditorialCard
                 key={game.slug}

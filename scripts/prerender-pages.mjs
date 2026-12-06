@@ -14,6 +14,9 @@ const catalog = JSON.parse(
 const imageManifest = JSON.parse(
   await readFile(join(root, 'src', 'data', 'image-manifest.json'), 'utf8')
 );
+const heroBackdrops = JSON.parse(
+  await readFile(join(root, 'src', 'data', 'hero-backdrops.json'), 'utf8')
+);
 const games = catalog.games ?? [];
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -46,7 +49,8 @@ const truncate = (value, max = 158) => {
 const gamePath = (slug) => `/game/${encodeURIComponent(slug)}`;
 
 function heroPreload(game) {
-  const entry = imageManifest[game.hero_image];
+  const source = heroBackdrops[game.hero_image] ?? game.hero_image;
+  const entry = imageManifest[source];
   const variants = entry?.hero?.variants ?? entry?.variants;
   if (!variants || variants.length === 0) return null;
   const largest = variants[variants.length - 1];
@@ -111,7 +115,7 @@ function gameJsonLd(game) {
   }
   if (game.wiki?.url) data.sameAs = game.wiki.url;
 
-  const images = [game.hero_image, game.box_image]
+  const images = [heroBackdrops[game.hero_image], game.hero_image, game.box_image]
     .filter(Boolean)
     .map(absolute);
   if (images.length > 0) data.image = images;
@@ -313,7 +317,7 @@ for (const game of games) {
     title: `${game.title} — ${SITE_NAME}`,
     description,
     path: gamePath(game.slug),
-    image: game.hero_image ?? game.box_image,
+    image: heroBackdrops[game.hero_image] ?? game.hero_image ?? game.box_image,
     game,
     preloads: [apiPreload(`/api/game/${encodeURIComponent(game.slug)}`)],
   });

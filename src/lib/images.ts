@@ -1,3 +1,4 @@
+import heroBackdrops from '@/data/hero-backdrops.json';
 import manifest from '@/data/image-manifest.json';
 
 interface ImageVariant {
@@ -80,4 +81,15 @@ export function isTransparentHero(src?: string | null): boolean {
   const entry = imageEntry(src);
   const art = entry?.hero ?? entry;
   return Boolean(art?.alpha);
+}
+
+/**
+ * Official key art paired with a transparent wordmark. A logo on its own
+ * leaves the hero panel empty, so logo slides get the same cinematic
+ * backdrop treatment as the rest of the carousel when key art exists.
+ */
+export function logoHeroBackdrop(src?: string | null): string | undefined {
+  return src
+    ? (heroBackdrops as Record<string, string>)[src]
+    : undefined;
 }

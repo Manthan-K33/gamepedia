@@ -14,6 +14,11 @@ const catalog = JSON.parse(
 );
 const games = catalog.games ?? [];
 
+const logoBackdrops = JSON.parse(
+  await readFile(join(root, 'src', 'data', 'hero-backdrops.json'), 'utf8')
+);
+const backdropSources = [...new Set(Object.values(logoBackdrops))];
+
 const BOX_WIDTHS = [240, 360, 600];
 const HERO_WIDTHS = [640, 960, 1440];
 const STEAM_HERO_URLS = [
@@ -79,7 +84,7 @@ const heroManifest = {};
 const boxSources = [
   ...new Set(games.map((game) => game.box_image).filter(Boolean)),
 ];
-const heroByGame = new Map();
+const heroSources = new Set();
 
 let done = 0;
 async function processBox(source) {
@@ -110,20 +115,20 @@ async function processBox(source) {
 for (const source of boxSources) await processBox(source);
 
 let heroDone = 0;
-for (const game of games) {
-  const source = game.hero_image;
-  if (!source || !['.jpg', '.jpeg', '.png', '.webp'].includes(ext(source))) continue;
+
+async function processHero(source, steamAppId) {
+  if (!source || !['.jpg', '.jpeg', '.png', '.webp'].includes(ext(source))) return;
   let input = localPath(source);
   let meta;
   try {
     meta = await sharp(input).metadata();
   } catch {
     console.warn(`skip missing hero art: ${source}`);
-    continue;
+    return;
   }
 
-  if (game.steam_app_id && meta.width < 1200) {
-    const hero = await fetchSteamHero(game.steam_app_id);
+  if (steamAppId && meta.width < 1200) {
+    const hero = await fetchSteamHero(steamAppId);
     if (hero) {
       input = hero.buffer;
       meta = hero.meta;
@@ -142,9 +147,16 @@ for (const game of games) {
     alpha: Boolean(meta.hasAlpha),
     variants,
   };
-  heroByGame.set(game.slug, source);
+  heroSources.add(source);
   heroDone += 1;
   if (heroDone % 20 === 0) console.log(`  ${heroDone} heroes encoded`);
+}
+
+for (const game of games) {
+  await processHero(game.hero_image, game.steam_app_id);
+}
+for (const source of backdropSources) {
+  await processHero(source);
 }
 
 for (const [source, hero] of Object.entries(heroManifest)) {
@@ -156,5 +168,5 @@ await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 const total = await stat(manifestPath);
 console.log(
-  `Optimized ${boxSources.length} box images and ${heroByGame.size} heroes into ${outDir}. Manifest ${(total.size / 1024).toFixed(0)} KB.`
+  `Optimized ${boxSources.length} box images and ${heroSources.size} heroes into ${outDir}. Manifest ${(total.size / 1024).toFixed(0)} KB.`
 );
