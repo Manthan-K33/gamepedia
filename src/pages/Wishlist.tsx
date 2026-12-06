@@ -96,8 +96,13 @@ export default function Wishlist({ games, onOpenGame, onBrowse }: WishlistProps)
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {saved.map((game) => (
-            <GameCard key={game.slug} game={game} onOpen={onOpenGame} />
+          {saved.map((game, index) => (
+            <GameCard
+              key={game.slug}
+              game={game}
+              onOpen={onOpenGame}
+              priority={index < 4}
+            />
           ))}
         </div>
       )}

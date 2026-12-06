@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, SlidersHorizontal, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, SlidersHorizontal, X } from 'lucide-react';
 import type { Filters, GameSummary, Platform, SortKey } from '@/lib/types';
 import { allGenres, allTags, bestDeal } from '@/lib/games';
 import { useModalFocus } from '@/lib/useModalFocus';
@@ -35,6 +35,8 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 ];
 
 const MAX_PRICE = 70;
+const PAGE_SIZE = 24;
+const GENRE_PREVIEW = 8;
 
 function toggle<T>(arr: T[], v: T): T[] {
   return arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v];
@@ -88,18 +90,42 @@ function CheckRow({
   count?: number;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 text-sm text-gray-300 hover:text-white">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-gray-300 transition-colors hover:text-white">
       <input
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="h-4 w-4 rounded border-white/20 bg-white/5 accent-sky-500"
+        className="peer sr-only"
       />
+      <span
+        aria-hidden="true"
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-sky-400/60 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink-800 ${
+          checked
+            ? 'border-sky-400 bg-sky-400 text-slate-950'
+            : 'border-white/20 bg-white/5 text-transparent'
+        }`}
+      >
+        <Check className="h-3.5 w-3.5" strokeWidth={3} />
+      </span>
       <span className="flex-1">{label}</span>
       {count !== undefined && (
         <span className="text-xs text-gray-400">{count}</span>
       )}
     </label>
+  );
+}
+
+function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onRemove}
+      aria-label={`Remove ${label} filter`}
+      className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-500/25"
+    >
+      {label}
+      <X className="h-3 w-3" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -111,8 +137,25 @@ export default function Browse({
   onOpenGame,
 }: BrowseProps) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [showAllGenres, setShowAllGenres] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [railTop, setRailTop] = useState(144);
   const filterPanelRef = useRef<HTMLElement>(null);
   const filterCloseRef = useRef<HTMLButtonElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  // Keep the desktop filter rail exactly below the sticky toolbar, whose
+  // height grows when active filter chips wrap onto another line.
+  useEffect(() => {
+    const element = toolbarRef.current;
+    if (!element) return;
+    const update = () =>
+      setRailTop(64 + element.getBoundingClientRect().height + 12);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   useModalFocus(
     mobileFiltersOpen,
@@ -132,8 +175,12 @@ export default function Browse({
     return () => media.removeEventListener('change', onChange);
   }, []);
 
-  const genres = allGenres(games);
-  const tags = allTags(games);
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filters]);
+
+  const genres = useMemo(() => allGenres(games), [games]);
+  const tags = useMemo(() => allTags(games), [games]);
   const set = (patch: Partial<Filters>) =>
     onFiltersChange({ ...filters, ...patch });
 
@@ -151,6 +198,23 @@ export default function Browse({
         m.set(p.platform_id, (m.get(p.platform_id) ?? 0) + 1);
     return m;
   }, [games]);
+
+  const sortedGenres = useMemo(
+    () =>
+      [...genres].sort(
+        (a, b) =>
+          (genreCounts.get(b) ?? 0) - (genreCounts.get(a) ?? 0) ||
+          a.localeCompare(b)
+      ),
+    [genres, genreCounts]
+  );
+  const shownGenres = showAllGenres
+    ? sortedGenres
+    : sortedGenres.slice(0, GENRE_PREVIEW);
+  const extraSelected = filters.genres.filter(
+    (genre) => !shownGenres.includes(genre)
+  );
+  const genreList = [...shownGenres, ...extraSelected];
 
   const activeFilterCount =
     (filters.search.trim().length > 0 ? 1 : 0) +
@@ -268,7 +332,7 @@ export default function Browse({
   const renderSidebar = (idPrefix: string) => (
     <div>
       <FilterGroup title="Genre">
-        {genres.map((gen) => (
+        {genreList.map((gen) => (
           <CheckRow
             key={gen}
             label={gen}
@@ -277,6 +341,21 @@ export default function Browse({
             onChange={() => set({ genres: toggle(filters.genres, gen) })}
           />
         ))}
+        {sortedGenres.length > GENRE_PREVIEW && (
+          <button
+            type="button"
+            onClick={() => setShowAllGenres((open) => !open)}
+            aria-expanded={showAllGenres}
+            className="mt-1 flex min-h-9 items-center gap-1 text-xs font-semibold text-sky-400 transition-colors hover:text-sky-300"
+          >
+            {showAllGenres ? 'Show less' : `Show all ${sortedGenres.length}`}
+            {showAllGenres ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
       </FilterGroup>
 
       <FilterGroup title="Platform">
@@ -395,85 +474,124 @@ export default function Browse({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
-            Browse
-          </h1>
-          <p className="text-sm text-gray-400">
-            {filtered.length} game{filtered.length !== 1 ? 's' : ''} found
-          </p>
+      <div
+        ref={toolbarRef}
+        className="sticky top-16 z-30 -mx-4 mb-5 border-b border-white/10 bg-ink-850/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
+              Browse
+            </h1>
+            <p className="text-sm text-gray-400">
+              {filtered.length} game{filtered.length !== 1 ? 's' : ''} found
+              {filtered.length > visibleCount
+                ? ` · showing ${visibleCount}`
+                : ''}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((o) => !o)}
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="mobile-filters"
+              aria-haspopup="dialog"
+              className="flex items-center gap-2 rounded-md border border-white/10 px-3 py-2 text-sm font-semibold text-gray-300 hover:text-white lg:hidden"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              Filters
+              {activeFilterCount > 0 && (
+                <span className="rounded-full bg-sky-400 px-1.5 text-xs font-bold text-slate-950">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+            <select
+              aria-label="Sort games"
+              value={filters.sort}
+              onChange={(e) => set({ sort: e.target.value as SortKey })}
+              className="rounded-md border border-white/10 bg-ink-700 px-3 py-2 text-sm text-gray-300 focus:border-sky-400 focus:outline-none"
+            >
+              {SORT_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  Sort: {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen((o) => !o)}
-            aria-expanded={mobileFiltersOpen}
-            aria-controls="mobile-filters"
-            aria-haspopup="dialog"
-            className="flex items-center gap-2 rounded-md border border-white/10 px-3 py-2 text-sm font-semibold text-gray-300 hover:text-white lg:hidden"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-            Filters
-            {activeFilterCount > 0 && (
-              <span className="rounded-full bg-sky-400 px-1.5 text-xs font-bold text-slate-950">
-                {activeFilterCount}
-              </span>
+
+        {activeFilterCount > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {filters.search.trim() && (
+              <Chip
+                label={`"${filters.search.trim()}"`}
+                onRemove={() => set({ search: '' })}
+              />
             )}
-          </button>
-          <select
-            aria-label="Sort games"
-            value={filters.sort}
-            onChange={(e) => set({ sort: e.target.value as SortKey })}
-            className="rounded-md border border-white/10 bg-[#1a1a22] px-3 py-2 text-sm text-gray-300 focus:border-sky-400 focus:outline-none"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                Sort: {o.label}
-              </option>
+            {filters.genres.map((gen) => (
+              <Chip
+                key={gen}
+                label={gen}
+                onRemove={() => set({ genres: toggle(filters.genres, gen) })}
+              />
             ))}
-          </select>
-        </div>
+            {filters.tags.map((tag) => (
+              <Chip
+                key={tag}
+                label={tag}
+                onRemove={() => set({ tags: toggle(filters.tags, tag) })}
+              />
+            ))}
+            {filters.platforms.map((pid) => (
+              <Chip
+                key={pid}
+                label={
+                  platforms.find((p) => p.id === pid)?.name ?? 'Platform'
+                }
+                onRemove={() =>
+                  set({ platforms: toggle(filters.platforms, pid) })
+                }
+              />
+            ))}
+            {filters.maxPrice !== null && (
+              <Chip
+                label={`Under $${filters.maxPrice}`}
+                onRemove={() => set({ maxPrice: null })}
+              />
+            )}
+            {filters.onSaleOnly && (
+              <Chip
+                label="On sale"
+                onRemove={() => set({ onSaleOnly: false })}
+              />
+            )}
+            {filters.freeOnly && (
+              <Chip
+                label="Free to play"
+                onRemove={() => set({ freeOnly: false })}
+              />
+            )}
+            <button
+              type="button"
+              onClick={() => onFiltersChange(DEFAULT_FILTERS)}
+              className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-semibold text-gray-400 transition-colors hover:text-white"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
       </div>
 
-      {activeFilterCount > 0 && (
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          {filters.genres.map((gen) => (
-            <button
-              key={gen}
-              type="button"
-              onClick={() => set({ genres: toggle(filters.genres, gen) })}
-              aria-label={`Remove ${gen} filter`}
-              className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300"
-            >
-              {gen} <X className="h-3 w-3" aria-hidden="true" />
-            </button>
-          ))}
-          {filters.platforms.map((pid) => (
-            <button
-              key={pid}
-              type="button"
-              onClick={() => set({ platforms: toggle(filters.platforms, pid) })}
-              aria-label={`Remove ${platforms.find((p) => p.id === pid)?.name ?? 'platform'} filter`}
-              className="flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300"
-            >
-              {platforms.find((p) => p.id === pid)?.name}{' '}
-              <X className="h-3 w-3" aria-hidden="true" />
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => onFiltersChange(DEFAULT_FILTERS)}
-            className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-semibold text-gray-400 hover:text-white"
-          >
-            Clear all
-          </button>
-        </div>
-      )}
-
       <div className="flex gap-6">
-        <aside className="hidden w-60 shrink-0 lg:block">
-          {renderSidebar('desktop')}
+        <aside className="hidden w-64 shrink-0 lg:block">
+          <div
+            style={{ top: railTop, maxHeight: `calc(100vh - ${railTop + 16}px)` }}
+            className="sticky overflow-y-auto rounded-xl border border-white/10 bg-ink-800 p-4"
+          >
+            {renderSidebar('desktop')}
+          </div>
         </aside>
 
         {mobileFiltersOpen && (
@@ -484,21 +602,34 @@ export default function Browse({
             aria-modal="true"
             aria-label="Filters"
             tabIndex={-1}
-            className="fixed inset-x-0 bottom-16 top-16 z-40 overflow-y-auto bg-[#121216] p-4 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col bg-[#121216] lg:hidden"
           >
-            <h2 className="mb-2 pr-14 text-xs font-bold uppercase tracking-wider text-gray-400">
-              Filters
-            </h2>
-            {renderSidebar('mobile')}
-            <button
-              ref={filterCloseRef}
-              type="button"
-              onClick={() => setMobileFiltersOpen(false)}
-              className="absolute top-3 right-3 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-              aria-label="Close filters"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                Filters
+              </h2>
+              <button
+                ref={filterCloseRef}
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                aria-label="Close filters"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+              {renderSidebar('mobile')}
+            </div>
+            <div className="border-t border-white/10 bg-[#121216] p-4">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="w-full rounded-md bg-sky-400 px-4 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-sky-300"
+              >
+                Show {filtered.length} game{filtered.length !== 1 ? 's' : ''}
+              </button>
+            </div>
           </aside>
         )}
 
@@ -512,11 +643,35 @@ export default function Browse({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((g) => (
-                <GameCard key={g.slug} game={g} onOpen={onOpenGame} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+                {filtered.slice(0, visibleCount).map((g, index) => (
+                  <GameCard
+                    key={g.slug}
+                    game={g}
+                    onOpen={onOpenGame}
+                    priority={index < 4}
+                  />
+                ))}
+              </div>
+              {visibleCount < filtered.length && (
+                <div className="mt-8 flex flex-col items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((count) => count + PAGE_SIZE)
+                    }
+                    className="rounded-full border border-white/10 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300"
+                  >
+                    Load more games
+                  </button>
+                  <p className="text-xs text-gray-400">
+                    Showing {Math.min(visibleCount, filtered.length)} of{' '}
+                    {filtered.length}
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

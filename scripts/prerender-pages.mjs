@@ -58,6 +58,28 @@ function heroPreload(game) {
   )}" imagesrcset="${escapeHtml(srcset)}" imagesizes="100vw" type="image/webp" />`;
 }
 
+function boxPreload(game) {
+  const src = game.box_image ?? game.hero_image;
+  const entry = imageManifest[src];
+  const variants = entry?.variants;
+  if (!variants || variants.length === 0) return null;
+  const largest = variants[variants.length - 1];
+  const srcset = variants
+    .map((variant) => `${variant.url} ${variant.width}w`)
+    .join(', ');
+  return `<link rel="preload" as="image" href="${escapeHtml(
+    largest.url
+  )}" imagesrcset="${escapeHtml(
+    srcset
+  )}" imagesizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw" type="image/webp" />`;
+}
+
+function apiPreload(path) {
+  return `<link rel="preload" href="${escapeHtml(
+    path
+  )}" as="fetch" crossorigin="anonymous" />`;
+}
+
 function gameJsonLd(game) {
   const priced = (game.game_prices ?? []).filter(
     (price) => price.price !== null
@@ -135,7 +157,15 @@ function gameJsonLd(game) {
   };
 }
 
-function seoBlock({ title, description, path, image, noindex = false, game }) {
+function seoBlock({
+  title,
+  description,
+  path,
+  image,
+  noindex = false,
+  game,
+  preloads = [],
+}) {
   const canonical = absolute(path);
   const imageUrl = absolute(image ?? DEFAULT_IMAGE);
   const summary = truncate(description);
@@ -148,6 +178,7 @@ function seoBlock({ title, description, path, image, noindex = false, game }) {
   ];
   const preload = game ? heroPreload(game) : null;
   if (preload) lines.push(preload);
+  for (const extra of preloads) if (extra) lines.push(extra);
   lines.push(
     '',
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
@@ -207,16 +238,24 @@ for (const game of games) {
     path: gamePath(game.slug),
     image: game.hero_image ?? game.box_image,
     game,
+    preloads: [apiPreload(`/api/game/${encodeURIComponent(game.slug)}`)],
   });
   const directory = join(dist, 'game');
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, `${game.slug}.html`), renderPage(block));
 }
 
+const browsePreloads = [...games]
+  .sort((a, b) => (a.title < b.title ? -1 : a.title > b.title ? 1 : 0))
+  .slice(0, 2)
+  .map(boxPreload)
+  .filter(Boolean);
+
 const browseBlock = seoBlock({
   title: `Browse ${games.length} Games — ${SITE_NAME}`,
   description: `Browse ${games.length} games by genre, platform, price, and rating. Compare live store prices and find your next game.`,
   path: '/browse',
+  preloads: browsePreloads,
 });
 await writeFile(join(dist, 'browse.html'), renderPage(browseBlock));
 

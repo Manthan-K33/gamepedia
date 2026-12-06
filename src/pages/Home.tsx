@@ -1,21 +1,53 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Star, Info } from 'lucide-react';
-import type { GameSummary } from '@/lib/types';
-import { formatPrice, lowestPrice } from '@/lib/games';
+import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import type { Filters, GameSummary } from '@/lib/types';
+import { discountPercent, formatPrice, lowestPrice } from '@/lib/games';
 import { heroFit, heroSrcSet, isTransparentHero } from '@/lib/images';
 import GameCard from '@/components/GameCard';
+import { EditorialCard } from '@/components/editorial/EditorialCard';
+import { SectionHeader } from '@/components/editorial/SectionHeader';
 
 interface HomeProps {
   games: GameSummary[];
   onOpenGame: (slug: string) => void;
   onBrowse: () => void;
+  onBrowseFilters: (patch: Partial<Filters>) => void;
 }
 
-export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
+function bestDiscount(game: GameSummary): number {
+  return game.game_prices.reduce((max, price) => {
+    const value = discountPercent(price);
+    return value !== null && value > max ? value : max;
+  }, 0);
+}
+
+function ViewAll({
+  onClick,
+  label = 'View all',
+}: {
+  onClick: () => void;
+  label?: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className="group flex items-center gap-1 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300"
+    >
+      {label}
+      <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+    </button>
+  );
+}
+
+export default function Home({
+  games,
+  onOpenGame,
+  onBrowse,
+  onBrowseFilters,
+}: HomeProps) {
   const featured = games.filter((g) => g.featured);
   const hero = featured.length > 0 ? featured : games.slice(0, 4);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(18);
 
   if (games.length === 0) return null;
 
@@ -26,14 +58,56 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
   const heroIsLogo = isTransparentHero(heroArt);
   const heroIsPoster = heroIsContained && !heroIsLogo;
   const heroIsWide = !heroIsContained && !heroIsLogo;
-  const visible = games.slice(0, visibleCount);
-  const hasMore = visibleCount < games.length;
 
-  const goTo = (slug: string) => {
-    // `heroIndex` indexes the featured list, not the full catalog.
-    const idx = hero.findIndex((g) => g.slug === slug);
-    if (idx >= 0) setHeroIndex(idx);
-  };
+  const heroSlugs = new Set(hero.map((g) => g.slug));
+  const railSlugs = [
+    'elden-ring',
+    'forza-horizon-5',
+    'ghost-of-tsushima',
+    'hollow-knight',
+  ];
+  const railGames = railSlugs
+    .map((slug) => games.find((game) => game.slug === slug))
+    .filter((game): game is GameSummary => Boolean(game));
+
+  const editorsPicks = games
+    .filter((g) => !heroSlugs.has(g.slug))
+    .sort(
+      (a, b) =>
+        (b.rating ?? 0) - (a.rating ?? 0) || a.title.localeCompare(b.title)
+    )
+    .slice(0, 8);
+
+  const seen = new Set([
+    ...heroSlugs,
+    ...editorsPicks.map((game) => game.slug),
+  ]);
+
+  const priceDrops = games
+    .filter((game) => !seen.has(game.slug))
+    .map((game) => ({ game, discount: bestDiscount(game) }))
+    .filter((entry) => entry.discount >= 10)
+    .sort((a, b) => b.discount - a.discount)
+    .slice(0, 4);
+
+  for (const entry of priceDrops) seen.add(entry.game.slug);
+
+  const recentlyAdded = games
+    .filter((game) => game.release_date && !seen.has(game.slug))
+    .sort((a, b) =>
+      (b.release_date ?? '').localeCompare(a.release_date ?? '')
+    )
+    .slice(0, 8);
+
+  const genreCounts = new Map<string, number>();
+  for (const game of games) {
+    for (const genre of game.genres) {
+      genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
+    }
+  }
+  const topGenres = [...genreCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 8);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -121,20 +195,19 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
               : 'sm:pb-5'
           }`}
         >
-          <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
-            Featured
+          <span className="rounded border border-sky-400/30 bg-sky-400/10 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+            Featured game
           </span>
           <h1 className="mt-3 max-w-2xl text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
             {current.title}
           </h1>
-          <p className="mt-2 flex items-center gap-3 text-sm text-gray-300">
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300">
             {current.rating !== null && (
-              <span className="flex items-center gap-1 font-semibold text-amber-400">
-                <Star className="h-4 w-4" fill="currentColor" />
-                {Number(current.rating).toFixed(0)}
+              <span className="font-semibold text-amber-400">
+                Metacritic {Number(current.rating).toFixed(0)}
               </span>
             )}
-            {current.genres.join(' • ')}
+            <span>{current.genres.join(' • ')}</span>
           </p>
           <p className="mt-2 hidden max-w-xl text-sm leading-relaxed text-gray-300 lg:block">
             {current.short_description}
@@ -200,73 +273,134 @@ export default function Home({ games, onOpenGame, onBrowse }: HomeProps) {
         </div>
       </section>
 
-      {/* Small hero selector strip */}
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {hero.slice(0, 4).map((g) => (
-          <button
-            key={g.slug}
-            onClick={() => goTo(g.slug)}
-            aria-pressed={g.slug === current.slug}
-            aria-label={`Show ${g.title} in the featured carousel`}
-            className={`overflow-hidden rounded-lg border text-left transition-all ${
-              g.slug === current.slug
-                ? 'border-sky-400 ring-1 ring-sky-400/50'
-                : 'border-white/5 opacity-70 hover:opacity-100'
-            }`}
-          >
-            <img
-              src={g.hero_image ?? ''}
-              srcSet={heroSrcSet(g.hero_image)}
-              sizes="(min-width: 640px) 25vw, 45vw"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={
-                isTransparentHero(g.hero_image)
-                  ? 'aspect-[16/7] w-full bg-gradient-to-br from-slate-200 to-slate-500 object-contain p-2'
-                  : 'aspect-[16/7] w-full object-cover object-center'
-              }
-            />
-            <span className="block truncate px-2 py-1.5 text-xs font-semibold text-white">
-              {g.title}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* All games */}
-      <section className="mt-10">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold text-white">Discover</h2>
-            <p className="mt-1 text-sm text-gray-400">
-              Showing {visible.length} of {games.length} games
-            </p>
+      {/* Featured rail */}
+      {railGames.length > 0 && (
+        <section className="mt-10 sm:mt-12">
+          <SectionHeader
+            eyebrow="Curated"
+            title="Featured this week"
+            action={<ViewAll onClick={onBrowse} label="All games" />}
+          />
+          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {railGames.map((game) => (
+              <EditorialCard
+                key={game.slug}
+                game={game}
+                className="w-[85vw] shrink-0 snap-start sm:w-auto"
+              />
+            ))}
           </div>
-          <button
-            onClick={onBrowse}
-            className="rounded px-3 py-1.5 text-sm font-semibold text-sky-400 transition-colors hover:bg-white/5 hover:text-sky-300"
-          >
-            Browse all games
-          </button>
-        </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {visible.map((g) => (
-            <GameCard key={g.slug} game={g} onOpen={onOpenGame} />
+        </section>
+      )}
+
+      {/* Editor's picks */}
+      <section className="mt-12 sm:mt-16">
+        <SectionHeader
+          eyebrow="The shortlist"
+          title="Editor's picks"
+          description="The best-reviewed games in the library right now."
+          action={
+            <ViewAll
+              onClick={() => onBrowseFilters({ sort: 'rating-desc' })}
+            />
+          }
+        />
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {editorsPicks.map((game) => (
+            <GameCard key={game.slug} game={game} onOpen={onOpenGame} />
           ))}
         </div>
-        {hasMore && (
-          <div className="mt-8 flex justify-center">
-            <button
-              onClick={() =>
-                setVisibleCount((count) => Math.min(count + 18, games.length))
-              }
-              className="rounded-full border border-white/10 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300"
-            >
-              Show more games
-            </button>
+      </section>
+
+      {/* Price drops */}
+      {priceDrops.length > 0 && (
+        <section className="mt-12 sm:mt-16">
+          <SectionHeader
+            eyebrow="Deals"
+            title="Price drops"
+            description="The biggest discounts across the stores we track."
+            action={
+              <ViewAll
+                onClick={() =>
+                  onBrowseFilters({ onSaleOnly: true, sort: 'price-asc' })
+                }
+              />
+            }
+          />
+          <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {priceDrops.map(({ game }) => (
+              <GameCard key={game.slug} game={game} onOpen={onOpenGame} />
+            ))}
           </div>
-        )}
+        </section>
+      )}
+
+      {/* Genres */}
+      <section className="mt-12 sm:mt-16">
+        <SectionHeader
+          eyebrow="Explore"
+          title="Browse by genre"
+          action={<ViewAll onClick={onBrowse} label="All games" />}
+        />
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {topGenres.map(([genre, count]) => (
+            <button
+              key={genre}
+              onClick={() => onBrowseFilters({ genres: [genre] })}
+              aria-label={`Browse ${genre} games`}
+              className="group flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-ink-800 px-4 py-3 text-left transition-colors hover:border-sky-400/40 hover:bg-ink-700"
+            >
+              <span className="font-display text-base font-bold text-white">
+                {genre}
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-gray-400">
+                {count}
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Recently added */}
+      {recentlyAdded.length > 0 && (
+        <section className="mt-12 sm:mt-16">
+          <SectionHeader
+            eyebrow="Fresh in the library"
+            title="Recently added"
+            description="The newest release dates in the catalog."
+            action={
+              <ViewAll
+                onClick={() => onBrowseFilters({ sort: 'release-desc' })}
+              />
+            }
+          />
+          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {recentlyAdded.map((game) => (
+              <GameCard key={game.slug} game={game} onOpen={onOpenGame} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Closing CTA */}
+      <section className="mt-14 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-ink-800 via-ink-800 to-ink-700 px-6 py-10 text-center sm:mt-20 sm:px-10 sm:py-14">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-300">
+          The full library
+        </p>
+        <h2 className="mx-auto mt-3 max-w-xl text-balance font-display text-2xl font-bold tracking-display text-white sm:text-3xl">
+          Find your next game
+        </h2>
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-gray-400">
+          Browse all {games.length} games by genre, platform, price, and rating.
+          Compare store prices before you buy.
+        </p>
+        <button
+          onClick={onBrowse}
+          className="mt-6 rounded-md bg-sky-400 px-6 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-sky-300"
+        >
+          Browse the library
+        </button>
       </section>
     </div>
   );

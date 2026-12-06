@@ -461,7 +461,12 @@ export default function App() {
     );
   } else {
     content = (
-      <Home games={games} onOpenGame={openGame} onBrowse={goBrowse} />
+      <Home
+        games={games}
+        onOpenGame={openGame}
+        onBrowse={goBrowse}
+        onBrowseFilters={openWithFilters}
+      />
     );
   }
 
@@ -493,7 +498,11 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {content}
       </main>
-      <Footer />
+      <Footer
+        onNavigate={navigate}
+        onBrowseFilters={openWithFilters}
+        gameCount={games.length}
+      />
     </div>
   );
 }

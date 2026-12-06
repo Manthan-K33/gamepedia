@@ -10,9 +10,10 @@ import GameCover from '@/components/GameCover';
 interface GameCardProps {
   game: GameSummary;
   onOpen: (slug: string) => void;
+  priority?: boolean;
 }
 
-export default function GameCard({ game, onOpen }: GameCardProps) {
+export default function GameCard({ game, onOpen, priority = false }: GameCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const { has, toggle } = useWishlist();
 
@@ -43,7 +44,10 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
                 srcSet={imageSrcSet(cover)}
                 sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
                 alt={`${game.title} logo`}
-                loading="lazy"
+                loading={priority ? 'eager' : 'lazy'}
+                {...(priority
+                  ? ({ fetchpriority: 'high' } as Record<string, string>)
+                  : {})}
                 decoding="async"
                 className="max-h-24 w-full object-contain"
                 onError={() => setImageFailed(true)}
@@ -56,7 +60,10 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
             srcSet={imageSrcSet(cover)}
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw"
             alt={`${game.title} cover art`}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            {...(priority
+              ? ({ fetchpriority: 'high' } as Record<string, string>)
+              : {})}
             decoding="async"
             onError={() => setImageFailed(true)}
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
@@ -82,7 +89,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
               : `Add ${game.title} to wishlist`
           }
           aria-pressed={wishlisted}
-          className={`absolute bottom-2 right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur transition-colors ${
+          className={`absolute bottom-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur transition-colors ${
             wishlisted
               ? 'bg-rose-500 text-white'
               : 'bg-black/50 text-gray-300 hover:bg-black/70 hover:text-white'
@@ -95,7 +102,7 @@ export default function GameCard({ game, onOpen }: GameCardProps) {
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h3 className="line-clamp-1 text-sm font-semibold text-white">
+            <h3 className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-white">
               <a
                 href={gamePath(game.slug)}
                 onClick={(event) => {
