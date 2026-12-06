@@ -4,6 +4,7 @@ import {
   discountPercent,
   formatPrice,
   lowestPrice,
+  normalizeGame,
   storeHref,
 } from './games';
 import type { Game, Price } from './types';
@@ -129,6 +130,50 @@ describe('formatPrice', () => {
 
   it('formats a USD amount', () => {
     expect(formatPrice(19.99)).toBe('$19.99');
+  });
+});
+
+describe('normalizeGame', () => {
+  it('derives one observation per priced store when history is missing', () => {
+    const game = normalizeGame(
+      {
+        game_prices: [
+          price({ id: 'paid', price: 20 }),
+          price({ id: 'free', price: 0, platform_id: 3, platforms: { ...steam, id: 3, name: 'Xbox' } }),
+          price({ id: 'missing', price: null }),
+        ],
+        price_history: [],
+      } as unknown as Game,
+      '2026-12-05T14:32:03.694Z'
+    );
+
+    expect(game.price_history).toHaveLength(2);
+    expect(game.price_history[0]).toMatchObject({
+      platform_id: 1,
+      price: 20,
+      recorded_at: '2026-12-05T14:32:03.694Z',
+    });
+    expect(game.price_history[1].price).toBe(0);
+  });
+
+  it('keeps a real history untouched', () => {
+    const history = [
+      {
+        platform_id: 1,
+        price: 15,
+        regular_price: 20,
+        on_sale: true,
+        currency: 'USD',
+        recorded_at: '2026-12-01',
+        platforms: steam,
+      },
+    ];
+    const game = normalizeGame(
+      { game_prices: [price()], price_history: history } as unknown as Game,
+      '2026-12-05'
+    );
+
+    expect(game.price_history).toEqual(history);
   });
 });
 

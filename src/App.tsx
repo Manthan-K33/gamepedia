@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
 import Browse from '@/pages/Browse';
-import GameDetail from '@/pages/GameDetail';
+import GameDetail, { GameDetailPreview } from '@/pages/GameDetail';
 import Wishlist from '@/pages/Wishlist';
 import type { Filters, Game, GameSummary, Platform } from '@/lib/types';
 import {
@@ -363,7 +363,13 @@ export default function App() {
         />
       );
     } else if (!detail || detail.slug !== route.slug || detail.loading) {
-      content = (
+      content = activeSummary ? (
+        <GameDetailPreview
+          summary={activeSummary}
+          onBack={() => navigate('-1')}
+          onFilterGenre={(genre) => openWithFilters({ genres: [genre] })}
+        />
+      ) : (
         <div
           className="mx-auto max-w-7xl px-4 py-6 sm:px-6"
           aria-busy="true"
@@ -371,14 +377,6 @@ export default function App() {
         >
           <div className="h-4 w-16 animate-pulse rounded bg-white/5" />
           <div className="mt-4 h-[300px] animate-pulse rounded-xl bg-white/5 sm:h-[380px]" />
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-16 animate-pulse rounded-lg border border-white/5 bg-white/[0.03]"
-              />
-            ))}
-          </div>
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
             <div className="space-y-4">
               <div className="h-40 animate-pulse rounded-lg bg-white/5" />

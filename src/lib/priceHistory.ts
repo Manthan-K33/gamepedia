@@ -97,8 +97,10 @@ export function buildPriceChart(
   const max = rawMin === rawMax ? rawMax + 1 : rawMax;
   const span = max - min || 1;
 
-  const first = time(series.points[0].recorded_at);
-  const last = time(series.points[series.points.length - 1]?.recorded_at ?? '');
+  // Date gaps at either end should not stretch the axis beyond the data that
+  // is actually plotted.
+  const first = time(priced[0].recorded_at);
+  const last = time(priced[priced.length - 1].recorded_at);
   const timeSpan = Math.max(1, last - first);
 
   const points = priced.map((point) => {
@@ -114,6 +116,32 @@ export function buildPriceChart(
     path: points.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '),
     min,
     max,
+  };
+}
+
+export interface HistorySpan {
+  /** Distinct days on which at least one store was checked. */
+  checkCount: number;
+  firstDate: string | null;
+  lastDate: string | null;
+}
+
+/**
+ * Summarizes the actual window covered by the snapshot instead of claiming a
+ * fixed 180-day history the data does not have yet.
+ */
+export function historySpan(history: PriceHistoryPoint[]): HistorySpan {
+  const dates = [
+    ...new Set(
+      history
+        .map((point) => point.recorded_at.slice(0, 10))
+        .filter((date) => date.length === 10)
+    ),
+  ].sort();
+  return {
+    checkCount: dates.length,
+    firstDate: dates[0] ?? null,
+    lastDate: dates[dates.length - 1] ?? null,
   };
 }
 

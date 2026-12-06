@@ -54,8 +54,9 @@ export default function Header({
   search,
   onSearch,
 }: HeaderProps) {
-  const isBrowse = route.startsWith('/browse');
-  const isHome = route === '/' || route.startsWith('/game/');
+  const isHome = route === '/';
+  // Game pages belong to the Browse section even though they use /game/<slug>.
+  const isBrowse = route.startsWith('/browse') || route.startsWith('/game/');
   const isWishlist = route.startsWith('/wishlist');
   const { count: wishlistCount } = useWishlist();
 
@@ -170,20 +171,36 @@ export default function Header({
             <button
               key={item.label}
               onClick={() => onNavigate(item.route)}
-              className={`rounded px-3 py-1.5 text-sm font-semibold transition-colors ${
+              aria-current={
                 item.active
-                  ? 'text-white'
+                  ? route === item.route
+                    ? 'page'
+                    : 'true'
+                  : undefined
+              }
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${
+                item.active
+                  ? 'bg-white/10 text-white'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
+              {item.active && (
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-sky-400"
+                />
+              )}
               {item.label}
             </button>
           ))}
           <button
             onClick={() => onNavigate('/wishlist')}
             aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
-            className={`flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold transition-colors ${
-              isWishlist ? 'text-white' : 'text-gray-400 hover:text-white'
+            aria-current={isWishlist ? 'page' : undefined}
+            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${
+              isWishlist
+                ? 'bg-rose-500/10 text-white'
+                : 'text-gray-400 hover:text-white'
             }`}
           >
             <Heart
@@ -312,20 +329,37 @@ export default function Header({
         <nav className="flex items-center gap-0.5 md:hidden">
           <button
             onClick={() => onNavigate('/')}
-            className={`min-h-11 rounded px-2 py-2.5 text-xs font-semibold sm:text-sm ${isHome ? 'text-white' : 'text-gray-400'}`}
+            aria-current={isHome ? 'page' : undefined}
+            className={`flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-2.5 text-xs font-semibold sm:text-sm ${
+              isHome ? 'bg-white/10 text-white' : 'text-gray-400'
+            }`}
           >
             Home
           </button>
           <button
             onClick={() => onNavigate('/browse')}
-            className={`min-h-11 rounded px-2 py-2.5 text-xs font-semibold sm:text-sm ${isBrowse ? 'text-white' : 'text-gray-400'}`}
+            aria-current={
+              isBrowse
+                ? route === '/browse'
+                  ? 'page'
+                  : 'true'
+                : undefined
+            }
+            className={`flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-2.5 text-xs font-semibold sm:text-sm ${
+              isBrowse ? 'bg-white/10 text-white' : 'text-gray-400'
+            }`}
           >
             Browse
           </button>
           <button
             onClick={() => onNavigate('/wishlist')}
             aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
-            className={`relative flex min-h-11 min-w-11 items-center justify-center rounded p-2.5 ${isWishlist ? 'text-rose-400' : 'text-gray-400 hover:text-white'}`}
+            aria-current={isWishlist ? 'page' : undefined}
+            className={`relative flex min-h-11 min-w-11 items-center justify-center rounded-md p-2.5 ${
+              isWishlist
+                ? 'bg-rose-500/10 text-rose-400'
+                : 'text-gray-400 hover:text-white'
+            }`}
           >
             <Heart className="h-5 w-5" fill={isWishlist ? 'currentColor' : 'none'} />
             {wishlistCount > 0 && (

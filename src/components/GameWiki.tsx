@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type HlsType from 'hls.js';
 import {
-  BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
   Images,
-  Languages as LanguagesIcon,
   Monitor,
+  MonitorSmartphone,
   Play,
+  Tag as TagIcon,
   X,
   Youtube,
 } from 'lucide-react';
@@ -17,7 +18,6 @@ import type {
   DescriptionSection,
   GameRequirements,
   GameVideo,
-  GameWiki,
   Screenshot,
 } from '@/lib/types';
 import { SectionCard } from '@/components/SectionCard';
@@ -36,7 +36,10 @@ function RichText({ text }: { text: string }) {
           return (
             <ul key={index} className="mt-2 space-y-1.5">
               {lines.map((line, i) => (
-                <li key={i} className="flex gap-2 text-sm leading-relaxed text-gray-300">
+                <li
+                  key={i}
+                  className="flex gap-2 text-sm leading-relaxed text-gray-300"
+                >
                   <span className="text-sky-400">•</span>
                   <span>{line.replace(/^•\s*/, '')}</span>
                 </li>
@@ -45,7 +48,10 @@ function RichText({ text }: { text: string }) {
           );
         }
         return (
-          <p key={index} className="mt-2 text-sm leading-relaxed text-gray-300 first:mt-0">
+          <p
+            key={index}
+            className="mt-2 text-sm leading-relaxed text-gray-300 first:mt-0"
+          >
             {lines.join(' ')}
           </p>
         );
@@ -54,13 +60,41 @@ function RichText({ text }: { text: string }) {
   );
 }
 
-export function ScreenshotGallery({
-  title,
-  shots,
+function CollapsibleText({
+  text,
+  threshold = 420,
+  children,
 }: {
-  title: string;
-  shots: Screenshot[];
+  text: string;
+  threshold?: number;
+  children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const collapsible = text.length > threshold;
+
+  return (
+    <div className="relative mt-3">
+      <div className={collapsible && !open ? 'max-h-56 overflow-hidden' : ''}>
+        {children}
+      </div>
+      {collapsible && !open && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-800 to-transparent" />
+      )}
+      {collapsible && (
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          className="relative z-10 mt-3 text-xs font-semibold text-sky-300 transition-colors hover:text-sky-200"
+        >
+          {open ? 'Show less' : 'Read more'}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function GalleryBody({ title, shots }: { title: string; shots: Screenshot[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -94,8 +128,8 @@ export function ScreenshotGallery({
   const current = openIndex === null ? null : shots[openIndex];
 
   return (
-    <SectionCard id="media" title="Screenshots" icon={Images}>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {visible.map((shot, index) => (
           <button
             key={shot.full}
@@ -185,11 +219,11 @@ export function ScreenshotGallery({
           </button>
         </div>
       )}
-    </SectionCard>
+    </>
   );
 }
 
-export function GameTrailer({
+function TrailerBody({
   title,
   videos,
   steamAppId,
@@ -250,11 +284,9 @@ export function GameTrailer({
   }, [active, video]);
 
   return (
-    <SectionCard
-      id="trailer"
-      title="Gameplay trailer"
-      icon={Play}
-      action={
+    <>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-bold text-white">Trailer</h3>
         <a
           href={youtubeUrl}
           target="_blank"
@@ -264,13 +296,13 @@ export function GameTrailer({
           <Youtube className="h-3.5 w-3.5" />
           More videos
         </a>
-      }
-    >
+      </div>
+
       {!active && video && (
         <button
           type="button"
           onClick={() => setActive(true)}
-          className="group relative mt-4 block w-full overflow-hidden rounded-lg border border-white/5 bg-black"
+          className="group relative mt-3 block w-full overflow-hidden rounded-lg border border-white/5 bg-black"
         >
           {video.poster && (
             <img
@@ -314,7 +346,7 @@ export function GameTrailer({
       )}
 
       {active && video && (
-        <div className="mt-4">
+        <div className="mt-3">
           <video
             key={video.hls}
             ref={videoRef}
@@ -368,118 +400,185 @@ export function GameTrailer({
           )}
         </div>
       )}
+    </>
+  );
+}
+
+export function MediaSection({
+  title,
+  videos,
+  steamAppId,
+  screenshots,
+}: {
+  title: string;
+  videos: GameVideo[];
+  steamAppId?: number | null;
+  screenshots: Screenshot[];
+}) {
+  return (
+    <SectionCard
+      id="media"
+      title="Media"
+      icon={Images}
+      eyebrow="Watch & see"
+    >
+      <TrailerBody title={title} videos={videos} steamAppId={steamAppId} />
+      {screenshots.length > 0 && (
+        <div className="mt-6 border-t border-white/5 pt-5">
+          <h3 className="text-sm font-bold text-white">Screenshots</h3>
+          <GalleryBody title={title} shots={screenshots} />
+        </div>
+      )}
     </SectionCard>
   );
 }
 
 export function GameplayCard({
   sections,
+  features = [],
+  wikiGameplay,
+  wikiUrl,
+  tags = [],
+  platforms = [],
+  onFilterTag,
+  onFilterPlatform,
 }: {
   sections: DescriptionSection[];
+  features?: string[];
+  wikiGameplay?: string | null;
+  wikiUrl?: string;
+  tags?: string[];
+  platforms?: string[];
+  onFilterTag?: (tag: string) => void;
+  onFilterPlatform?: (platform: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const total = sections.reduce((n, section) => n + section.body.length, 0);
-  const collapsible = total > 420;
+  const storeText = sections
+    .map((section) => `${section.heading} ${section.body}`)
+    .join(' ');
 
   return (
     <SectionCard
       id="gameplay"
-      title="Gameplay & features"
+      title="Gameplay"
       icon={Play}
-      action={
-        collapsible ? (
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            className="text-[11px] font-semibold text-sky-300 transition-colors hover:text-sky-200"
-          >
-            {open ? 'Show less' : 'Read more'}
-          </button>
-        ) : undefined
-      }
+      eyebrow="How it plays"
     >
-      <div className="relative mt-3">
-        <div className={collapsible && !open ? 'max-h-56 overflow-hidden' : ''}>
-          {sections.map((section, index) => (
-            <div key={`${section.heading}-${index}`} className="mt-4 first:mt-0">
-              <h3 className="text-sm font-bold text-white">{section.heading}</h3>
-              <RichText text={section.body} />
-            </div>
+      {features.length > 0 && (
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {features.map((feature) => (
+            <li
+              key={feature}
+              className="flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 text-xs text-gray-300"
+            >
+              <Check className="h-3 w-3 text-emerald-400" />
+              {feature}
+            </li>
           ))}
-        </div>
-        {collapsible && !open && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
-        )}
-      </div>
-      <p className="mt-3 text-[11px] text-gray-400">
-        Description from the Steam store page.
-      </p>
-    </SectionCard>
-  );
-}
+        </ul>
+      )}
 
-export function WikiGameplayCard({
-  text,
-  url,
-}: {
-  text: string;
-  url?: string;
-}) {
-  const [open, setOpen] = useState(false);
-  const collapsible = text.length > 480;
-  return (
-    <SectionCard
-      id="how-it-plays"
-      title="How it plays"
-      icon={BookOpen}
-      action={
-        collapsible ? (
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            className="text-[11px] font-semibold text-sky-300 transition-colors hover:text-sky-200"
-          >
-            {open ? 'Show less' : 'Read more'}
-          </button>
-        ) : undefined
-      }
-    >
-      <div className="relative mt-3">
-        <div className={collapsible && !open ? 'max-h-56 overflow-hidden' : ''}>
-          <RichText text={text} />
+      {platforms.length > 0 && (
+        <div className="mt-4">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+            <MonitorSmartphone className="h-3.5 w-3.5" />
+            Available on
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {platforms.map((platform) => (
+              <button
+                key={platform}
+                type="button"
+                onClick={() => onFilterPlatform?.(platform)}
+                className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-medium text-gray-300 transition-colors hover:border-sky-400/40 hover:text-sky-200"
+              >
+                {platform}
+              </button>
+            ))}
+          </div>
         </div>
-        {collapsible && !open && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
-        )}
-      </div>
-      <p className="mt-3 text-[11px] text-gray-400">
-        Gameplay summary from{' '}
-        {url ? (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-sky-300 hover:text-sky-200"
-          >
-            Wikipedia
-          </a>
-        ) : (
-          'Wikipedia'
-        )}
-        , available under CC BY-SA 4.0.
-      </p>
+      )}
+
+      {sections.length > 0 && (
+        <div className="mt-5">
+          <h3 className="text-sm font-bold text-white">From the store page</h3>
+          <CollapsibleText text={storeText}>
+            {sections.map((section, index) => (
+              <div
+                key={`${section.heading}-${index}`}
+                className="mt-4 first:mt-0"
+              >
+                <h4 className="text-sm font-semibold text-gray-200">
+                  {section.heading}
+                </h4>
+                <RichText text={section.body} />
+              </div>
+            ))}
+          </CollapsibleText>
+          <p className="mt-3 text-[11px] text-gray-400">
+            Description from the Steam store page.
+          </p>
+        </div>
+      )}
+
+      {wikiGameplay && (
+        <div className="mt-6 border-t border-white/5 pt-5">
+          <h3 className="text-sm font-bold text-white">How it plays</h3>
+          <CollapsibleText text={wikiGameplay} threshold={480}>
+            <RichText text={wikiGameplay} />
+          </CollapsibleText>
+          <p className="mt-3 text-[11px] text-gray-400">
+            Gameplay summary from{' '}
+            {wikiUrl ? (
+              <a
+                href={wikiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-sky-300 hover:text-sky-200"
+              >
+                Wikipedia
+              </a>
+            ) : (
+              'Wikipedia'
+            )}
+            , available under CC BY-SA 4.0.
+          </p>
+        </div>
+      )}
+
+      {tags.length > 0 && (
+        <div className="mt-6 border-t border-white/5 pt-4">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+            <TagIcon className="h-3.5 w-3.5" />
+            Tags
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => onFilterTag?.(tag)}
+                className="rounded-full bg-sky-400/10 px-2.5 py-1 text-xs font-medium text-sky-200 transition-colors hover:bg-sky-400/20"
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </SectionCard>
   );
 }
 
 export function RequirementsCard({
   requirements,
+  languages = [],
 }: {
   requirements: GameRequirements;
+  languages?: string[];
 }) {
   const [open, setOpen] = useState(false);
+  const [allLanguages, setAllLanguages] = useState(false);
+  const visibleLanguages = allLanguages ? languages : languages.slice(0, 8);
   const columns = [
     { label: 'Minimum', value: requirements.minimum },
     { label: 'Recommended', value: requirements.recommended },
@@ -490,6 +589,7 @@ export function RequirementsCard({
       id="requirements"
       title="System requirements"
       icon={Monitor}
+      eyebrow="Before you install"
       action={
         <button
           type="button"
@@ -521,7 +621,10 @@ export function RequirementsCard({
               </h3>
               <ul className="mt-2 space-y-1.5">
                 {column.value!.split('\n').map((line) => (
-                  <li key={line} className="text-sm leading-relaxed text-gray-300">
+                  <li
+                    key={line}
+                    className="text-sm leading-relaxed text-gray-300"
+                  >
                     {line}
                   </li>
                 ))}
@@ -530,90 +633,36 @@ export function RequirementsCard({
           ))}
         </div>
       )}
-      <p className="mt-3 text-[11px] text-gray-400">
-        PC specifications from the Steam store page.
-      </p>
-    </SectionCard>
-  );
-}
-
-export function WikiOverviewCard({ wiki }: { wiki: GameWiki }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <SectionCard
-      id="wiki"
-      title="From Wikipedia"
-      icon={BookOpen}
-      action={
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          className="text-[11px] font-semibold text-sky-300 transition-colors hover:text-sky-200"
-        >
-          {open ? 'Show less' : 'Read more'}
-        </button>
-      }
-    >
-      <div className="relative mt-3">
-        <div className={open ? '' : 'max-h-40 overflow-hidden'}>
-          <p className="text-sm leading-relaxed text-gray-300">{wiki.extract}</p>
+      {languages.length > 0 && (
+        <div className="mt-5 border-t border-white/5 pt-4">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+            Languages
+          </h3>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {visibleLanguages.map((language) => (
+              <span
+                key={language}
+                className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-gray-300"
+              >
+                {language}
+              </span>
+            ))}
+          </div>
+          {languages.length > 8 && (
+            <button
+              type="button"
+              onClick={() => setAllLanguages((value) => !value)}
+              aria-expanded={allLanguages}
+              className="mt-2 min-h-9 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
+            >
+              {allLanguages ? 'Show fewer' : `+${languages.length - 8} more`}
+            </button>
+          )}
         </div>
-        {!open && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1a1a22] to-transparent" />
-        )}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-400">
-        <a
-          href={wiki.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1 font-semibold text-sky-300 hover:text-sky-200"
-        >
-          Read the full article on Wikipedia
-          <ExternalLink className="h-3 w-3" />
-        </a>
-        <span>Text available under CC BY-SA 4.0</span>
-      </div>
-    </SectionCard>
-  );
-}
-
-export function LanguagesCard({ languages }: { languages: string[] }) {
-  const [open, setOpen] = useState(false);
-  const visible = open ? languages : languages.slice(0, 8);
-  return (
-    <SectionCard title="Languages" icon={LanguagesIcon}>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {visible.map((language) => (
-          <span
-            key={language}
-            className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-gray-300"
-          >
-            {language}
-          </span>
-        ))}
-      </div>
-      {languages.length > 8 && (
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="mt-2 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
-        >
-          {open ? 'Show fewer' : `+${languages.length - 8} more`}
-        </button>
       )}
-      <p className="mt-2 text-[11px] text-gray-400">
-        Interface and subtitle languages listed by the store.
+      <p className="mt-3 text-[11px] text-gray-400">
+        PC specifications and languages from the Steam store page.
       </p>
     </SectionCard>
-  );
-}
-
-export function WikiFootnote({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-lg border border-white/5 bg-[#1a1a22] p-4 text-xs leading-relaxed text-gray-400">
-      {children}
-    </div>
   );
 }

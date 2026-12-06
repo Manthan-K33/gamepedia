@@ -291,7 +291,11 @@ export default function Browse({
         list.sort(byTitle);
         break;
       case 'rating-desc':
-        list.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || byTitle(a, b));
+        list.sort(
+          (a, b) =>
+            (b.metacritic_score ?? -1) - (a.metacritic_score ?? -1) ||
+            byTitle(a, b)
+        );
         break;
       case 'release-desc':
       case 'release-asc': {

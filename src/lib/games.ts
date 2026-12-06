@@ -1,4 +1,10 @@
-import type { Game, GameSummary, Platform, Price } from './types';
+import type {
+  Game,
+  GameSummary,
+  Platform,
+  Price,
+  PriceHistoryPoint,
+} from './types';
 
 // The catalog lives in Cloudflare D1 and is served by the Pages Functions:
 //   /api/catalog       summary fields for lists and search
@@ -99,7 +105,9 @@ async function fetchSnapshotGame(slug: string): Promise<Game | null> {
   const game = (snapshot.games as unknown as Game[]).find(
     (entry) => entry.slug === slug
   );
-  return game ? normalizeGame(game) : null;
+  return game
+    ? normalizeGame(game, snapshot.prices_updated_at ?? snapshot.generated_at)
+    : null;
 }
 
 export async function fetchGame(slug: string): Promise<Game | null> {
@@ -113,7 +121,10 @@ export async function fetchGame(slug: string): Promise<Game | null> {
       if (!res.ok) throw new Error(`Game API returned ${res.status}`);
       const data: unknown = await res.json();
       assertGame(data);
-      return normalizeGame(data.game);
+      return normalizeGame(
+        data.game,
+        data.prices_updated_at ?? data.generated_at
+      );
     } catch (error) {
       // Local dev has no Functions runtime; read the checked-in snapshot.
       if (import.meta.env.DEV) return fetchSnapshotGame(slug);
@@ -216,19 +227,55 @@ export function normalizeGameSummary(game: GameSummary): GameSummary {
   };
 }
 
-export function normalizeGame(game: Game): Game {
+/**
+ * The checked-in snapshot (used by `vite dev` and older fallbacks) has current
+ * prices but no history rows. Treat today's snapshot as a single observation so
+ * the detail page can honestly show "tracking began" instead of hiding history
+ * entirely. Never invents price changes.
+ */
+function fallbackPriceHistory(
+  game: Game,
+  recordedAt?: string | null
+): PriceHistoryPoint[] {
+  const fallbackDate =
+    recordedAt ??
+    game.game_prices.find((price) => price.updated_at)?.updated_at ??
+    new Date().toISOString().slice(0, 10);
+
+  return game.game_prices
+    .filter((price) => price.price !== null)
+    .map((price) => ({
+      platform_id: price.platform_id,
+      price: price.price,
+      regular_price: price.regular_price,
+      on_sale: price.on_sale,
+      currency: price.currency,
+      recorded_at: price.updated_at ?? fallbackDate,
+      platforms: price.platforms,
+    }));
+}
+
+export function normalizeGame(
+  game: Game,
+  fallbackRecordedAt?: string | null
+): Game {
+  const history = Array.isArray(game.price_history)
+    ? game.price_history.map((point) => ({
+        ...point,
+        price: point.price !== null ? Number(point.price) : null,
+        regular_price:
+          point.regular_price !== null ? Number(point.regular_price) : null,
+      }))
+    : [];
+
   return {
     ...game,
     series: normalizeSeries(game.series),
     game_prices: normalizePrices(game.game_prices),
-    price_history: Array.isArray(game.price_history)
-      ? game.price_history.map((point) => ({
-          ...point,
-          price: point.price !== null ? Number(point.price) : null,
-          regular_price:
-            point.regular_price !== null ? Number(point.regular_price) : null,
-        }))
-      : [],
+    price_history:
+      history.length > 0
+        ? history
+        : fallbackPriceHistory(game, fallbackRecordedAt),
   };
 }
 

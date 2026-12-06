@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, Star, Tag } from 'lucide-react';
+import { Heart, Tag } from 'lucide-react';
 import type { GameSummary } from '@/lib/types';
 import { bestDeal, discountPercent, formatPrice } from '@/lib/games';
 import { gamePath } from '@/lib/routes';
@@ -126,10 +126,16 @@ export default function GameCard({ game, onOpen, priority = false }: GameCardPro
               </a>
             </h3>
           </div>
-          {game.rating !== null && (
+          {game.metacritic_score !== null && (
             <span className="flex shrink-0 items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-xs font-semibold text-amber-400">
-              <Star className="h-3 w-3" fill="currentColor" />
-              {Number(game.rating).toFixed(0)}
+              <span
+                aria-hidden="true"
+                className="text-[9px] font-bold uppercase tracking-wide text-amber-300/80"
+              >
+                MC
+              </span>
+              <span className="sr-only">Metacritic </span>
+              {Number(game.metacritic_score).toFixed(0)}
             </span>
           )}
         </div>

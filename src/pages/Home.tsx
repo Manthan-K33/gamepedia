@@ -74,7 +74,8 @@ export default function Home({
     .filter((g) => !heroSlugs.has(g.slug))
     .sort(
       (a, b) =>
-        (b.rating ?? 0) - (a.rating ?? 0) || a.title.localeCompare(b.title)
+        (b.metacritic_score ?? 0) - (a.metacritic_score ?? 0) ||
+        a.title.localeCompare(b.title)
     )
     .slice(0, 8);
 
@@ -202,9 +203,9 @@ export default function Home({
             {current.title}
           </h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300">
-            {current.rating !== null && (
+            {current.metacritic_score !== null && (
               <span className="font-semibold text-amber-400">
-                Metacritic {Number(current.rating).toFixed(0)}
+                Metacritic {Number(current.metacritic_score).toFixed(0)}
               </span>
             )}
             <span>{current.genres.join(' • ')}</span>

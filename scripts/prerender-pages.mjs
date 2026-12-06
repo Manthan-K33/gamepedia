@@ -157,6 +157,15 @@ function gameJsonLd(game) {
   };
 }
 
+function cheapestPrice(game) {
+  return (game?.game_prices ?? [])
+    .filter((price) => price.price !== null)
+    .reduce(
+      (best, price) => (!best || price.price < best.price ? price : best),
+      null
+    );
+}
+
 function seoBlock({
   title,
   description,
@@ -170,6 +179,7 @@ function seoBlock({
   const imageUrl = absolute(image ?? DEFAULT_IMAGE);
   const summary = truncate(description);
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+  const cheapest = game ? cheapestPrice(game) : null;
   const lines = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(summary)}" />`,
@@ -194,8 +204,16 @@ function seoBlock({
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(summary)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`
   );
+  if (cheapest) {
+    lines.push(
+      `<meta property="product:price:amount" content="${cheapest.price}" />`,
+      `<meta property="product:price:currency" content="${escapeHtml(
+        cheapest.currency || 'USD'
+      )}" />`
+    );
+  }
 
   if (game) {
     const keywords = [game.title, ...(game.genres ?? []), ...(game.tags ?? [])]
@@ -213,14 +231,73 @@ function seoBlock({
   return `<!-- seo:start -->\n    ${lines.join('\n    ')}\n    <!-- seo:end -->`;
 }
 
-function renderPage(block) {
+function gameSnapshot(game) {
+  const cheapest = cheapestPrice(game);
+  const entry = imageManifest[game.hero_image ?? game.box_image];
+  const variants = entry?.hero?.variants ?? entry?.variants ?? [];
+  const largest = variants[variants.length - 1];
+  const src = largest?.url ?? game.hero_image ?? game.box_image ?? '';
+  const srcset = variants
+    .map((variant) => `${variant.url} ${variant.width}w`)
+    .join(', ');
+  const score = game.metacritic_score ?? game.rating;
+  const year = game.release_date?.slice(0, 4);
+  const meta = [
+    score !== null && score !== undefined ? `Metacritic ${score}` : null,
+    year,
+    ...(game.genres ?? []).slice(0, 3),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  return `<noscript>
+      <div style="max-width:80rem;margin:0 auto;padding:2rem 1rem;color:#f8fafc;font-family:system-ui,sans-serif">
+        ${
+          src
+            ? `<img src="${escapeHtml(src)}"${
+                srcset
+                  ? ` srcset="${escapeHtml(srcset)}" sizes="100vw"`
+                  : ''
+              } alt="${escapeHtml(game.title)} artwork" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;background:#121218" />`
+            : ''
+        }
+        <p style="margin:1.5rem 0 0;color:#38bdf8;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">GamePedia</p>
+        <h1 style="margin:.5rem 0 0;font-size:2rem;line-height:1.15">${escapeHtml(
+          game.title
+        )}</h1>
+        <p style="margin:.75rem 0 0;color:#cbd5e1;font-size:14px">${escapeHtml(
+          meta
+        )}</p>
+        <p style="margin:1rem 0 0;max-width:44rem;color:#cbd5e1;line-height:1.6">${escapeHtml(
+          truncate(game.about ?? game.short_description ?? game.wiki?.extract ?? '', 320)
+        )}</p>
+        ${
+          cheapest
+            ? `<p style="margin:1.25rem 0 0;font-size:18px"><strong>${escapeHtml(
+                String(cheapest.price)
+              )}</strong> ${escapeHtml(cheapest.currency || 'USD')} at ${escapeHtml(
+                cheapest.platforms?.name ?? 'the store'
+              )}</p>
+            <p style="margin:.75rem 0 0"><a href="${escapeHtml(
+              cheapest.product_url ?? cheapest.store_url ?? absolute(gamePath(game.slug))
+            )}" style="display:inline-block;padding:.65rem 1rem;border-radius:6px;background:#34d399;color:#022c22;font-weight:700;text-decoration:none">Go to store</a></p>`
+            : ''
+        }
+        <p style="margin:1.5rem 0 0;color:#94a3b8;font-size:12px">Enable JavaScript to browse the full interactive entry.</p>
+      </div>
+    </noscript>`;
+}
+
+function renderPage(block, snapshot = '') {
   if (!template.includes('<!-- seo:start -->')) {
     throw new Error('dist/index.html is missing the SEO markers.');
   }
-  return template.replace(
-    /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/,
-    block
-  );
+  return template
+    .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, block)
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root">${snapshot}</div>`
+    );
 }
 
 for (const game of games) {
@@ -242,7 +319,10 @@ for (const game of games) {
   });
   const directory = join(dist, 'game');
   await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, `${game.slug}.html`), renderPage(block));
+  await writeFile(
+    join(directory, `${game.slug}.html`),
+    renderPage(block, gameSnapshot(game))
+  );
 }
 
 const browsePreloads = [...games]

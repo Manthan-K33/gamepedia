@@ -3,6 +3,7 @@ import {
   buildPriceChart,
   groupPriceHistory,
   historyChange,
+  historySpan,
 } from './priceHistory';
 import type { PriceHistoryPoint, Platform } from './types';
 
@@ -105,6 +106,43 @@ describe('buildPriceChart', () => {
     ])[0];
     const chart = buildPriceChart(series, 100, 100, 10);
     expect(chart!.points.every((item) => item.y === 50)).toBe(true);
+  });
+
+  it('spans the priced points, not unpriced gaps at either end', () => {
+    const series = groupPriceHistory([
+      point('2026-10-01', null),
+      point('2026-11-01', 20),
+      point('2026-11-03', 10),
+      point('2026-12-01', null),
+    ])[0];
+    const chart = buildPriceChart(series, 100, 100, 10);
+    expect(chart!.points[0].x).toBe(10);
+    expect(chart!.points[chart!.points.length - 1].x).toBe(90);
+  });
+});
+
+describe('historySpan', () => {
+  it('reports the actual first and last day of the snapshot', () => {
+    expect(
+      historySpan([
+        point('2026-11-30', 20),
+        point('2026-12-02', 20),
+        point('2026-12-01', 15, xbox),
+        point('2026-12-02', 18, xbox),
+      ])
+    ).toEqual({
+      checkCount: 3,
+      firstDate: '2026-11-30',
+      lastDate: '2026-12-02',
+    });
+  });
+
+  it('returns an empty span without history', () => {
+    expect(historySpan([])).toEqual({
+      checkCount: 0,
+      firstDate: null,
+      lastDate: null,
+    });
   });
 });
 
