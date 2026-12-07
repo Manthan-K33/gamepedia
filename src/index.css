@@ -35,6 +35,23 @@ body {
 }
 
 /*
+  Detail pages carry long sections below the hero (gameplay, requirements,
+  reception, prices, media). Skipping their layout and paint until they
+  approach the viewport keeps the first render light on mobile without
+  changing what readers see when they scroll.
+*/
+.deferred-sections > :nth-child(n + 2),
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Section links need real heights before the scroll target is measured. */
+.deferred-sections.reveal-all > * {
+  content-visibility: visible;
+}
+
+/*
   Chromium/WebKit only honor the ::-webkit-scrollbar pseudo-elements while
   `scrollbar-color` is `auto` (a non-auto value makes them ignore those rules).
   Firefox has no WebKit pseudo-elements, so it gets the standard properties.

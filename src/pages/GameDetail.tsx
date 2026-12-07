@@ -491,8 +491,12 @@ export default function GameDetail({
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 126;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    // Deferred sections have estimated heights until they render. Reveal them
+    // before scrolling so the target lands under the sticky section nav.
+    el.closest('.deferred-sections')?.classList.add('reveal-all');
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   const verifiedAt = cheapest?.updated_at ?? pricesUpdatedAt;
@@ -673,7 +677,7 @@ export default function GameDetail({
           </div>
         </aside>
 
-        <div className="space-y-6 lg:order-1">
+        <div className="deferred-sections space-y-6 lg:order-1">
           <SectionCard
             id="overview"
             title="Overview"
@@ -852,7 +856,7 @@ export default function GameDetail({
       </div>
 
       {seriesGames.length > 0 && (
-        <section className="mt-10">
+        <section className="defer-render mt-10">
           <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold tracking-display text-white">
             <Layers className="h-5 w-5 text-sky-400" />
             More in the {game.series} series
@@ -870,7 +874,7 @@ export default function GameDetail({
       )}
 
       {related.length > 0 && (
-        <section className="mt-10">
+        <section className="defer-render mt-10">
           <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold tracking-display text-white">
             <Gamepad2 className="h-5 w-5 text-sky-400" />
             More like this
