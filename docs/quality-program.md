@@ -83,6 +83,29 @@ Every phase must pass:
 - Click-to-load facade for the 597 kB HLS chunk.
 - Per-game sitemap `lastmod`, or drop `lastmod`.
 
+### Phase 4 results (Dec 7, 2026)
+
+Measured on production (`gamepedia-2q9.pages.dev`, commit `cd19d9c`) at
+390x844, slow 4G, 4x CPU throttle:
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Fortnite mobile LCP | 2,548-2,652 ms | 2,124-2,388 ms (3 runs) |
+| Home mobile LCP | 2,168 ms | 1,988 ms |
+| Browse mobile LCP | 2,360 ms | 2,108 ms |
+| CLS | 0 | 0 |
+| INP (trusted clicks) | not measured | 48-96 ms |
+| Initial JS (gzip) | 85.36 kB | 85.42 kB |
+
+- Below-fold detail sections use `content-visibility: auto`; section links
+  reveal skipped sections before scrolling so targets land under the sticky
+  nav.
+- All 115 games have description sections, wiki gameplay, a video, and a
+  1200x630 social card (116 cards including the branded default).
+- Axe and overflow: 22/22 targets pass (390, 714, 781, 880, 894, 913, 1024,
+  1440). Sitemap has 117 URLs and no `lastmod`. HTML revalidates; `/og/*` and
+  covers cache for 7 days; hashed assets are immutable.
+
 ## Phase 5 - Hardening
 
 - Playwright + axe smoke: 4 routes x 2 viewports.
