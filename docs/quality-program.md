@@ -174,3 +174,8 @@ e2e (8 axe/overflow targets with 0 violations at 390 and 1440, plus 4 rendered
 link-crawl chunks), 3/3 INP, 8/8 visual, and 9/9 Lighthouse runs pass. CI runs
 the checks in four jobs: `check` (Ubuntu), `e2e` (Ubuntu), `visual` (Windows,
 matching the baseline platform), and `lighthouse` (Ubuntu).
+
+Production is `https://gamepedia-2q9.pages.dev`, deployment alias `eea9f0d0`
+(commit `ad11d8b`). Live checks: home, browse, detail, and wishlist return 200;
+unknown paths return 404; a trailing slash returns 308; `/api/catalog` reads the
+remote D1 catalog (115 games) without writing to it.
