@@ -1,6 +1,6 @@
 # GamePedia — Game Wiki & Price Tracker
 
-A browsable game wiki of 115 games: cover art, store prices, Metacritic and community
+A browsable game wiki of 185 games: cover art, store prices, Metacritic and community
 reception, playtime estimates, trivia, awards, platforms, and series links. Every game
 page also has optional deeper reading — a Wikipedia overview, gameplay notes, PC
 requirements, official screenshots and an embedded gameplay trailer.
@@ -48,7 +48,7 @@ wrangler pages dev dist
 
 ```
 db/schema.sql   tables, indexes, FKs
-db/seed.sql     generated idempotent load (115 games, 322 prices)
+db/seed.sql     generated idempotent load (185 games, 510 prices)
 ```
 
 Cloudflare D1 is the source of truth. `src/data/catalog.json` is the checked-in
@@ -114,8 +114,8 @@ work. Re-run `db:seed:generate` and `db:seed` afterwards to publish it.
 - Long text is collapsed by default ("Read more"), and the trailer loads only after
   the user presses play, so the page stays light unless the reader wants more.
 - Games with no official trailer keep a "Find gameplay on YouTube" search link
-  instead of a fake embed. Coverage: 115/115 games have at least one screenshot,
-  109 have an embedded trailer, 107 have a Wikipedia gameplay section.
+  instead of a fake embed. Coverage: 185/185 games have at least one screenshot,
+  184 have an embedded trailer, 183 have a Wikipedia gameplay section.
 
 ## URLs, SEO and metadata
 

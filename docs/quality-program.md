@@ -1,8 +1,9 @@
 # GamePedia quality program
 
 Approved direction: cinematic editorial. Scope: Home, Browse, Detail, Footer, plus
-Wishlist touch fixes and header polish. The existing 115-game catalog is enriched
-rather than expanded. Official game assets only.
+Wishlist touch fixes and header polish. The catalog began at 115 games and was
+expanded to 185 in Phase 6; every entry is curated and enriched rather than padded
+with placeholder data. Official game assets only.
 
 ## Quality gates
 
@@ -85,6 +86,9 @@ Every phase must pass:
 
 ### Phase 4 results (Dec 7, 2026)
 
+These numbers were measured on the 115-game catalog that shipped in Phase 4;
+Phase 6 below re-runs the gates after the expansion.
+
 Measured on production (`gamepedia-2q9.pages.dev`, commit `cd19d9c`) at
 390x844, slow 4G, 4x CPU throttle:
 
@@ -114,6 +118,8 @@ Measured on production (`gamepedia-2q9.pages.dev`, commit `cd19d9c`) at
 - Record before/after numbers.
 
 ### Phase 5 results (Dec 8, 2026)
+
+These numbers were measured on the 115-game catalog before the Phase 6 expansion.
 
 Build-time rendering and the first-paint pass:
 
@@ -179,3 +185,49 @@ Production is `https://gamepedia-2q9.pages.dev`, deployment alias `eea9f0d0`
 (commit `ad11d8b`). Live checks: home, browse, detail, and wishlist return 200;
 unknown paths return 404; a trailing slash returns 308; `/api/catalog` reads the
 remote D1 catalog (115 games) without writing to it.
+
+## Phase 6 - Catalog expansion (Dec 8, 2026)
+
+- Added 70 curated games across action/RPG, JRPG, indie, horror, shooter,
+  strategy/sim, racing, fighting, co-op, and platformer. Catalog is now 185
+  games with release dates from 2004-11-15 to 2025-12-07.
+- Metadata and official hero/portrait art come from Steam through
+  `scripts/add-games.cjs`; the existing enrich, price, image, and seed pipeline
+  was reused rather than forked.
+- Coverage: 185 games have screenshots and description sections, 184 have
+  trailers, 183 have wiki gameplay, and 181 have requirements/languages.
+- Store links: 485 of 510 rows resolve to exact product pages (Steam 178,
+  Epic 11, Switch 55, Xbox 124, PlayStation 115, GOG 2); 25 remain search
+  fallbacks for unpurchasable or delisted rows.
+- Prices: 341 rows synced at `2026-12-08T15:18:02Z` (Steam 173, Switch 53,
+  Xbox 115). The Switch price endpoint returns HTTP 400 above 50 ids, so
+  `sync-prices.cjs` now chunks the request; no ids are silently dropped.
+- Images: 185 box sets and 186 hero images emit responsive variants; 186
+  social cards (185 games plus the branded default) are generated.
+- Build: 185 prerendered `/game/<slug>` pages plus `/browse`, `/wishlist`, and
+  `404.html`; sitemap has 187 URLs. Home HTML is 68.2 KiB gzip and initial JS
+  is 87.0 KiB gzip; the 182.3 KiB HLS chunk is loaded only when a trailer
+  plays.
+
+Gate results after the expansion:
+
+| Gate | Result |
+| --- | --- |
+| Typecheck / lint | pass |
+| Unit tests | 65/65 |
+| Build | 185 game pages, 187 sitemap URLs |
+| Link check | 187 pages, 1,590 internal refs, all resolve |
+| E2E, axe, overflow | 12/12; 0 WCAG A/AA violations at 390 and 1440 |
+| INP (home / browse / detail) | 80 / 80 / 48 ms |
+| Visual regression | 8/8; only the two Browse baselines changed |
+| Lighthouse | 9/9 runs |
+| Home LCP (median) | 1,820 ms (max 1,872) |
+| Browse LCP (median) | 1,866 ms (max 1,876) |
+| Detail LCP (median) | 2,174 ms (max 2,307) |
+| CLS | 0.001 |
+| Initial JS (gzip) | 87.0 KiB (gate 200 KiB) |
+
+The remote D1 seed was regenerated and applied (185 games, 510 prices, 6
+platforms), then the expanded build was deployed as alias `3a56c200`. Unit,
+e2e, perf, visual, and Lighthouse commands stay keyless and seed only local D1;
+applying the seed to remote D1 remains a separate deliberate step.

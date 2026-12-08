@@ -187,7 +187,9 @@ function parseLanguages(html) {
 }
 
 async function fetchSteam(appId) {
-  const url = `https://store.steampowered.com/api/appdetails?appids=${appId}&l=english`;
+  // cc=us matters: without a country Steam omits price and, for some apps,
+  // returns success=false or an empty About section.
+  const url = `https://store.steampowered.com/api/appdetails?appids=${appId}&cc=us&l=english`;
   const payload = await getJson(url);
   const entry = payload[String(appId)];
   if (!entry || !entry.success || !entry.data) return null;
@@ -477,6 +479,15 @@ async function main() {
   const extra = mediaPins[game.slug];
   if (!SKIP_MEDIA && extra?.screenshots?.length && !game.screenshots?.length) {
     game.screenshots = extra.screenshots;
+  }
+  // A few Steam pages describe the game only with images and video. Use the
+  // hand-written fallback rather than leave the Gameplay section empty.
+  if (
+    !SKIP_MEDIA &&
+    extra?.description_sections?.length &&
+    !game.description_sections?.length
+  ) {
+    game.description_sections = extra.description_sections;
   }
 
     persist();

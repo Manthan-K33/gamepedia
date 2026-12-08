@@ -1,0 +1,2793 @@
+{
+  "games": [
+    {
+      "slug": "fallout-4",
+      "title": "Fallout 4",
+      "steam_app_id": 377160,
+      "genres": [
+        "RPG",
+        "Shooter"
+      ],
+      "short_description": "The Commonwealth is a ruined playground where every ruin hides a story.",
+      "about": "Fallout 4 opens with the world ending and your son disappearing, then hands you a laser rifle, a dog and a wasteland to comb through. Settlements, factions and a flexible crafting system make it the most sandbox-minded Fallout, while the main quest keeps pulling you toward the Institute.",
+      "tags": [
+        "Post-Apocalyptic",
+        "Open World",
+        "Base Building",
+        "Moddable"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Creation Engine",
+      "series": "Fallout",
+      "metacritic_score": 84,
+      "main_story_hours": 27,
+      "completionist_hours": 110,
+      "awards": [
+        "BAFTA Games Award for Best Game 2016"
+      ],
+      "trivia": [
+        "The game's settlement system was prototyped under the name 'Fallout 4: Resource Wars'.",
+        "Codsworth can speak more than 1,000 player names, a feature added after launch feedback.",
+        "The Commonwealth map compresses Boston and its surrounding towns into roughly 10 square kilometres."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "the-elder-scrolls-iv-oblivion-remastered",
+      "title": "The Elder Scrolls IV: Oblivion Remastered",
+      "steam_app_id": 2623190,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Cyrodiil returns with modern lighting, combat and every expansion included.",
+      "about": "The 2006 open-world RPG rebuilt in Unreal Engine 5, with reworked visuals, animations and UI while keeping the quests, guilds and Shivering Isles expansion intact. It is still a game about closing Oblivion gates, becoming guild master and wandering off in the wrong direction for six hours.",
+      "tags": [
+        "Open World",
+        "Fantasy",
+        "First-Person",
+        "Remaster"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 5",
+      "series": "The Elder Scrolls",
+      "metacritic_score": 82,
+      "main_story_hours": 26,
+      "completionist_hours": 120,
+      "awards": [],
+      "trivia": [
+        "The remaster was announced and released on the same day in April 2025.",
+        "It includes the Knights of the Nine and Shivering Isles expansions.",
+        "The original game's notorious level-scaling was adjusted rather than removed."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "dragon-age-inquisition",
+      "title": "Dragon Age: Inquisition",
+      "steam_app_id": 1222690,
+      "genres": [
+        "RPG",
+        "Strategy"
+      ],
+      "short_description": "A broken chantry, a hole in the sky and a reluctant hero leading the Inquisition.",
+      "about": "Dragon Age: Inquisition turns a religious crisis into a continent-spanning campaign. You build an organisation, choose who to trust among mages, templars and imperial nobles, and lead a party whose banter is half the reward. The Frostbite-powered regions are huge, but the companions are what linger.",
+      "tags": [
+        "Fantasy",
+        "Party-Based",
+        "Choices Matter",
+        "Open World"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Frostbite",
+      "series": "Dragon Age",
+      "metacritic_score": 85,
+      "main_story_hours": 47,
+      "completionist_hours": 130,
+      "awards": [
+        "Game of the Year 2014 (The Game Awards)"
+      ],
+      "trivia": [
+        "It was the first Dragon Age game built on DICE's Frostbite engine.",
+        "The multiplayer mode was developed alongside the campaign as a separate four-player experience.",
+        "Several companions return from Dragon Age II, including Varric and Cassandra."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "kingdom-come-deliverance",
+      "title": "Kingdom Come: Deliverance",
+      "steam_app_id": 379430,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "A blacksmith's son survives a massacre and learns to fight in 15th-century Bohemia.",
+      "about": "Kingdom Come: Deliverance is an unusually grounded RPG: no dragons, no magic, just a peasant named Henry trying to read, fight and talk his way through a civil war. Combat is deliberate, saves are limited and the world rewards preparation over power fantasy.",
+      "tags": [
+        "Historical",
+        "Open World",
+        "First-Person",
+        "Difficult"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "CryEngine",
+      "series": "Kingdom Come",
+      "metacritic_score": 76,
+      "main_story_hours": 42,
+      "completionist_hours": 110,
+      "awards": [],
+      "trivia": [
+        "The studio used a real 15th-century Bohemian map and consulted historians throughout development.",
+        "Henry's actor, Tom McKay, also voiced the character in the Czech dub.",
+        "The game's save system uses a limited consumable called Saviour Schnapps."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "kingdom-come-deliverance-ii",
+      "title": "Kingdom Come: Deliverance II",
+      "steam_app_id": 1771300,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Henry returns to a larger Bohemia with sharper combat and higher stakes.",
+      "about": "The sequel picks up Henry's story with a bigger map, two major cities and a reworked combat system that keeps the first game's aversion to power fantasy. It is still about dirty clothes, a good night's sleep and whether you can afford a proper sword.",
+      "tags": [
+        "Historical",
+        "Open World",
+        "First-Person",
+        "Realistic"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "CryEngine",
+      "series": "Kingdom Come",
+      "metacritic_score": 88,
+      "main_story_hours": 50,
+      "completionist_hours": 130,
+      "awards": [],
+      "trivia": [
+        "The map includes the city of Kuttenberg, one of Bohemia's major medieval mining towns.",
+        "The game launched in February 2025 to the strongest reviews in the series.",
+        "Its combat keeps the directional strikes and stamina management of the original."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "starfield",
+      "title": "Starfield",
+      "steam_app_id": 1716740,
+      "genres": [
+        "RPG",
+        "Shooter"
+      ],
+      "short_description": "A thousand planets, a mystery buried in the stars and a ship full of junk.",
+      "about": "Starfield is Bethesda's space RPG: build a ship, scan planets, join factions and follow a trail of artifacts that points toward something older than humanity. Its scale is enormous, and the best moments come from the handcrafted cities and the stories tucked into them.",
+      "tags": [
+        "Sci-Fi",
+        "Space",
+        "Open World",
+        "Exploration"
+      ],
+      "platforms_released": [
+        "PC",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Creation Engine 2",
+      "series": "Starfield",
+      "metacritic_score": 83,
+      "main_story_hours": 23,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "The game includes more than 1,000 explorable planets and moons.",
+        "Ship building uses a modular system that lets players merge modules from different manufacturers.",
+        "It was Bethesda Game Studios' first new universe in more than 25 years."
+      ],
+      "stores": [
+        "steam",
+        "xbox"
+      ]
+    },
+    {
+      "slug": "star-wars-jedi-fallen-order",
+      "title": "Star Wars Jedi: Fallen Order",
+      "steam_app_id": 1172380,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "A fugitive Jedi hides from the Empire and rebuilds a broken connection to the Force.",
+      "about": "Respawn's Star Wars adventure is a metroidvania wrapped around lightsaber duels. Cal Kestis travels between planets, unlocks new routes with Force powers and slowly turns a scrappy survivor into a Jedi. It is the best single-player Star Wars game in years.",
+      "tags": [
+        "Star Wars",
+        "Soulslike",
+        "Metroidvania",
+        "Third-Person"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Star Wars Jedi",
+      "metacritic_score": 81,
+      "main_story_hours": 17,
+      "completionist_hours": 35,
+      "awards": [],
+      "trivia": [
+        "The lightsaber combat draws inspiration from Sekiro's posture system.",
+        "Respawn pitched the game as a single-player experience with no microtransactions.",
+        "BD-1's design was inspired by real-world explorer robots and the studio's love of companion characters."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "star-wars-jedi-survivor",
+      "title": "Star Wars Jedi: Survivor",
+      "steam_app_id": 1774580,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "Cal returns with new stances, bigger planets and the Empire closing in.",
+      "about": "Jedi: Survivor expands everything from Fallen Order: more lightsaber stances, wider planets, a hub full of characters and a story set five years later. It is still a game about finding alternate routes and winning fights by reading your opponent.",
+      "tags": [
+        "Star Wars",
+        "Soulslike",
+        "Metroidvania",
+        "Third-Person"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 5",
+      "series": "Star Wars Jedi",
+      "metacritic_score": 85,
+      "main_story_hours": 19,
+      "completionist_hours": 45,
+      "awards": [],
+      "trivia": [
+        "The game adds five lightsaber stances, including a blaster-and-saber hybrid.",
+        "Koboh serves as the game's main hub and can be rebuilt over time.",
+        "It moved the series to Unreal Engine 5."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "assassins-creed-origins",
+      "title": "Assassin's Creed Origins",
+      "steam_app_id": 582160,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "Ancient Egypt becomes an open-world playground and the birthplace of the Assassins.",
+      "about": "Origins rebuilt Assassin's Creed as an action RPG. Bayek's hunt for the men who destroyed his family moves from the Nile delta to the pyramids and beyond, with a combat system built around hitboxes, levels and loot rather than counters.",
+      "tags": [
+        "Historical",
+        "Open World",
+        "Stealth",
+        "Egypt"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "AnvilNext 2.0",
+      "series": "Assassin's Creed",
+      "metacritic_score": 81,
+      "main_story_hours": 30,
+      "completionist_hours": 90,
+      "awards": [],
+      "trivia": [
+        "The team built a full-scale model of the Great Pyramid's interior for the game.",
+        "Origins introduced the franchise's level-based loot and quest structure.",
+        "A Discovery Tour mode turns the map into a guided museum experience."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "assassins-creed-odyssey",
+      "title": "Assassin's Creed Odyssey",
+      "steam_app_id": 812140,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "A mercenary in ancient Greece chooses sides in a war that never really ends.",
+      "about": "Odyssey pushes the RPG layer further than Origins: dialogue choices, romance, faction conflicts and a huge Aegean map. You play a misthios searching for your family while Athens and Sparta tear each other apart, and the game is happy to let you ignore the war entirely.",
+      "tags": [
+        "Historical",
+        "Open World",
+        "Choices Matter",
+        "Greece"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "AnvilNext 2.0",
+      "series": "Assassin's Creed",
+      "metacritic_score": 86,
+      "main_story_hours": 46,
+      "completionist_hours": 130,
+      "awards": [],
+      "trivia": [
+        "Both siblings, Kassandra and Alexios, are fully voiced and can be chosen at the start.",
+        "The game's naval combat returns from Black Flag with a new crew and ship system.",
+        "Its map covers a compressed version of the Greek islands and mainland."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "horizon-zero-dawn-remastered",
+      "title": "Horizon Zero Dawn Remastered",
+      "steam_app_id": 2561580,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "Machine dinosaurs roam a lush post-apocalypse and one hunter wants answers.",
+      "about": "Aloy's first adventure gets a visual overhaul with improved character models, lighting and accessibility options. Underneath is still a great open-world game about hunting machines, uncovering why the world ended and proving that a bow can be more interesting than a gun.",
+      "tags": [
+        "Sci-Fi",
+        "Open World",
+        "Post-Apocalyptic",
+        "Third-Person"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Decima",
+      "series": "Horizon",
+      "metacritic_score": 85,
+      "main_story_hours": 23,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The remaster launched in October 2024 for PS5 and PC.",
+        "Its machine designs were inspired by animals, dinosaurs and industrial equipment.",
+        "The original game's story was written by John Gonzalez, who also worked on Fallout: New Vegas."
+      ],
+      "stores": [
+        "steam",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "deathloop",
+      "title": "Deathloop",
+      "steam_app_id": 1252330,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "Two assassins, one island and a time loop that wants you to solve it.",
+      "about": "Deathloop is a puzzle disguised as a shooter. Colt wakes up on Blackreef every morning, and the only way out is to kill eight Visionaries in a single loop. Learning routes, schedules and powers is the real progression, while Julianna can invade your run at any moment.",
+      "tags": [
+        "Time Loop",
+        "Immersive Sim",
+        "Multiplayer",
+        "Stylish"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Void Engine",
+      "series": "Deathloop",
+      "metacritic_score": 88,
+      "main_story_hours": 15,
+      "completionist_hours": 30,
+      "awards": [
+        "Best Game Direction (The Game Awards 2021)"
+      ],
+      "trivia": [
+        "The game shares a universe with Dishonored, with several easter eggs connecting them.",
+        "Julianna invasions can be disabled, but the mode is central to the design.",
+        "Blackreef's four districts change depending on the time of day."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "far-cry-3",
+      "title": "Far Cry 3",
+      "steam_app_id": 220240,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "A rich kid becomes a jungle killer on an island ruled by pirates.",
+      "about": "Far Cry 3 defined the modern Far Cry formula: capture outposts, climb radio towers, hunt animals and watch the map fill in. Vaas Montenegro steals every scene, but the game's real trick is making you complicit in Jason's descent.",
+      "tags": [
+        "Open World",
+        "Tropical",
+        "First-Person",
+        "Villain"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 3/4",
+        "Xbox 360/One"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Dunia Engine 2",
+      "series": "Far Cry",
+      "metacritic_score": 90,
+      "main_story_hours": 15,
+      "completionist_hours": 35,
+      "awards": [],
+      "trivia": [
+        "Michael Mando's performance as Vaas became one of gaming's most quoted villain roles.",
+        "The game's opening tutorial deliberately strips away your weapons and agency.",
+        "A standalone expansion, Blood Dragon, replaced the jungle with neon 1980s sci-fi."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "sleeping-dogs",
+      "title": "Sleeping Dogs",
+      "steam_app_id": 307690,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "An undercover cop fights his way through Hong Kong's triads.",
+      "about": "Sleeping Dogs is a crime drama with a combat system built around environmental takedowns and a city that feels alive at street level. Wei Shen has to stay loyal to both the police and the Sun On Yee, and the story is better than its troubled development would suggest.",
+      "tags": [
+        "Open World",
+        "Crime",
+        "Martial Arts",
+        "Hong Kong"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Havok",
+      "series": "Sleeping Dogs",
+      "metacritic_score": 80,
+      "main_story_hours": 14,
+      "completionist_hours": 30,
+      "awards": [],
+      "trivia": [
+        "The game began life as a True Crime sequel before being renamed and reworked.",
+        "Its melee combat lets you use phone booths, fans and car doors as finishers.",
+        "The Definitive Edition adds improved textures, traffic density and all DLC."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "mafia-definitive-edition",
+      "title": "Mafia: Definitive Edition",
+      "steam_app_id": 1030840,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "A cab driver joins the mob in a 1930s city built on borrowed time.",
+      "about": "A full remake of the 2002 original, with a new script, performances and a rebuilt Lost Heaven. Tommy Angelo's rise through the Salieri family is a classic mob story, and the game's driving and cover shooting hold up far better than the original.",
+      "tags": [
+        "Crime",
+        "Story-Rich",
+        "Open World",
+        "1930s"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Mafia Engine",
+      "series": "Mafia",
+      "metacritic_score": 79,
+      "main_story_hours": 12,
+      "completionist_hours": 25,
+      "awards": [],
+      "trivia": [
+        "The remake adds a new cover system and a motorcycle chase that was not in the original.",
+        "Lost Heaven's layout was expanded while keeping the original's landmarks.",
+        "The original Mafia was developed by Illusion Softworks, which later became 2K Czech."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "la-noire",
+      "title": "L.A. Noire",
+      "steam_app_id": 110800,
+      "genres": [
+        "Adventure",
+        "Action"
+      ],
+      "short_description": "A 1940s detective reads faces, chases leads and bends the truth in Los Angeles.",
+      "about": "L.A. Noire is less a shooter than an interrogation game. Cole Phelps works his way from patrol to homicide while the city's corruption spreads around him, and the facial capture technology lets you judge whether a suspect is lying. The cases are the point.",
+      "tags": [
+        "Detective",
+        "Noir",
+        "Open World",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Custom engine",
+      "series": "L.A. Noire",
+      "metacritic_score": 83,
+      "main_story_hours": 14,
+      "completionist_hours": 30,
+      "awards": [],
+      "trivia": [
+        "The game used 32 cameras and a dedicated stage to capture actors' faces for interrogation scenes.",
+        "Its recreation of 1947 Los Angeles was built from aerial photographs and street surveys.",
+        "The Switch version includes optional motion controls and a touchscreen interface."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "max-payne-3",
+      "title": "Max Payne 3",
+      "steam_app_id": 204100,
+      "genres": [
+        "Shooter",
+        "Action"
+      ],
+      "short_description": "A retired cop takes a bodyguard job in São Paulo and loses control again.",
+      "about": "Max Payne 3 moves the series to Brazil and turns the shooting into a ballet of bullet time, cover and painkillers. It is grim, stylish and mechanically precise, with a story about a man who cannot stop running from his own mistakes.",
+      "tags": [
+        "Third-Person",
+        "Bullet Time",
+        "Crime",
+        "Cinematic"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 3/4",
+        "Xbox 360/One"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "RAGE",
+      "series": "Max Payne",
+      "metacritic_score": 87,
+      "main_story_hours": 11,
+      "completionist_hours": 20,
+      "awards": [],
+      "trivia": [
+        "The game's comic-book-style panels were created by a dedicated art team.",
+        "Its multiplayer mode included a 'Gang Wars' narrative campaign.",
+        "Max's voice actor, James McCaffrey, also voiced the character in the first two games."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "red-dead-redemption",
+      "title": "Red Dead Redemption",
+      "steam_app_id": 2668510,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "A former outlaw hunts his old gang across a dying frontier.",
+      "about": "John Marston's journey is a western about the end of the west. Rockstar's open world is full of stranger encounters, hunting and the slow erosion of outlaw life, and the story builds to one of the medium's most memorable endings.",
+      "tags": [
+        "Western",
+        "Open World",
+        "Story-Rich",
+        "Third-Person"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "RAGE",
+      "series": "Red Dead",
+      "metacritic_score": 94,
+      "main_story_hours": 18,
+      "completionist_hours": 40,
+      "awards": [
+        "Game of the Year 2010 (multiple outlets)"
+      ],
+      "trivia": [
+        "The PC and modern-console ports arrived in 2023 and 2024, years after the original release.",
+        "The game's map covers fictional regions modeled on the American West and northern Mexico.",
+        "Undead Nightmare, a standalone zombie expansion, was bundled with later releases."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "dragons-dogma-2",
+      "title": "Dragon's Dogma 2",
+      "steam_app_id": 2054970,
+      "genres": [
+        "RPG",
+        "Action"
+      ],
+      "short_description": "A pawn-filled fantasy world where the journey is supposed to go wrong.",
+      "about": "Dragon's Dogma 2 trusts its players to get lost. Its open world is dense with monsters, hidden paths and pawns who remember what they learned in other players' games. Combat is physical and chaotic, and the game is at its best when a trip to town turns into a disaster.",
+      "tags": [
+        "Fantasy",
+        "Open World",
+        "Pawns",
+        "Action RPG"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "RE Engine",
+      "series": "Dragon's Dogma",
+      "metacritic_score": 88,
+      "main_story_hours": 30,
+      "completionist_hours": 80,
+      "awards": [],
+      "trivia": [
+        "The game's pawn system lets AI companions learn from other players' adventures.",
+        "There is only one save slot per character, a deliberate design choice.",
+        "Its world is roughly four times the size of the original Dragon's Dogma."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "lies-of-p",
+      "title": "Lies of P",
+      "steam_app_id": 1627720,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "Pinocchio becomes a soulslike hero in a belle-époque city of puppets.",
+      "about": "Lies of P takes the Pinocchio story and filters it through Bloodborne. The combat is built around parries, weapon assembly and a lie system that shapes the ending. It is a confident, stylish soulslike with a strong sense of place.",
+      "tags": [
+        "Soulslike",
+        "Steampunk",
+        "Pinocchio",
+        "Difficult"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 4",
+      "series": "Lies of P",
+      "metacritic_score": 83,
+      "main_story_hours": 30,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game's weapon assembly system lets you combine blades and handles from different weapons.",
+        "Its setting, Krat, is inspired by Belle Époque Paris.",
+        "A post-credits scene teases a sequel with a familiar fairy-tale character."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "black-myth-wukong",
+      "title": "Black Myth: Wukong",
+      "steam_app_id": 2358720,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "The Monkey King's legend becomes a boss-rush through Chinese mythology.",
+      "about": "Black Myth: Wukong is an action RPG drawn from Journey to the West, with transforming staff combat, dense mythological environments and a long parade of bosses. Its presentation is spectacular, and its combat rewards patience and precise dodging.",
+      "tags": [
+        "Chinese Mythology",
+        "Action RPG",
+        "Boss Rush",
+        "Third-Person"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 5",
+      "series": "Black Myth",
+      "metacritic_score": 82,
+      "main_story_hours": 30,
+      "completionist_hours": 60,
+      "awards": [
+        "Best Action Game (The Game Awards 2024)"
+      ],
+      "trivia": [
+        "The game is the first major release from Chinese studio Game Science.",
+        "Its transformations let the player take on the forms of defeated bosses.",
+        "The story adapts the classic novel Journey to the West rather than retelling it directly."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "armored-core-vi-fires-of-rubicon",
+      "title": "Armored Core VI: Fires of Rubicon",
+      "steam_app_id": 1888160,
+      "genres": [
+        "Action",
+        "Shooter"
+      ],
+      "short_description": "Build a mech, tune every part and fight for control of a ruined planet.",
+      "about": "FromSoftware's mech series returns with fast, vertical combat and an obsessive build system. Every mission is a puzzle of loadout, energy management and positioning, and the game is happy to let you rebuild until the answer clicks.",
+      "tags": [
+        "Mecha",
+        "Customization",
+        "Difficult",
+        "Sci-Fi"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "FromSoftware Engine",
+      "series": "Armored Core",
+      "metacritic_score": 87,
+      "main_story_hours": 25,
+      "completionist_hours": 60,
+      "awards": [
+        "Best Action Game (The Game Awards 2023)"
+      ],
+      "trivia": [
+        "The game's assembly menu lets players tune dozens of stats across four weapon slots.",
+        "It was the first new Armored Core game in a decade.",
+        "Missions branch based on the player's choices and can be replayed for different endings."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "nioh-2",
+      "title": "Nioh 2",
+      "steam_app_id": 1325200,
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "short_description": "A half-yokai samurai fights through Sengoku-era Japan in a brutal action RPG.",
+      "about": "Nioh 2 is a demanding action RPG with stance-based combat, loot-heavy progression and a huge roster of yokai to fight. The Complete Edition bundles all three expansions, and the character creator lets you build a spirit guardian around your preferred playstyle.",
+      "tags": [
+        "Soulslike",
+        "Japanese History",
+        "Yokai",
+        "Loot"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Team Ninja Engine",
+      "series": "Nioh",
+      "metacritic_score": 85,
+      "main_story_hours": 45,
+      "completionist_hours": 120,
+      "awards": [],
+      "trivia": [
+        "The game's yokai shift mechanic lets players transform into a supernatural form.",
+        "It includes a three-player co-op mode for most missions.",
+        "The Complete Edition adds the Darkness in the Capital, Tengu's Disciple and The First Samurai expansions."
+      ],
+      "stores": [
+        "steam",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "yakuza-0",
+      "title": "Yakuza 0 Director's Cut",
+      "steam_app_id": 2988580,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "Two yakuza, one missing deed and 1980s Japan at its most extravagant.",
+      "about": "Yakuza 0 is a prequel about Kiryu and Majima before they became legends. It balances a serious crime story with karaoke, real-estate management, disco and some of the best side content in the series. The combat has three styles per character and the city is small but dense.",
+      "tags": [
+        "Crime",
+        "Japan",
+        "Story-Rich",
+        "Mini-Games"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Yakuza Engine",
+      "series": "Yakuza",
+      "metacritic_score": 86,
+      "main_story_hours": 32,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "The game is set in 1988, making it a prequel to the entire mainline series.",
+        "Its real-estate and cabaret club management modes are substantial side games.",
+        "The PC release was the first mainline Yakuza game to launch on Steam."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "like-a-dragon-infinite-wealth",
+      "title": "Like a Dragon: Infinite Wealth",
+      "steam_app_id": 2072450,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Ichiban and Kiryu team up for a Hawaiian vacation that becomes a conspiracy.",
+      "about": "Infinite Wealth takes the series' turn-based RPG system to Hawaii and pairs Ichiban's optimism with Kiryu's farewell tour. It is enormous, funny and unexpectedly moving, with a job system, a Pokémon-style collection minigame and a story about what happens after the hero wins.",
+      "tags": [
+        "JRPG",
+        "Hawaii",
+        "Turn-Based",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Dragon Engine",
+      "series": "Yakuza",
+      "metacritic_score": 89,
+      "main_story_hours": 60,
+      "completionist_hours": 130,
+      "awards": [],
+      "trivia": [
+        "The game's Sujimon minigame is a full monster-collecting RPG parody.",
+        "It is the first mainline Like a Dragon game set outside Japan.",
+        "Kiryu's sections include a retrospective of his life and previous games."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "persona-4-golden",
+      "title": "Persona 4 Golden",
+      "steam_app_id": 1113000,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "A small town, a TV world and a year of high-school friendships.",
+      "about": "Persona 4 Golden combines a murder mystery with a social simulation. By day you go to school, join clubs and build relationships; by night you enter the TV world and fight shadows with your friends. The PC port is the definitive version of a beloved JRPG.",
+      "tags": [
+        "JRPG",
+        "Social Sim",
+        "Mystery",
+        "Turn-Based"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Custom engine",
+      "series": "Persona",
+      "metacritic_score": 90,
+      "main_story_hours": 65,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "Golden adds new story scenes, a new character and an expanded epilogue.",
+        "The game's foggy town of Inaba is based on rural Japanese communities.",
+        "Its soundtrack was composed by Shoji Meguro, a longtime Atlus collaborator."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "shin-megami-tensei-v-vengeance",
+      "title": "Shin Megami Tensei V: Vengeance",
+      "steam_app_id": 1875830,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "A demon-infested Tokyo asks you to choose what humanity becomes.",
+      "about": "Vengeance expands Shin Megami Tensei V with a new storyline, new areas and a full set of quality-of-life changes. The game is a demanding turn-based RPG about recruiting demons, exploiting weaknesses and deciding which faction deserves the future.",
+      "tags": [
+        "JRPG",
+        "Demons",
+        "Turn-Based",
+        "Post-Apocalyptic"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 4",
+      "series": "Shin Megami Tensei",
+      "metacritic_score": 87,
+      "main_story_hours": 55,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "Vengeance adds the Canon of Vengeance route alongside the original story.",
+        "The game's demon negotiation system lets you recruit enemies mid-battle.",
+        "It was the first mainline SMT game to launch simultaneously on multiple platforms."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "final-fantasy-x-x-2-hd-remaster",
+      "title": "Final Fantasy X/X-2 HD Remaster",
+      "steam_app_id": 359870,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Two remastered Final Fantasy classics about a pilgrimage and its aftermath.",
+      "about": "Final Fantasy X remains one of the series' most emotional stories, following Tidus and Yuna through a world caught in a cycle of sacrifice. X-2 returns to Spira with a lighter tone and a job system. Both games are included with updated visuals and content.",
+      "tags": [
+        "JRPG",
+        "Turn-Based",
+        "Story-Rich",
+        "Remaster"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 3/4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "PhyreEngine",
+      "series": "Final Fantasy",
+      "metacritic_score": 84,
+      "main_story_hours": 45,
+      "completionist_hours": 120,
+      "awards": [],
+      "trivia": [
+        "The HD remaster includes the International version content and a new audio drama.",
+        "Final Fantasy X was the first mainline game in the series to feature voice acting.",
+        "The game's sphere grid lets characters share abilities across the party."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "octopath-traveler-ii",
+      "title": "Octopath Traveler II",
+      "steam_app_id": 1971650,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Eight travellers, eight stories and a gorgeous HD-2D world.",
+      "about": "Octopath Traveler II refines the HD-2D formula with eight new protagonists, a day-night cycle and job combinations that reward experimentation. Each story stands alone until the game quietly pulls them together, and the turn-based combat is built around breaking enemy shields.",
+      "tags": [
+        "JRPG",
+        "HD-2D",
+        "Turn-Based",
+        "Anthology"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Octopath Traveler",
+      "metacritic_score": 84,
+      "main_story_hours": 60,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "The game's HD-2D style combines pixel-art sprites with 3D environments and depth of field.",
+        "Each character has a unique path action that works differently in combat and exploration.",
+        "It is set in Solistia, a different continent from the first game."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "sea-of-stars",
+      "title": "Sea of Stars",
+      "steam_app_id": 1244090,
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "short_description": "Two Children of the Solstice set out to stop a world-ending alchemist.",
+      "about": "Sea of Stars is a turn-based RPG inspired by the 16-bit classics, with timed hits, combo attacks and a world that opens up as you gain traversal abilities. It is warm, beautiful and paced like a summer adventure.",
+      "tags": [
+        "JRPG",
+        "Pixel Art",
+        "Turn-Based",
+        "Co-op"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Unity",
+      "series": "Sea of Stars",
+      "metacritic_score": 88,
+      "main_story_hours": 30,
+      "completionist_hours": 50,
+      "awards": [
+        "Best Indie Game (The Game Awards 2023)"
+      ],
+      "trivia": [
+        "The game is a prequel to The Messenger, sharing characters and lore.",
+        "Its combat uses timed button presses to block and boost attacks.",
+        "The soundtrack was composed by Eric W. Brown with guest tracks by Yasunori Mitsuda."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "undertale",
+      "title": "Undertale",
+      "steam_app_id": 391540,
+      "genres": [
+        "RPG",
+        "Indie"
+      ],
+      "short_description": "A fallen child, a world of monsters and the choice not to fight.",
+      "about": "Undertale is an RPG where you can spare every enemy. Its bullet-hell encounters, strange humour and tender story about determination turned it into one of the most influential indie games ever made. The less you know going in, the better.",
+      "tags": [
+        "Pixel Art",
+        "Choices Matter",
+        "Bullet Hell",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "GameMaker Studio",
+      "series": "Undertale",
+      "metacritic_score": 93,
+      "main_story_hours": 7,
+      "completionist_hours": 20,
+      "awards": [
+        "Best Independent Game (The Game Awards 2015)"
+      ],
+      "trivia": [
+        "The game was primarily developed by Toby Fox over roughly three years.",
+        "Its combat mixes turn-based menus with bullet-hell dodging.",
+        "The soundtrack became a massive fan favourite and is still widely covered."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "the-binding-of-isaac-rebirth",
+      "title": "The Binding of Isaac: Rebirth",
+      "steam_app_id": 250900,
+      "genres": [
+        "Action",
+        "Roguelite"
+      ],
+      "short_description": "A crying child, a basement of monsters and thousands of item combinations.",
+      "about": "The Binding of Isaac: Rebirth is the definitive version of Edmund McMillen's roguelite. Every run is a new basement layout, a new item synergy and a new chance to break the game wide open. It is dark, funny and endlessly replayable.",
+      "tags": [
+        "Roguelite",
+        "Twin-Stick",
+        "Dark Humour",
+        "Replayable"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Custom engine",
+      "series": "The Binding of Isaac",
+      "metacritic_score": 85,
+      "main_story_hours": 10,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "Rebirth was rebuilt from the original Flash game with new art and content.",
+        "The game's item pool creates synergies that can make or break an entire run.",
+        "Its expansions include Afterbirth, Afterbirth+ and Repentance."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "risk-of-rain-2",
+      "title": "Risk of Rain 2",
+      "steam_app_id": 632360,
+      "genres": [
+        "Shooter",
+        "Roguelite"
+      ],
+      "short_description": "A co-op roguelite where the difficulty never stops climbing.",
+      "about": "Risk of Rain 2 turns the original's 2D action into a third-person shooter and keeps the escalating timer. Loot, stack items and fight bosses while the director keeps spawning more enemies. Runs are short, chaotic and best with friends.",
+      "tags": [
+        "Roguelite",
+        "Co-op",
+        "Third-Person",
+        "Replayable"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unity",
+      "series": "Risk of Rain",
+      "metacritic_score": 85,
+      "main_story_hours": 10,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game's difficulty scales with time, not just player level.",
+        "It supports four-player online co-op.",
+        "The sequel moved the series from 2D pixel art to 3D."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "deep-rock-galactic",
+      "title": "Deep Rock Galactic",
+      "steam_app_id": 548430,
+      "genres": [
+        "Shooter",
+        "Multiplayer"
+      ],
+      "short_description": "Dwarven miners, procedural caves and a very enthusiastic management.",
+      "about": "Deep Rock Galactic is a four-player co-op shooter about mining, shooting bugs and getting back to the drop pod. Each class has a distinct traversal tool, the caves are fully destructible, and the game's tone is a perfect mix of corporate satire and dwarf enthusiasm.",
+      "tags": [
+        "Co-op",
+        "Dwarves",
+        "Procedural",
+        "Mining"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Deep Rock Galactic",
+      "metacritic_score": 85,
+      "main_story_hours": 15,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "The game's cave generation is fully destructible and procedurally assembled.",
+        "The 'Rock and Stone' salute became a widespread community catchphrase.",
+        "It left early access in 2020 after two years of updates."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "satisfactory",
+      "title": "Satisfactory",
+      "steam_app_id": 526870,
+      "genres": [
+        "Simulation",
+        "Strategy"
+      ],
+      "short_description": "Build a factory on an alien planet until the factory is the planet.",
+      "about": "Satisfactory is a first-person factory builder about turning raw ore into increasingly complex parts. Conveyor belts, trains, pipes and power grids all interlock, and the alien world is full of hostile wildlife and beautiful vistas. It is relaxing until you need one more screw.",
+      "tags": [
+        "Factory Building",
+        "Open World",
+        "Automation",
+        "Co-op"
+      ],
+      "platforms_released": [
+        "PC"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Unreal Engine 5",
+      "series": "Satisfactory",
+      "metacritic_score": 90,
+      "main_story_hours": 50,
+      "completionist_hours": 150,
+      "awards": [],
+      "trivia": [
+        "The game left early access in September 2024 after five years.",
+        "Its map is handcrafted rather than procedurally generated.",
+        "Players can build factories with friends in online co-op."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "rimworld",
+      "title": "RimWorld",
+      "steam_app_id": 294100,
+      "genres": [
+        "Simulation",
+        "Strategy"
+      ],
+      "short_description": "A colony sim where the storyteller is trying to ruin your day.",
+      "about": "RimWorld generates a small cast of survivors, drops them on a hostile planet and lets a storyteller throw raids, diseases and disasters at them. The stories that emerge are the point, and the mod scene has turned it into a platform.",
+      "tags": [
+        "Colony Sim",
+        "Story Generator",
+        "Moddable",
+        "Sci-Fi"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unity",
+      "series": "RimWorld",
+      "metacritic_score": 87,
+      "main_story_hours": 30,
+      "completionist_hours": 200,
+      "awards": [],
+      "trivia": [
+        "The game's AI storyteller is named after the developer's dog, which inspired the name.",
+        "It was in public alpha for years before its 1.0 release in 2018.",
+        "Official expansions include Royalty, Ideology, Biotech and Anomaly."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "project-zomboid",
+      "title": "Project Zomboid",
+      "steam_app_id": 108600,
+      "genres": [
+        "Survival",
+        "Simulation"
+      ],
+      "short_description": "A zombie survival sim that is really about how you die.",
+      "about": "Project Zomboid is an isometric survival game with an unusual commitment to detail: mood, temperature, infection, noise and the slow decay of everything. There is no win condition, only a longer or shorter story about a survivor in Knox County.",
+      "tags": [
+        "Zombies",
+        "Survival",
+        "Isometric",
+        "Hardcore"
+      ],
+      "platforms_released": [
+        "PC",
+        "Linux",
+        "macOS"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Custom engine",
+      "series": "Project Zomboid",
+      "metacritic_score": 87,
+      "main_story_hours": 20,
+      "completionist_hours": 200,
+      "awards": [],
+      "trivia": [
+        "The game has been in early access since 2013 and continues to receive major updates.",
+        "Its slogan, 'This is how you died', frames every run as an obituary.",
+        "Build 42 introduced underground basements, animals and a revised crafting system."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "subnautica",
+      "title": "Subnautica",
+      "steam_app_id": 264710,
+      "genres": [
+        "Adventure",
+        "Survival"
+      ],
+      "short_description": "Crash-land on an ocean planet and dive into the unknown.",
+      "about": "Subnautica is a survival game with almost no combat and a lot of wonder. You build habitats, scan alien life and follow a mystery deeper than the safe shallows. The ocean is beautiful, and then it is terrifying.",
+      "tags": [
+        "Underwater",
+        "Survival",
+        "Exploration",
+        "Crafting"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Unity",
+      "series": "Subnautica",
+      "metacritic_score": 87,
+      "main_story_hours": 30,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game's ocean covers a crater formed by an ancient impact.",
+        "Its leviathan creatures are deliberately designed to trigger thalassophobia.",
+        "A sequel, Subnautica: Below Zero, returned to the same planet with a colder setting."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "dave-the-diver",
+      "title": "Dave the Diver",
+      "steam_app_id": 1868140,
+      "genres": [
+        "Adventure",
+        "Simulation"
+      ],
+      "short_description": "Dive by day, run a sushi restaurant by night and uncover a conspiracy.",
+      "about": "Dave the Diver mixes exploration, restaurant management and a surprising amount of story. The blue hole changes every dive, the sushi bar gets busier every night, and the game keeps adding new systems without losing its relaxed charm.",
+      "tags": [
+        "Underwater",
+        "Management",
+        "Pixel Art",
+        "Comedy"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unity",
+      "series": "Dave the Diver",
+      "metacritic_score": 89,
+      "main_story_hours": 25,
+      "completionist_hours": 50,
+      "awards": [
+        "Best Indie Game (The Game Awards 2023 nominee)"
+      ],
+      "trivia": [
+        "The game was developed by Mintrocket, a studio owned by Nexon.",
+        "Its restaurant minigame involves serving sushi made from the fish you catch.",
+        "The story includes a secretive marine research organization called the Sea Blue."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "dredge",
+      "title": "Dredge",
+      "steam_app_id": 1562430,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "short_description": "A fishing town hides something old beneath the water.",
+      "about": "Dredge is a fishing game with a creeping horror underneath. You upgrade your boat, sell catches and explore islands, but the nights get stranger and the fish get less ordinary. It is a compact, atmospheric mystery with a great sense of place.",
+      "tags": [
+        "Fishing",
+        "Horror",
+        "Lovecraftian",
+        "Exploration"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unity",
+      "series": "Dredge",
+      "metacritic_score": 82,
+      "main_story_hours": 15,
+      "completionist_hours": 30,
+      "awards": [],
+      "trivia": [
+        "The game's day-night cycle changes both the fish and the dangers.",
+        "Its expansions include The Pale Reach and The Iron Rig.",
+        "The developer, Black Salt Games, is based in New Zealand."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "inscryption",
+      "title": "Inscryption",
+      "steam_app_id": 1092790,
+      "genres": [
+        "Adventure",
+        "Indie"
+      ],
+      "short_description": "A card game in a cabin where the dealer has plans for you.",
+      "about": "Inscryption starts as a creepy roguelike card game and keeps changing what kind of game it is. The less you know, the better. It is a clever, unsettling story about games, players and the things we make them do.",
+      "tags": [
+        "Card Game",
+        "Horror",
+        "Meta",
+        "Roguelite"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unity",
+      "series": "Inscryption",
+      "metacritic_score": 85,
+      "main_story_hours": 12,
+      "completionist_hours": 20,
+      "awards": [
+        "Best Independent Game (The Game Awards 2021 nominee)"
+      ],
+      "trivia": [
+        "The game was created by Daniel Mullins, known for Pony Island and The Hex.",
+        "Its card game rules evolve as the story progresses.",
+        "A free 'Kaycee's Mod' update adds an endless mode after the credits."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "hi-fi-rush",
+      "title": "Hi-Fi Rush",
+      "steam_app_id": 1817230,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "short_description": "A rhythm-action beat 'em up where the world moves to the music.",
+      "about": "Hi-Fi Rush is a bright, funny action game about a wannabe rock star fighting a corporate empire. Every attack, enemy and environmental cue lands on the beat, and the game rewards you for playing along. It is one of the most confident surprises of its generation.",
+      "tags": [
+        "Rhythm",
+        "Action",
+        "Cel-Shaded",
+        "Comedy"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Hi-Fi Rush",
+      "metacritic_score": 88,
+      "main_story_hours": 10,
+      "completionist_hours": 25,
+      "awards": [
+        "Best Audio Design (The Game Awards 2023 nominee)"
+      ],
+      "trivia": [
+        "The game was shadow-dropped in January 2023 after being announced at the Developer Direct.",
+        "Its combat timing is synced to the soundtrack even outside of combat.",
+        "The game was later released on PlayStation 5 in 2024."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "psychonauts-2",
+      "title": "Psychonauts 2",
+      "steam_app_id": 607080,
+      "genres": [
+        "Adventure",
+        "Platformer"
+      ],
+      "short_description": "Raz returns to dive into the minds of a dysfunctional psychic agency.",
+      "about": "Psychonauts 2 is a 3D platformer about empathy, mental health and very strange level design. Each mind Raz enters has its own visual language, and the writing balances broad comedy with genuine warmth. It is a sequel that improves on the original in every way.",
+      "tags": [
+        "Platformer",
+        "Psychic",
+        "Comedy",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Psychonauts",
+      "metacritic_score": 89,
+      "main_story_hours": 15,
+      "completionist_hours": 30,
+      "awards": [
+        "Best Narrative (The Game Awards 2021 nominee)"
+      ],
+      "trivia": [
+        "The game was funded through Fig crowdfunding and later acquired by Microsoft.",
+        "Each mental world was designed around a different psychological theme.",
+        "It includes a recap of the original game and its VR prequel, Rhombus of Ruin."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "split-fiction",
+      "title": "Split Fiction",
+      "steam_app_id": 2001120,
+      "genres": [
+        "Adventure",
+        "Platformer"
+      ],
+      "short_description": "Two writers get trapped in each other's stories and have to work together.",
+      "about": "Split Fiction is Hazelight's follow-up to It Takes Two: a co-op-only adventure that jumps between sci-fi and fantasy worlds. Every chapter introduces a new mechanic, and the game is designed so both players always have something meaningful to do.",
+      "tags": [
+        "Co-op",
+        "Split Screen",
+        "Adventure",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 5",
+      "series": "Split Fiction",
+      "metacritic_score": 90,
+      "main_story_hours": 13,
+      "completionist_hours": 20,
+      "awards": [],
+      "trivia": [
+        "The game supports cross-platform co-op and a Friend's Pass.",
+        "Its story follows two authors, Mio and Zoe, inside their own manuscripts.",
+        "Hazelight's previous game, It Takes Two, won Game of the Year at The Game Awards 2021."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "resident-evil-7-biohazard",
+      "title": "Resident Evil 7: Biohazard",
+      "steam_app_id": 418370,
+      "genres": [
+        "Horror",
+        "Adventure"
+      ],
+      "short_description": "A missing wife, a Louisiana plantation and a family that wants you for dinner.",
+      "about": "Resident Evil 7 strips the series back to survival horror and moves it into first person. The Baker family's plantation is a dense, terrifying playground, and the game's shift to a more grounded tone set up the direction of the remakes that followed.",
+      "tags": [
+        "Survival Horror",
+        "First-Person",
+        "Louisiana",
+        "Scary"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "RE Engine",
+      "series": "Resident Evil",
+      "metacritic_score": 83,
+      "main_story_hours": 10,
+      "completionist_hours": 25,
+      "awards": [
+        "Best VR Game (The Game Awards 2017)"
+      ],
+      "trivia": [
+        "It was the first mainline Resident Evil game in first person.",
+        "The Baker family's house was designed to be explored like a metroidvania.",
+        "Its VR mode on PlayStation VR became one of the platform's signature experiences."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "dead-space-2023",
+      "title": "Dead Space",
+      "steam_app_id": 1693980,
+      "genres": [
+        "Horror",
+        "Shooter"
+      ],
+      "short_description": "The USG Ishimura is dead, and something is still moving inside it.",
+      "about": "The 2023 Dead Space remake rebuilds the original with no loading screens, a reactive intensity director and a much more expressive Isaac. The necromorphs are still terrifying, the ship is still a masterpiece of industrial horror, and the limb-shooting combat still works.",
+      "tags": [
+        "Survival Horror",
+        "Sci-Fi",
+        "Remake",
+        "Scary"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Frostbite",
+      "series": "Dead Space",
+      "metacritic_score": 87,
+      "main_story_hours": 12,
+      "completionist_hours": 25,
+      "awards": [],
+      "trivia": [
+        "The remake adds voice acting for Isaac, who was silent in the original.",
+        "Its intensity director dynamically adjusts enemy encounters based on player stress.",
+        "The original Dead Space was released in 2008 and became a landmark of sci-fi horror."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "silent-hill-2-2024",
+      "title": "Silent Hill 2",
+      "steam_app_id": 2124490,
+      "genres": [
+        "Horror",
+        "Adventure"
+      ],
+      "short_description": "James Sunderland returns to Silent Hill after a letter from his dead wife.",
+      "about": "The 2024 remake of Silent Hill 2 keeps the original's psychological horror while modernizing combat, camera and performances. It is a slower, more intimate kind of horror than the Resident Evil remakes, built around guilt, fog and things you would rather not see.",
+      "tags": [
+        "Survival Horror",
+        "Psychological",
+        "Remake",
+        "Fog"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 5",
+      "series": "Silent Hill",
+      "metacritic_score": 87,
+      "main_story_hours": 16,
+      "completionist_hours": 30,
+      "awards": [],
+      "trivia": [
+        "The remake was developed by Bloober Team with original composer Akira Yamaoka returning.",
+        "It adds an over-the-shoulder camera and new combat while keeping the original's story beats.",
+        "The original Silent Hill 2 is still regarded as one of the genre's defining works."
+      ],
+      "stores": [
+        "steam",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "alien-isolation",
+      "title": "Alien: Isolation",
+      "steam_app_id": 214490,
+      "genres": [
+        "Horror",
+        "Adventure"
+      ],
+      "short_description": "One alien, one space station and no way to fight back.",
+      "about": "Alien: Isolation is a stealth horror game built around a single, persistent Xenomorph that learns from how you move. Amanda Ripley's search for her mother takes her through Sevastopol Station, and the game's retro-futurist production design is a loving tribute to the 1979 film.",
+      "tags": [
+        "Survival Horror",
+        "Stealth",
+        "Sci-Fi",
+        "Alien"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Cathode Engine",
+      "series": "Alien",
+      "metacritic_score": 81,
+      "main_story_hours": 18,
+      "completionist_hours": 35,
+      "awards": [
+        "BAFTA Award for Best Audio 2015"
+      ],
+      "trivia": [
+        "The alien's AI uses two directors: one controls the creature, another paces the scares.",
+        "The game's UI and technology were modeled on the original film's cassette-futurism.",
+        "It was originally planned as a third-person game before switching to first person."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "outlast",
+      "title": "Outlast",
+      "steam_app_id": 238320,
+      "genres": [
+        "Horror",
+        "Adventure"
+      ],
+      "short_description": "A journalist enters an asylum with a camcorder and no weapons.",
+      "about": "Outlast is a first-person horror game built around hiding, running and the night vision of a camcorder. Mount Massive Asylum is full of patients and staff who have been through something terrible, and the game rarely lets you fight back.",
+      "tags": [
+        "Survival Horror",
+        "First-Person",
+        "Asylum",
+        "Found Footage"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 3",
+      "series": "Outlast",
+      "metacritic_score": 80,
+      "main_story_hours": 7,
+      "completionist_hours": 12,
+      "awards": [],
+      "trivia": [
+        "The game's camcorder night vision drains batteries, forcing you to explore in darkness.",
+        "It was developed by Red Barrels, a studio founded by former Ubisoft and EA developers.",
+        "Its Whistleblower DLC expands the story from a different perspective."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "little-nightmares-ii",
+      "title": "Little Nightmares II",
+      "steam_app_id": 860510,
+      "genres": [
+        "Horror",
+        "Platformer"
+      ],
+      "short_description": "Mono and Six cross a distorted world ruled by terrifying adults.",
+      "about": "Little Nightmares II is a puzzle-platformer with a horror heart. Mono and Six travel through a city, a school and a hospital, solving environmental puzzles while avoiding adults who are far too large and far too interested in them. The ending is a gut punch.",
+      "tags": [
+        "Horror",
+        "Puzzle Platformer",
+        "Atmospheric",
+        "Dark"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Little Nightmares",
+      "metacritic_score": 83,
+      "main_story_hours": 5,
+      "completionist_hours": 10,
+      "awards": [],
+      "trivia": [
+        "The game is a prequel to Little Nightmares, following a new protagonist, Mono.",
+        "Its antagonist, the Thin Man, became a fan favourite.",
+        "The series is developed by Tarsier Studios, which also made the original."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "half-life-2",
+      "title": "Half-Life 2",
+      "steam_app_id": 220,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "Gordon Freeman returns to a City 17 under Combine occupation.",
+      "about": "Half-Life 2 is a landmark first-person shooter built around physics, environmental storytelling and the gravity gun. Its episodic structure, silent protagonist and seamless pacing still hold up, and the Source engine's physics remain part of the game's identity.",
+      "tags": [
+        "Sci-Fi",
+        "First-Person",
+        "Physics",
+        "Classic"
+      ],
+      "platforms_released": [
+        "PC",
+        "Linux",
+        "macOS"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Source",
+      "series": "Half-Life",
+      "metacritic_score": 96,
+      "main_story_hours": 13,
+      "completionist_hours": 25,
+      "awards": [
+        "Game of the Year 2004 (multiple outlets)"
+      ],
+      "trivia": [
+        "The gravity gun was designed to make physics a core combat tool, not just a gimmick.",
+        "City 17's architecture was inspired by Eastern European cities.",
+        "The game shipped with Steam, helping establish Valve's storefront."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "portal",
+      "title": "Portal",
+      "steam_app_id": 400,
+      "genres": [
+        "Puzzle",
+        "Adventure"
+      ],
+      "short_description": "A test chamber, a portal gun and a very passive-aggressive AI.",
+      "about": "Portal is a short, perfectly paced puzzle game about opening two linked holes in space. The test chambers introduce one idea at a time, GLaDOS comments on your progress, and the final act turns the puzzle language into an escape story.",
+      "tags": [
+        "Puzzle",
+        "First-Person",
+        "Sci-Fi",
+        "Classic"
+      ],
+      "platforms_released": [
+        "PC",
+        "Linux",
+        "macOS",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Source",
+      "series": "Portal",
+      "metacritic_score": 90,
+      "main_story_hours": 3,
+      "completionist_hours": 8,
+      "awards": [
+        "Game of the Year 2007 (multiple outlets)"
+      ],
+      "trivia": [
+        "Portal began as a student project called Narbacular Drop.",
+        "GLaDOS's voice was performed by Ellen McLain, who also sang 'Still Alive'.",
+        "The game's companion cube has become one of Valve's most recognizable symbols."
+      ],
+      "stores": [
+        "steam",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "bioshock-remastered",
+      "title": "BioShock Remastered",
+      "steam_app_id": 409710,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "A plane crash leads to an underwater city and a very persuasive man.",
+      "about": "BioShock is an immersive sim about Rapture, an objectivist utopia that collapsed under its own ideology. The remaster updates the visuals and adds a commentary track, but the plasmid powers, splicers and Andrew Ryan's speeches are as sharp as ever.",
+      "tags": [
+        "Sci-Fi",
+        "Dystopian",
+        "Immersive Sim",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 2.5",
+      "series": "BioShock",
+      "metacritic_score": 89,
+      "main_story_hours": 12,
+      "completionist_hours": 25,
+      "awards": [
+        "Game of the Year 2007 (multiple outlets)"
+      ],
+      "trivia": [
+        "The remaster includes a director's commentary accessible in-game.",
+        "Rapture's art deco design was inspired by the 1920s and 1930s.",
+        "The game's 'Would you kindly' twist is one of the medium's most discussed moments."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "borderlands-2",
+      "title": "Borderlands 2",
+      "steam_app_id": 49520,
+      "genres": [
+        "Shooter",
+        "RPG"
+      ],
+      "short_description": "Vault hunters return to Pandora to fight a very charismatic tyrant.",
+      "about": "Borderlands 2 is a loot shooter with an enormous arsenal, four distinct classes and a villain who never stops talking. Handsome Jack's voice runs through the campaign, and the game's co-op loop of shooting, looting and comparing numbers is still addictive.",
+      "tags": [
+        "Looter Shooter",
+        "Co-op",
+        "Cel-Shaded",
+        "Humour"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 3/4/5",
+        "Xbox 360/One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 3",
+      "series": "Borderlands",
+      "metacritic_score": 89,
+      "main_story_hours": 30,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "Handsome Jack was voiced by Dameon Clarke, who also played Borderlands 2's antagonist in promotional material.",
+        "The game's cel-shaded look was a late change from a more realistic art style.",
+        "It has sold more than 20 million copies across platforms."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "metro-exodus",
+      "title": "Metro Exodus",
+      "steam_app_id": 412020,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "A train full of survivors crosses a frozen, irradiated Russia.",
+      "about": "Metro Exodus takes the series out of the tunnels and into wide-open levels, while keeping the resource scarcity and atmosphere that define it. Artyom's journey aboard the Aurora is a road trip through a post-apocalyptic landscape, with mutants, factions and the occasional moment of quiet.",
+      "tags": [
+        "Post-Apocalyptic",
+        "First-Person",
+        "Survival",
+        "Story-Rich"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "4A Engine",
+      "series": "Metro",
+      "metacritic_score": 84,
+      "main_story_hours": 15,
+      "completionist_hours": 35,
+      "awards": [],
+      "trivia": [
+        "The game's Enhanced Edition adds ray-traced lighting and runs on the 4A Engine.",
+        "It adapts elements of Dmitry Glukhovsky's Metro novels.",
+        "The Aurora's crew and train were designed as a moving home base."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "wolfenstein-the-new-order",
+      "title": "Wolfenstein: The New Order",
+      "steam_app_id": 201810,
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ],
+      "short_description": "An alternate 1960s where the Nazis won, and one soldier refuses to accept it.",
+      "about": "The New Order is a first-person shooter with a surprising amount of heart. B.J. Blazkowicz wakes up in a world ruled by the Reich, and the game alternates between over-the-top action and quieter character moments. It is one of the best campaign shooters of its era.",
+      "tags": [
+        "Alternate History",
+        "First-Person",
+        "Story-Rich",
+        "Nazis"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "id Tech 5",
+      "series": "Wolfenstein",
+      "metacritic_score": 82,
+      "main_story_hours": 12,
+      "completionist_hours": 25,
+      "awards": [],
+      "trivia": [
+        "The game's alternate-history timeline continued in The New Colossus and Youngblood.",
+        "It was developed by MachineGames, founded by former Starbreeze developers.",
+        "The dual-wield system lets you mix and match almost every weapon."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "xcom-2",
+      "title": "XCOM 2",
+      "steam_app_id": 268500,
+      "genres": [
+        "Strategy",
+        "Turn-Based"
+      ],
+      "short_description": "Humanity lost, and a resistance movement fights back one mission at a time.",
+      "about": "XCOM 2 is a turn-based tactics game about managing a resistance, upgrading soldiers and accepting that a 95% shot will miss. The strategic layer and the tactical missions feed into each other, and the War of the Chosen expansion adds rival factions and a much richer campaign.",
+      "tags": [
+        "Turn-Based Tactics",
+        "Resistance",
+        "Permadeath",
+        "Sci-Fi"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 3.5",
+      "series": "XCOM",
+      "metacritic_score": 88,
+      "main_story_hours": 30,
+      "completionist_hours": 80,
+      "awards": [],
+      "trivia": [
+        "The game assumes the original XCOM's campaign ended in a loss for humanity.",
+        "Its soldiers can be customized with names, appearances and biographies.",
+        "War of the Chosen adds three rival factions, each with unique classes."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "frostpunk",
+      "title": "Frostpunk",
+      "steam_app_id": 323190,
+      "genres": [
+        "Strategy",
+        "Simulation"
+      ],
+      "short_description": "The world is frozen and the last city has to decide what it is willing to do.",
+      "about": "Frostpunk is a city-building survival game about heat, hope and moral compromise. You manage a generator, a ring of districts and a population that will ask you to make impossible choices. Every law and every death has a cost.",
+      "tags": [
+        "City Builder",
+        "Survival",
+        "Dystopian",
+        "Choices Matter"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 4",
+      "series": "Frostpunk",
+      "metacritic_score": 84,
+      "main_story_hours": 12,
+      "completionist_hours": 35,
+      "awards": [],
+      "trivia": [
+        "The game's central generator is both a heat source and a social hierarchy.",
+        "Its scenarios include The Arks, The Refugees and The Fall of Winterhome.",
+        "A sequel, Frostpunk 2, moved the series to a larger city and faction-based politics."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "total-war-warhammer-iii",
+      "title": "Total War: Warhammer III",
+      "steam_app_id": 1142710,
+      "genres": [
+        "Strategy"
+      ],
+      "short_description": "Fantasy armies clash in a campaign that spans the Warhammer world.",
+      "about": "The third entry in Creative Assembly's Warhammer trilogy adds grand campaigns, siege battles and a roster of factions from across the setting. The Immortal Empires mode combines the maps and factions of all three games into one enormous sandbox.",
+      "tags": [
+        "Grand Strategy",
+        "Warhammer",
+        "Real-Time Tactics",
+        "Fantasy"
+      ],
+      "platforms_released": [
+        "PC",
+        "Linux",
+        "macOS"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Total War Engine",
+      "series": "Total War",
+      "metacritic_score": 86,
+      "main_story_hours": 30,
+      "completionist_hours": 150,
+      "awards": [],
+      "trivia": [
+        "Immortal Empires requires all three Warhammer games to access the full combined map.",
+        "The game's campaign includes the Realm of Chaos and the Great Bastion.",
+        "It was the first Total War game to launch on Game Pass."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "manor-lords",
+      "title": "Manor Lords",
+      "steam_app_id": 1363080,
+      "genres": [
+        "Strategy",
+        "Simulation"
+      ],
+      "short_description": "A medieval lord builds a village that has to survive the winter and the baron.",
+      "about": "Manor Lords is a city builder with a strong focus on organic medieval layouts and resource chains. You place individual houses, manage families and their jobs, and raise an army when the local baron decides your valley looks useful. It is still in early access but already has a distinctive identity.",
+      "tags": [
+        "City Builder",
+        "Medieval",
+        "Realistic",
+        "Early Access"
+      ],
+      "platforms_released": [
+        "PC"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Manor Lords",
+      "metacritic_score": 85,
+      "main_story_hours": 15,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game was largely developed by a solo developer, Slavic Magic.",
+        "Its building placement is gridless, allowing organic village layouts.",
+        "It entered early access in April 2024 and sold over a million copies in its first day."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "civilization-vii",
+      "title": "Sid Meier's Civilization VII",
+      "steam_app_id": 1295660,
+      "genres": [
+        "Strategy"
+      ],
+      "short_description": "Build a civilization across three ages and watch it change with the world.",
+      "about": "Civilization VII restructures the classic 4X campaign into three distinct ages, with civilizations that evolve between them. The result is a more focused, scenario-driven take on the series, with leaders and empires that can be mixed in new ways.",
+      "tags": [
+        "4X",
+        "Turn-Based",
+        "History",
+        "Empire Building"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Unity",
+      "series": "Civilization",
+      "metacritic_score": 79,
+      "main_story_hours": 20,
+      "completionist_hours": 80,
+      "awards": [],
+      "trivia": [
+        "The game's three ages are Antiquity, Exploration and Modern.",
+        "Leaders are decoupled from civilizations, allowing unusual combinations.",
+        "It launched simultaneously on PC and consoles in February 2025."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "cities-skylines-ii",
+      "title": "Cities: Skylines II",
+      "steam_app_id": 949230,
+      "genres": [
+        "Simulation",
+        "Strategy"
+      ],
+      "short_description": "A deeper city simulator with economies, traffic and very large maps.",
+      "about": "Cities: Skylines II expands the original's scope with a more detailed economy, advanced traffic simulation and larger buildable areas. It launched with performance issues, but the underlying simulation is a significant step up for the genre.",
+      "tags": [
+        "City Builder",
+        "Simulation",
+        "Traffic",
+        "Economy"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "E (Everyone)",
+      "engine": "Unity",
+      "series": "Cities: Skylines",
+      "metacritic_score": 73,
+      "main_story_hours": 15,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game simulates individual citizens and their commutes.",
+        "It supports much larger maps than the original Cities: Skylines.",
+        "Console versions were delayed to improve performance and controls."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "anno-1800",
+      "title": "Anno 1800",
+      "steam_app_id": 916440,
+      "genres": [
+        "Strategy",
+        "Simulation"
+      ],
+      "short_description": "Industrialize islands, build trade routes and keep your workers happy.",
+      "about": "Anno 1800 is a city builder and logistics game set in the Industrial Revolution. You settle islands, manage production chains and move goods between regions, all while balancing the needs of workers, artisans and investors. It is deep, beautiful and dangerously easy to lose an evening to.",
+      "tags": [
+        "City Builder",
+        "Industry",
+        "Trade",
+        "Historical"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Anno Engine",
+      "series": "Anno",
+      "metacritic_score": 81,
+      "main_story_hours": 30,
+      "completionist_hours": 120,
+      "awards": [],
+      "trivia": [
+        "The game's production chains include over 100 different goods.",
+        "It was the first Anno game to leave Steam before returning in 2019.",
+        "Console versions with redesigned controls arrived in 2023."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "against-the-storm",
+      "title": "Against the Storm",
+      "steam_app_id": 1336490,
+      "genres": [
+        "Strategy",
+        "Simulation"
+      ],
+      "short_description": "A roguelite city builder where every settlement is temporary.",
+      "about": "Against the Storm asks you to build a settlement before the storm wipes it out, then do it again with new resources and modifiers. It combines the production chains of a city builder with the run-based structure of a roguelite, and it works remarkably well.",
+      "tags": [
+        "Roguelite",
+        "City Builder",
+        "Fantasy",
+        "Replayable"
+      ],
+      "platforms_released": [
+        "PC"
+      ],
+      "esrb_rating": "E10+ (Everyone 10+)",
+      "engine": "Unity",
+      "series": "Against the Storm",
+      "metacritic_score": 88,
+      "main_story_hours": 20,
+      "completionist_hours": 80,
+      "awards": [],
+      "trivia": [
+        "The game's runs are called 'settlements' and are expected to be abandoned.",
+        "It was developed by Eremite Games, a small Polish studio.",
+        "Its rainpunk technology mixes steampunk machinery with fantasy races."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "forza-motorsport",
+      "title": "Forza Motorsport",
+      "steam_app_id": 2440510,
+      "genres": [
+        "Racing",
+        "Simulation"
+      ],
+      "short_description": "A track-focused racing sim with real-time weather and a deep career.",
+      "about": "The 2023 Forza Motorsport reboot focuses on circuit racing, tire physics and a career mode built around car building. It is less playful than Forza Horizon and more approachable than a hardcore sim, with a fantastic roster of track cars.",
+      "tags": [
+        "Racing",
+        "Simulation",
+        "Motorsport",
+        "Weather"
+      ],
+      "platforms_released": [
+        "PC",
+        "Xbox Series X|S"
+      ],
+      "esrb_rating": "E (Everyone)",
+      "engine": "ForzaTech",
+      "series": "Forza",
+      "metacritic_score": 84,
+      "main_story_hours": 15,
+      "completionist_hours": 60,
+      "awards": [],
+      "trivia": [
+        "The game's tire model simulates contact patches and temperature changes.",
+        "Its dynamic weather and time of day affect grip and visibility.",
+        "It was the first Forza Motorsport title since 2017."
+      ],
+      "stores": [
+        "steam",
+        "xbox"
+      ]
+    },
+    {
+      "slug": "euro-truck-simulator-2",
+      "title": "Euro Truck Simulator 2",
+      "steam_app_id": 227300,
+      "genres": [
+        "Simulation",
+        "Racing"
+      ],
+      "short_description": "Drive a truck across Europe, deliver cargo and build a logistics empire.",
+      "about": "Euro Truck Simulator 2 is a long-running simulation about the quiet rhythm of the road. It has grown through years of map expansions, truck licenses and community mods, and it remains one of the most relaxing games you can play with a wheel or a keyboard.",
+      "tags": [
+        "Trucks",
+        "Driving",
+        "Relaxing",
+        "Europe"
+      ],
+      "platforms_released": [
+        "PC",
+        "Linux",
+        "macOS"
+      ],
+      "esrb_rating": "E (Everyone)",
+      "engine": "Prism3D",
+      "series": "Euro Truck Simulator",
+      "metacritic_score": 79,
+      "main_story_hours": 30,
+      "completionist_hours": 200,
+      "awards": [],
+      "trivia": [
+        "The game has received paid map expansions for more than a decade.",
+        "Its in-game radio supports internet streams and custom stations.",
+        "SCS Software regularly adds officially licensed trucks from European manufacturers."
+      ],
+      "stores": [
+        "steam"
+      ]
+    },
+    {
+      "slug": "mortal-kombat-11",
+      "title": "Mortal Kombat 11",
+      "steam_app_id": 976310,
+      "genres": [
+        "Fighting",
+        "Action"
+      ],
+      "short_description": "Time travel, family drama and the most elaborate fatalities in the series.",
+      "about": "Mortal Kombat 11 brings the rebooted timeline to a head with Kronika, a new villain who wants to reset history. The fighting is slower and more neutral-focused than X, with customizable variations and a story mode that doubles as a celebration of the series.",
+      "tags": [
+        "Fighting",
+        "Fatalities",
+        "Story Mode",
+        "NetherRealm"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "M (Mature 17+)",
+      "engine": "Unreal Engine 3",
+      "series": "Mortal Kombat",
+      "metacritic_score": 82,
+      "main_story_hours": 8,
+      "completionist_hours": 30,
+      "awards": [],
+      "trivia": [
+        "The game's story mode includes a chapter where players control several characters in the same timeline.",
+        "Its custom variation system lets players choose moves and gear.",
+        "The Switch version was outsourced to Shiver Entertainment."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "sea-of-thieves",
+      "title": "Sea of Thieves",
+      "steam_app_id": 1172620,
+      "genres": [
+        "Adventure",
+        "Multiplayer"
+      ],
+      "short_description": "A shared pirate sandbox where the treasure is the friends you betray.",
+      "about": "Sea of Thieves is a first-person pirate game built around emergent stories. Sail with a crew, dig up treasure, fight skeletons and other players, and watch a simple voyage turn into a disaster. It has grown enormously since launch through free content updates.",
+      "tags": [
+        "Pirates",
+        "Co-op",
+        "PvP",
+        "Open World"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 5",
+        "Xbox One/Series X|S"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Sea of Thieves",
+      "metacritic_score": 75,
+      "main_story_hours": 20,
+      "completionist_hours": 100,
+      "awards": [],
+      "trivia": [
+        "The game launched in 2018 and has received free 'seasons' of content since 2021.",
+        "Its ships are designed so that every crew role has something to do.",
+        "A PlayStation 5 version arrived in 2024."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "slug": "grounded",
+      "title": "Grounded",
+      "steam_app_id": 962130,
+      "genres": [
+        "Adventure",
+        "Survival"
+      ],
+      "short_description": "Four kids shrink to ant size and have to survive a very familiar backyard.",
+      "about": "Grounded is a co-op survival game set in a backyard viewed from a few millimetres off the ground. Craft weapons from twigs, build a base in a flowerpot and fight spiders that are suddenly the size of cars. It is charming, tense and much deeper than its premise suggests.",
+      "tags": [
+        "Survival",
+        "Co-op",
+        "Backyard",
+        "Crafting"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unreal Engine 4",
+      "series": "Grounded",
+      "metacritic_score": 82,
+      "main_story_hours": 20,
+      "completionist_hours": 50,
+      "awards": [],
+      "trivia": [
+        "The game's backyard is filled with recognizable everyday objects scaled up for tiny players.",
+        "It supports up to four-player co-op.",
+        "Grounded left early access in September 2022."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "prince-of-persia-the-lost-crown",
+      "title": "Prince of Persia: The Lost Crown",
+      "steam_app_id": 2751000,
+      "genres": [
+        "Action",
+        "Platformer"
+      ],
+      "short_description": "A time-bending metroidvania with some of the best platforming in years.",
+      "about": "The Lost Crown reimagines Prince of Persia as a side-scrolling metroidvania. Sargon explores Mount Qaf, unlocks new time powers and fights bosses with a fluid, parry-heavy combat system. It is one of the most polished action-platformers of its generation.",
+      "tags": [
+        "Metroidvania",
+        "Platformer",
+        "Time Powers",
+        "Persian Mythology"
+      ],
+      "platforms_released": [
+        "PC",
+        "PlayStation 4/5",
+        "Xbox One/Series X|S",
+        "Nintendo Switch"
+      ],
+      "esrb_rating": "T (Teen 13+)",
+      "engine": "Unity",
+      "series": "Prince of Persia",
+      "metacritic_score": 86,
+      "main_story_hours": 20,
+      "completionist_hours": 35,
+      "awards": [],
+      "trivia": [
+        "The game's time powers include a dash that leaves a ghost of Sargon behind.",
+        "Mount Qaf is a single connected map with several distinct biomes.",
+        "It was developed by Ubisoft Montpellier, the studio behind Rayman Legends."
+      ],
+      "stores": [
+        "steam",
+        "xbox",
+        "playstation",
+        "nintendo"
+      ]
+    }
+  ]
+}

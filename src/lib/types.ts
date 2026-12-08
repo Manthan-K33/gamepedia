@@ -52,7 +52,7 @@ export interface GameWiki {
 
 /**
  * The fields every list view needs. `/api/catalog` returns this shape so the
- * browser does not download wiki text, screenshots and trailers for 115 games
+ * browser does not download wiki text, screenshots and trailers for every game
  * before it can render the homepage.
  */
 export interface GameSummary {

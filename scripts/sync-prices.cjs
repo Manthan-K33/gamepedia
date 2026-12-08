@@ -113,11 +113,18 @@ async function syncSteam(log) {
 async function syncNintendo(log) {
   const entries = Object.entries(storeIds['nintendo-switch'] ?? {});
   if (entries.length === 0) return [];
-  const ids = entries.map(([, info]) => info.id);
-  const data = await getJson(
-    `https://api.ec.nintendo.com/v1/price?country=US&lang=en&ids=${ids.join(',')}`
-  );
-  const byId = new Map((data.prices ?? []).map((p) => [String(p.title_id), p]));
+  const byId = new Map();
+  // The endpoint returns 400 when a request carries more than 50 ids.
+  for (let i = 0; i < entries.length; i += 50) {
+    const ids = entries.slice(i, i + 50).map(([, info]) => info.id);
+    const data = await getJson(
+      `https://api.ec.nintendo.com/v1/price?country=US&lang=en&ids=${ids.join(',')}`
+    );
+    for (const price of data.prices ?? []) {
+      byId.set(String(price.title_id), price);
+    }
+    await sleep(500);
+  }
 
   const results = [];
   for (const [slug, info] of entries) {

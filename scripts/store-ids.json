@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T05:38:43.987Z",
+  "generated_at": "2026-12-08T14:52:08.602Z",
   "steam": {
     "among-us": {
       "id": "945360"
@@ -324,6 +324,216 @@
     },
     "slay-the-spire": {
       "id": "646570"
+    },
+    "fallout-4": {
+      "id": "377160"
+    },
+    "the-elder-scrolls-iv-oblivion-remastered": {
+      "id": "2623190"
+    },
+    "dragon-age-inquisition": {
+      "id": "1222690"
+    },
+    "kingdom-come-deliverance": {
+      "id": "379430"
+    },
+    "kingdom-come-deliverance-ii": {
+      "id": "1771300"
+    },
+    "starfield": {
+      "id": "1716740"
+    },
+    "star-wars-jedi-fallen-order": {
+      "id": "1172380"
+    },
+    "star-wars-jedi-survivor": {
+      "id": "1774580"
+    },
+    "assassins-creed-origins": {
+      "id": "582160"
+    },
+    "assassins-creed-odyssey": {
+      "id": "812140"
+    },
+    "horizon-zero-dawn-remastered": {
+      "id": "2561580"
+    },
+    "deathloop": {
+      "id": "1252330"
+    },
+    "far-cry-3": {
+      "id": "220240"
+    },
+    "sleeping-dogs": {
+      "id": "307690"
+    },
+    "mafia-definitive-edition": {
+      "id": "1030840"
+    },
+    "la-noire": {
+      "id": "110800"
+    },
+    "max-payne-3": {
+      "id": "204100"
+    },
+    "red-dead-redemption": {
+      "id": "2668510"
+    },
+    "dragons-dogma-2": {
+      "id": "2054970"
+    },
+    "lies-of-p": {
+      "id": "1627720"
+    },
+    "black-myth-wukong": {
+      "id": "2358720"
+    },
+    "armored-core-vi-fires-of-rubicon": {
+      "id": "1888160"
+    },
+    "nioh-2": {
+      "id": "1325200"
+    },
+    "yakuza-0": {
+      "id": "2988580"
+    },
+    "like-a-dragon-infinite-wealth": {
+      "id": "2072450"
+    },
+    "persona-4-golden": {
+      "id": "1113000"
+    },
+    "shin-megami-tensei-v-vengeance": {
+      "id": "1875830"
+    },
+    "final-fantasy-x-x-2-hd-remaster": {
+      "id": "359870"
+    },
+    "octopath-traveler-ii": {
+      "id": "1971650"
+    },
+    "sea-of-stars": {
+      "id": "1244090"
+    },
+    "undertale": {
+      "id": "391540"
+    },
+    "the-binding-of-isaac-rebirth": {
+      "id": "250900"
+    },
+    "risk-of-rain-2": {
+      "id": "632360"
+    },
+    "deep-rock-galactic": {
+      "id": "548430"
+    },
+    "satisfactory": {
+      "id": "526870"
+    },
+    "rimworld": {
+      "id": "294100"
+    },
+    "project-zomboid": {
+      "id": "108600"
+    },
+    "subnautica": {
+      "id": "264710"
+    },
+    "dave-the-diver": {
+      "id": "1868140"
+    },
+    "dredge": {
+      "id": "1562430"
+    },
+    "inscryption": {
+      "id": "1092790"
+    },
+    "hi-fi-rush": {
+      "id": "1817230"
+    },
+    "psychonauts-2": {
+      "id": "607080"
+    },
+    "split-fiction": {
+      "id": "2001120"
+    },
+    "resident-evil-7-biohazard": {
+      "id": "418370"
+    },
+    "dead-space-2023": {
+      "id": "1693980"
+    },
+    "silent-hill-2-2024": {
+      "id": "2124490"
+    },
+    "alien-isolation": {
+      "id": "214490"
+    },
+    "outlast": {
+      "id": "238320"
+    },
+    "little-nightmares-ii": {
+      "id": "860510"
+    },
+    "half-life-2": {
+      "id": "220"
+    },
+    "portal": {
+      "id": "400"
+    },
+    "bioshock-remastered": {
+      "id": "409710"
+    },
+    "borderlands-2": {
+      "id": "49520"
+    },
+    "metro-exodus": {
+      "id": "412020"
+    },
+    "wolfenstein-the-new-order": {
+      "id": "201810"
+    },
+    "xcom-2": {
+      "id": "268500"
+    },
+    "frostpunk": {
+      "id": "323190"
+    },
+    "total-war-warhammer-iii": {
+      "id": "1142710"
+    },
+    "manor-lords": {
+      "id": "1363080"
+    },
+    "civilization-vii": {
+      "id": "1295660"
+    },
+    "cities-skylines-ii": {
+      "id": "949230"
+    },
+    "anno-1800": {
+      "id": "916440"
+    },
+    "against-the-storm": {
+      "id": "1336490"
+    },
+    "forza-motorsport": {
+      "id": "2440510"
+    },
+    "euro-truck-simulator-2": {
+      "id": "227300"
+    },
+    "mortal-kombat-11": {
+      "id": "976310"
+    },
+    "sea-of-thieves": {
+      "id": "1172620"
+    },
+    "grounded": {
+      "id": "962130"
+    },
+    "prince-of-persia-the-lost-crown": {
+      "id": "2751000"
     }
   },
   "nintendo-switch": {
@@ -425,6 +635,66 @@
     },
     "slay-the-spire": {
       "id": "70010000012389"
+    },
+    "la-noire": {
+      "id": "70010000001281"
+    },
+    "red-dead-redemption": {
+      "id": "70010000058660"
+    },
+    "persona-4-golden": {
+      "id": "70010000060320"
+    },
+    "shin-megami-tensei-v-vengeance": {
+      "id": "70010000064607"
+    },
+    "final-fantasy-x-x-2-hd-remaster": {
+      "id": "70010000015381"
+    },
+    "octopath-traveler-ii": {
+      "id": "70010000058128"
+    },
+    "sea-of-stars": {
+      "id": "70010000046189"
+    },
+    "undertale": {
+      "id": "70010000009921"
+    },
+    "risk-of-rain-2": {
+      "id": "70010000020030"
+    },
+    "subnautica": {
+      "id": "70010000030089"
+    },
+    "dave-the-diver": {
+      "id": "70010000060372"
+    },
+    "dredge": {
+      "id": "70010000049267"
+    },
+    "inscryption": {
+      "id": "70010000051034"
+    },
+    "alien-isolation": {
+      "id": "70010000020818"
+    },
+    "little-nightmares-ii": {
+      "id": "70010000021688"
+    },
+    "bioshock-remastered": {
+      "id": "70010000026218"
+    },
+    "frostpunk": {
+      "id": "70010000102446"
+    },
+    "mortal-kombat-11": {
+      "id": "70010000015154"
+    },
+    "grounded": {
+      "id": "70010000068827"
+    },
+    "prince-of-persia-the-lost-crown": {
+      "id": "70010000057921"
     }
   },
   "xbox": {
@@ -776,6 +1046,256 @@
     "slay-the-spire": {
       "id": "9P6W46XMDJM5",
       "title": "Slay the Spire",
+      "score": 1
+    },
+    "fallout-4": {
+      "id": "C3KLDKZBHNCZ",
+      "title": "Fallout 4",
+      "score": 1
+    },
+    "the-elder-scrolls-iv-oblivion-remastered": {
+      "id": "9NQR437K7PQH",
+      "title": "The Elder Scrolls IV: Oblivion Remastered",
+      "score": 1
+    },
+    "kingdom-come-deliverance": {
+      "id": "BNBWFH89FCF1",
+      "title": "Kingdom Come: Deliverance",
+      "score": 1
+    },
+    "kingdom-come-deliverance-ii": {
+      "id": "9N4W31HSMVVD",
+      "title": "Kingdom Come: Deliverance II",
+      "score": 1
+    },
+    "starfield": {
+      "id": "9NCJSXWZTP88",
+      "title": "Starfield",
+      "score": 1
+    },
+    "star-wars-jedi-fallen-order": {
+      "id": "C2CSDTSCBZ0C",
+      "title": "STAR WARS Jedi: Fallen Order™",
+      "score": 1
+    },
+    "star-wars-jedi-survivor": {
+      "id": "9PGC82V0DXFS",
+      "title": "STAR WARS Jedi: Survivor™",
+      "score": 1
+    },
+    "assassins-creed-origins": {
+      "id": "BZGJRJC1FGF3",
+      "title": "Assassin's Creed Origins",
+      "score": 1
+    },
+    "assassins-creed-odyssey": {
+      "id": "BW9TWC8L4JCS",
+      "title": "Assassin's Creed Odyssey",
+      "score": 1
+    },
+    "deathloop": {
+      "id": "9P5Z4530318L",
+      "title": "DEATHLOOP",
+      "score": 1
+    },
+    "far-cry-3": {
+      "id": "BPX57N768756",
+      "title": "Far Cry 3",
+      "score": 1
+    },
+    "sleeping-dogs": {
+      "id": "BS2S6B326WJD",
+      "title": "Sleeping Dogs™ Definitive Edition",
+      "score": 1
+    },
+    "mafia-definitive-edition": {
+      "id": "9PGWB5ZMDPDM",
+      "title": "Mafia: Definitive Edition",
+      "score": 1
+    },
+    "la-noire": {
+      "id": "BQDVBCS5Z4N1",
+      "title": "L.A. Noire",
+      "score": 1
+    },
+    "max-payne-3": {
+      "id": "9PFKHJH25TFF",
+      "title": "Max Payne 3",
+      "score": 1
+    },
+    "red-dead-redemption": {
+      "id": "9P5B3ZVDK19D",
+      "title": "Red Dead Redemption",
+      "score": 1
+    },
+    "dragons-dogma-2": {
+      "id": "9PJQMBMJ3154",
+      "title": "Dragon's Dogma 2",
+      "score": 1
+    },
+    "lies-of-p": {
+      "id": "9PCM4CMTPPGC",
+      "title": "Lies of P",
+      "score": 1
+    },
+    "black-myth-wukong": {
+      "id": "9NWQ1Q1FR0C9",
+      "title": "Black Myth: Wukong",
+      "score": 1
+    },
+    "yakuza-0": {
+      "id": "9NRKLTWN2ZQ7",
+      "title": "Yakuza 0 Director's Cut",
+      "score": 1
+    },
+    "like-a-dragon-infinite-wealth": {
+      "id": "9P00SVGWDJCP",
+      "title": "Like a Dragon: Infinite Wealth",
+      "score": 1
+    },
+    "persona-4-golden": {
+      "id": "9PK4B09SMN5C",
+      "title": "Persona 4 Golden",
+      "score": 1
+    },
+    "shin-megami-tensei-v-vengeance": {
+      "id": "9PF2Q5NMRDQF",
+      "title": "Shin Megami Tensei V: Vengeance",
+      "score": 1
+    },
+    "final-fantasy-x-x-2-hd-remaster": {
+      "id": "C0KSN20BRP7Z",
+      "title": "FINAL FANTASY X/X-2 HD Remaster",
+      "score": 1
+    },
+    "octopath-traveler-ii": {
+      "id": "9N2X3VZW8QNN",
+      "title": "OCTOPATH TRAVELER II",
+      "score": 1
+    },
+    "undertale": {
+      "id": "9PJGGX9XJXPB",
+      "title": "Undertale",
+      "score": 1
+    },
+    "the-binding-of-isaac-rebirth": {
+      "id": "BQD45PQR4F4J",
+      "title": "The Binding of Isaac: Rebirth",
+      "score": 1
+    },
+    "risk-of-rain-2": {
+      "id": "9P6F6TBGGVK3",
+      "title": "Risk of Rain 2",
+      "score": 1
+    },
+    "deep-rock-galactic": {
+      "id": "9NHFVWX1V7QJ",
+      "title": "Deep Rock Galactic",
+      "score": 1
+    },
+    "subnautica": {
+      "id": "BX3S1Q5DVHRD",
+      "title": "Subnautica",
+      "score": 1
+    },
+    "dave-the-diver": {
+      "id": "9PC1ZMD65L0T",
+      "title": "DAVE THE DIVER",
+      "score": 1
+    },
+    "dredge": {
+      "id": "9MSVVM5NS9L6",
+      "title": "DREDGE",
+      "score": 1
+    },
+    "inscryption": {
+      "id": "9P8NSTDMZ11P",
+      "title": "Inscryption",
+      "score": 1
+    },
+    "hi-fi-rush": {
+      "id": "9NFTC552K3GJ",
+      "title": "Hi-Fi RUSH",
+      "score": 1
+    },
+    "psychonauts-2": {
+      "id": "9NBR2VXT87SJ",
+      "title": "Psychonauts 2",
+      "score": 1
+    },
+    "split-fiction": {
+      "id": "9N1WXXD1RL8D",
+      "title": "Split Fiction",
+      "score": 1
+    },
+    "resident-evil-7-biohazard": {
+      "id": "BVFDTJ1XF6CS",
+      "title": "RESIDENT EVIL 7 biohazard",
+      "score": 1
+    },
+    "dead-space-2023": {
+      "id": "9NLB6V0GNC9P",
+      "title": "Dead Space",
+      "score": 1
+    },
+    "alien-isolation": {
+      "id": "C1H9V6SLK2K5",
+      "title": "Alien: Isolation",
+      "score": 1
+    },
+    "outlast": {
+      "id": "BP3GH4D3HP2H",
+      "title": "Outlast",
+      "score": 1
+    },
+    "little-nightmares-ii": {
+      "id": "C1H74N0TR8KT",
+      "title": "Little Nightmares II Enhanced Edition",
+      "score": 1
+    },
+    "bioshock-remastered": {
+      "id": "BNCBCS5RJWH7",
+      "title": "BioShock Remastered",
+      "score": 1
+    },
+    "borderlands-2": {
+      "id": "BRC33X34H2C9",
+      "title": "Borderlands 2",
+      "score": 1
+    },
+    "metro-exodus": {
+      "id": "C1TBTQBVJMFL",
+      "title": "METRO Exodus",
+      "score": 1
+    },
+    "wolfenstein-the-new-order": {
+      "id": "BT9FFLG51VVG",
+      "title": "Wolfenstein: The New Order",
+      "score": 1
+    },
+    "frostpunk": {
+      "id": "9NS0KH25D76X",
+      "title": "Frostpunk",
+      "score": 1
+    },
+    "anno-1800": {
+      "id": "9PHKWCSZ0SQJ",
+      "title": "Anno 1800",
+      "score": 1
+    },
+    "mortal-kombat-11": {
+      "id": "BTC0L0BW6LWC",
+      "title": "Mortal Kombat 11",
+      "score": 1
+    },
+    "grounded": {
+      "id": "9PJTHRNVH62H",
+      "title": "Grounded",
+      "score": 1
+    },
+    "prince-of-persia-the-lost-crown": {
+      "id": "9P4LSLG7B8CT",
+      "title": "Prince of Persia The Lost Crown",
       "score": 1
     }
   }

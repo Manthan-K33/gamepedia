@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T05:44:11.719Z",
+  "generated_at": "2026-12-08T15:09:11.695Z",
   "links": {
     "among-us": {
       "steam": {
@@ -2010,6 +2010,1274 @@
         "url": "https://www.nintendo.com/us/store/products/70010000012389/",
         "id": "70010000012389",
         "title": "Slay the Spire",
+        "source": "store-id"
+      }
+    },
+    "fallout-4": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/377160/",
+        "id": "377160",
+        "title": "Fallout 4",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/fallout-4/C3KLDKZBHNCZ",
+        "id": "C3KLDKZBHNCZ",
+        "title": "Fallout 4",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1003-PPSA09016_00-FALLOUT4FULLGAME",
+        "id": "UP1003-PPSA09016_00-FALLOUT4FULLGAME",
+        "title": "Fallout 4",
+        "source": "ps-search"
+      }
+    },
+    "the-elder-scrolls-iv-oblivion-remastered": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2623190/",
+        "id": "2623190",
+        "title": "The Elder Scrolls IV: Oblivion Remastered",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/the-elder-scrolls-iv-oblivion-remastered/9NQR437K7PQH",
+        "id": "9NQR437K7PQH",
+        "title": "The Elder Scrolls IV: Oblivion Remastered",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1003-PPSA21203_00-ALTAR00000000000",
+        "id": "UP1003-PPSA21203_00-ALTAR00000000000",
+        "title": "The Elder Scrolls IV: Oblivion Remastered",
+        "source": "ps-search"
+      }
+    },
+    "dragon-age-inquisition": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1222690/",
+        "id": "1222690",
+        "title": "Dragon Age: Inquisition",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0006-CUSA00220_00-B000000000000438",
+        "id": "UP0006-CUSA00220_00-B000000000000438",
+        "title": "Dragon Age™: Inquisition Deluxe Edition",
+        "source": "ps-search"
+      }
+    },
+    "kingdom-come-deliverance": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/379430/",
+        "id": "379430",
+        "title": "Kingdom Come: Deliverance",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/kingdom-come-deliverance/BNBWFH89FCF1",
+        "id": "BNBWFH89FCF1",
+        "title": "Kingdom Come: Deliverance",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/EP4062-PPSA28731_00-0405812491993057",
+        "id": "EP4062-PPSA28731_00-0405812491993057",
+        "title": "Kingdom Come: Deliverance",
+        "source": "ps-search"
+      }
+    },
+    "kingdom-come-deliverance-ii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1771300/",
+        "id": "1771300",
+        "title": "Kingdom Come: Deliverance II",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/kingdom-come-deliverance-ii/9N4W31HSMVVD",
+        "id": "9N4W31HSMVVD",
+        "title": "Kingdom Come: Deliverance II",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP2047-PPSA21705_00-KCD2MAINGAMEDSUS",
+        "id": "UP2047-PPSA21705_00-KCD2MAINGAMEDSUS",
+        "title": "Kingdom Come: Deliverance II",
+        "source": "ps-search"
+      }
+    },
+    "starfield": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1716740/",
+        "id": "1716740",
+        "title": "Starfield",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/starfield/9NCJSXWZTP88",
+        "id": "9NCJSXWZTP88",
+        "title": "Starfield",
+        "source": "store-id"
+      }
+    },
+    "star-wars-jedi-fallen-order": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1172380/",
+        "id": "1172380",
+        "title": "Star Wars Jedi: Fallen Order",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/star-wars-jedi-fallen-order/C2CSDTSCBZ0C",
+        "id": "C2CSDTSCBZ0C",
+        "title": "STAR WARS Jedi: Fallen Order™",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0006-PPSA02198_00-RESPAWNSWBIRDDOG",
+        "id": "UP0006-PPSA02198_00-RESPAWNSWBIRDDOG",
+        "title": "STAR WARS Jedi: Fallen Order™",
+        "source": "ps-search"
+      }
+    },
+    "star-wars-jedi-survivor": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1774580/",
+        "id": "1774580",
+        "title": "Star Wars Jedi: Survivor",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/star-wars-jedi-survivor/9PGC82V0DXFS",
+        "id": "9PGC82V0DXFS",
+        "title": "STAR WARS Jedi: Survivor™",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0006-PPSA07783_00-APPLEJACKGAME000",
+        "id": "UP0006-PPSA07783_00-APPLEJACKGAME000",
+        "title": "STAR WARS Jedi: Survivor™",
+        "source": "ps-search"
+      }
+    },
+    "assassins-creed-origins": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/582160/",
+        "id": "582160",
+        "title": "Assassin's Creed Origins",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/assassins-creed-origins/BZGJRJC1FGF3",
+        "id": "BZGJRJC1FGF3",
+        "title": "Assassin's Creed Origins",
+        "source": "store-id"
+      }
+    },
+    "assassins-creed-odyssey": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/812140/",
+        "id": "812140",
+        "title": "Assassin's Creed Odyssey",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/assassins-creed-odyssey/BW9TWC8L4JCS",
+        "id": "BW9TWC8L4JCS",
+        "title": "Assassin's Creed Odyssey",
+        "source": "store-id"
+      }
+    },
+    "horizon-zero-dawn-remastered": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2561580/",
+        "id": "2561580",
+        "title": "Horizon Zero Dawn Remastered",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP9000-PPSA13428_00-HORIZONREMASTER1",
+        "id": "UP9000-PPSA13428_00-HORIZONREMASTER1",
+        "title": "Horizon Zero Dawn™ Remastered",
+        "source": "ps-search"
+      }
+    },
+    "deathloop": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1252330/",
+        "id": "1252330",
+        "title": "Deathloop",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/deathloop/9P5Z4530318L",
+        "id": "9P5Z4530318L",
+        "title": "DEATHLOOP",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1003-PPSA01302_00-DEATHLOOP0000000",
+        "id": "UP1003-PPSA01302_00-DEATHLOOP0000000",
+        "title": "DEATHLOOP",
+        "source": "ps-search"
+      }
+    },
+    "far-cry-3": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/220240/",
+        "id": "220240",
+        "title": "Far Cry 3",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/far-cry-3/BPX57N768756",
+        "id": "BPX57N768756",
+        "title": "Far Cry 3",
+        "source": "store-id"
+      }
+    },
+    "sleeping-dogs": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/307690/",
+        "id": "307690",
+        "title": "Sleeping Dogs",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/sleeping-dogs-definitive-edition/BS2S6B326WJD",
+        "id": "BS2S6B326WJD",
+        "title": "Sleeping Dogs™ Definitive Edition",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0082-CUSA01111_00-0000SLEEPINGDOGS",
+        "id": "UP0082-CUSA01111_00-0000SLEEPINGDOGS",
+        "title": "Sleeping Dogs™ Definitive Edition",
+        "source": "ps-search"
+      }
+    },
+    "mafia-definitive-edition": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1030840/",
+        "id": "1030840",
+        "title": "Mafia: Definitive Edition",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/mafia-definitive-edition/9PGWB5ZMDPDM",
+        "id": "9PGWB5ZMDPDM",
+        "title": "Mafia: Definitive Edition",
+        "source": "store-id"
+      }
+    },
+    "la-noire": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/110800/",
+        "id": "110800",
+        "title": "L.A. Noire",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/l-a-noire/BQDVBCS5Z4N1",
+        "id": "BQDVBCS5Z4N1",
+        "title": "L.A. Noire",
+        "source": "store-id"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000001281/",
+        "id": "70010000001281",
+        "title": "L.A. Noire",
+        "source": "store-id"
+      }
+    },
+    "max-payne-3": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/204100/",
+        "id": "204100",
+        "title": "Max Payne 3",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/max-payne-3/9PFKHJH25TFF",
+        "id": "9PFKHJH25TFF",
+        "title": "Max Payne 3",
+        "source": "store-id"
+      }
+    },
+    "red-dead-redemption": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2668510/",
+        "id": "2668510",
+        "title": "Red Dead Redemption",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/red-dead-redemption/9P5B3ZVDK19D",
+        "id": "9P5B3ZVDK19D",
+        "title": "Red Dead Redemption",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1004-PPSA30528_00-REDEMPTION000001",
+        "id": "UP1004-PPSA30528_00-REDEMPTION000001",
+        "title": "Red Dead Redemption (PS4 & PS5)",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000058660/",
+        "id": "70010000058660",
+        "title": "Red Dead Redemption",
+        "source": "store-id"
+      }
+    },
+    "dragons-dogma-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2054970/",
+        "id": "2054970",
+        "title": "Dragon's Dogma 2",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/dragons-dogma-2/9PJQMBMJ3154",
+        "id": "9PJQMBMJ3154",
+        "title": "Dragon's Dogma 2",
+        "source": "store-id"
+      }
+    },
+    "lies-of-p": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1627720/",
+        "id": "1627720",
+        "title": "Lies of P",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/lies-of-p/9PCM4CMTPPGC",
+        "id": "9PCM4CMTPPGC",
+        "title": "Lies of P",
+        "source": "store-id"
+      }
+    },
+    "black-myth-wukong": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2358720/",
+        "id": "2358720",
+        "title": "Black Myth: Wukong",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/black-myth-wukong/9NWQ1Q1FR0C9",
+        "id": "9NWQ1Q1FR0C9",
+        "title": "Black Myth: Wukong",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/HP6545-PPSA23226_00-GAME000000000000",
+        "id": "HP6545-PPSA23226_00-GAME000000000000",
+        "title": "Black Myth: Wukong",
+        "source": "ps-search"
+      }
+    },
+    "armored-core-vi-fires-of-rubicon": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1888160/",
+        "id": "1888160",
+        "title": "Armored Core VI: Fires of Rubicon",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/armored-core-vi-fires-of-rubicon/9P4SV7R7N3HW",
+        "id": "9P4SV7R7N3HW",
+        "title": "ARMORED CORE™ VI FIRES OF RUBICON™",
+        "source": "xbox-autosuggest"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0700-PPSA06774_00-ARMOREDCORE60000",
+        "id": "UP0700-PPSA06774_00-ARMOREDCORE60000",
+        "title": "ARMORED CORE™ VI FIRES OF RUBICON™ PS4 & PS5",
+        "source": "ps-search"
+      }
+    },
+    "nioh-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1325200/",
+        "id": "1325200",
+        "title": "Nioh 2",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP9000-CUSA15532_00-NIOH2NA000000000",
+        "id": "UP9000-CUSA15532_00-NIOH2NA000000000",
+        "title": "Nioh 2",
+        "source": "ps-search"
+      }
+    },
+    "yakuza-0": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2988580/",
+        "id": "2988580",
+        "title": "Yakuza 0 Director's Cut",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/yakuza-0-directors-cut/9NRKLTWN2ZQ7",
+        "id": "9NRKLTWN2ZQ7",
+        "title": "Yakuza 0 Director's Cut",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/JP0177-PPSA31327_00-MAINGAME00000000",
+        "id": "JP0177-PPSA31327_00-MAINGAME00000000",
+        "title": "Yakuza 0 Director's Cut PS5",
+        "source": "ps-search"
+      }
+    },
+    "like-a-dragon-infinite-wealth": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2072450/",
+        "id": "2072450",
+        "title": "Like a Dragon: Infinite Wealth",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/like-a-dragon-infinite-wealth/9P00SVGWDJCP",
+        "id": "9P00SVGWDJCP",
+        "title": "Like a Dragon: Infinite Wealth",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0177-PPSA06435_00-LIKEADRAGON80000",
+        "id": "UP0177-PPSA06435_00-LIKEADRAGON80000",
+        "title": "Like a Dragon: Infinite Wealth PS4 & PS5",
+        "source": "ps-search"
+      }
+    },
+    "persona-4-golden": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1113000/",
+        "id": "1113000",
+        "title": "Persona 4 Golden",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/persona-4-golden/9PK4B09SMN5C",
+        "id": "9PK4B09SMN5C",
+        "title": "Persona 4 Golden",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0177-CUSA33873_00-DAYLIGHT00000000",
+        "id": "UP0177-CUSA33873_00-DAYLIGHT00000000",
+        "title": "Persona 4 Golden",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000060320/",
+        "id": "70010000060320",
+        "title": "Persona 4 Golden",
+        "source": "store-id"
+      }
+    },
+    "shin-megami-tensei-v-vengeance": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1875830/",
+        "id": "1875830",
+        "title": "Shin Megami Tensei V: Vengeance",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/shin-megami-tensei-v-vengeance/9PF2Q5NMRDQF",
+        "id": "9PF2Q5NMRDQF",
+        "title": "Shin Megami Tensei V: Vengeance",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0177-PPSA15716_00-SMTVDXUS00000000",
+        "id": "UP0177-PPSA15716_00-SMTVDXUS00000000",
+        "title": "Shin Megami Tensei V: Vengeance",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000064607/",
+        "id": "70010000064607",
+        "title": "Shin Megami Tensei V: Vengeance",
+        "source": "store-id"
+      }
+    },
+    "final-fantasy-x-x-2-hd-remaster": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/359870/",
+        "id": "359870",
+        "title": "Final Fantasy X/X-2 HD Remaster",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/final-fantasy-x-x-2-hd-remaster/C0KSN20BRP7Z",
+        "id": "C0KSN20BRP7Z",
+        "title": "FINAL FANTASY X/X-2 HD Remaster",
+        "source": "store-id"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000015381/",
+        "id": "70010000015381",
+        "title": "Final Fantasy X/X-2 HD Remaster",
+        "source": "store-id"
+      }
+    },
+    "octopath-traveler-ii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1971650/",
+        "id": "1971650",
+        "title": "Octopath Traveler II",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/octopath-traveler-ii/9N2X3VZW8QNN",
+        "id": "9N2X3VZW8QNN",
+        "title": "OCTOPATH TRAVELER II",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0082-PPSA09797_00-OCTOPATH2PS5N000",
+        "id": "UP0082-PPSA09797_00-OCTOPATH2PS5N000",
+        "title": "OCTOPATH TRAVELER II PS4＆PS5",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000058128/",
+        "id": "70010000058128",
+        "title": "Octopath Traveler II",
+        "source": "store-id"
+      }
+    },
+    "sea-of-stars": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1244090/",
+        "id": "1244090",
+        "title": "Sea of Stars",
+        "source": "store-id"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000046189/",
+        "id": "70010000046189",
+        "title": "Sea of Stars",
+        "source": "store-id"
+      }
+    },
+    "undertale": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/391540/",
+        "id": "391540",
+        "title": "Undertale",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/undertale/9PJGGX9XJXPB",
+        "id": "9PJGGX9XJXPB",
+        "title": "Undertale",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP3893-CUSA08801_00-TFSHVCUTPS400084",
+        "id": "UP3893-CUSA08801_00-TFSHVCUTPS400084",
+        "title": "Undertale",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000009921/",
+        "id": "70010000009921",
+        "title": "Undertale",
+        "source": "store-id"
+      }
+    },
+    "the-binding-of-isaac-rebirth": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/250900/",
+        "id": "250900",
+        "title": "The Binding of Isaac: Rebirth",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/the-binding-of-isaac-rebirth/BQD45PQR4F4J",
+        "id": "BQD45PQR4F4J",
+        "title": "The Binding of Isaac: Rebirth",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP2103-CUSA00792_00-BINDINGOFISAACP4",
+        "id": "UP2103-CUSA00792_00-BINDINGOFISAACP4",
+        "title": "The Binding of Isaac: Rebirth",
+        "source": "ps-search"
+      }
+    },
+    "risk-of-rain-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/632360/",
+        "id": "632360",
+        "title": "Risk of Rain 2",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/risk-of-rain-2/9P6F6TBGGVK3",
+        "id": "9P6F6TBGGVK3",
+        "title": "Risk of Rain 2",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0292-PPSA06516_00-RISKOFRAIN2SIEA0",
+        "id": "UP0292-PPSA06516_00-RISKOFRAIN2SIEA0",
+        "title": "Risk of Rain 2",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000020030/",
+        "id": "70010000020030",
+        "title": "Risk of Rain 2",
+        "source": "store-id"
+      }
+    },
+    "deep-rock-galactic": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/548430/",
+        "id": "548430",
+        "title": "Deep Rock Galactic",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/deep-rock-galactic/9NHFVWX1V7QJ",
+        "id": "9NHFVWX1V7QJ",
+        "title": "Deep Rock Galactic",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP4664-PPSA02967_00-DRGFULLGAMEPS5US",
+        "id": "UP4664-PPSA02967_00-DRGFULLGAMEPS5US",
+        "title": "Deep Rock Galactic PS4 & PS5",
+        "source": "ps-search"
+      }
+    },
+    "satisfactory": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/526870/",
+        "id": "526870",
+        "title": "Satisfactory",
+        "source": "store-id"
+      }
+    },
+    "rimworld": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/294100/",
+        "id": "294100",
+        "title": "RimWorld",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP4415-CUSA31488_00-D11RIMWORLD00001",
+        "id": "UP4415-CUSA31488_00-D11RIMWORLD00001",
+        "title": "RimWorld Console Edition",
+        "source": "ps-search"
+      }
+    },
+    "project-zomboid": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/108600/",
+        "id": "108600",
+        "title": "Project Zomboid",
+        "source": "store-id"
+      }
+    },
+    "subnautica": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/264710/",
+        "id": "264710",
+        "title": "Subnautica",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/subnautica/BX3S1Q5DVHRD",
+        "id": "BX3S1Q5DVHRD",
+        "title": "Subnautica",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP5245-PPSA02452_00-6063362694848820",
+        "id": "UP5245-PPSA02452_00-6063362694848820",
+        "title": "Subnautica PS4 & PS5",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000030089/",
+        "id": "70010000030089",
+        "title": "Subnautica",
+        "source": "store-id"
+      }
+    },
+    "dave-the-diver": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1868140/",
+        "id": "1868140",
+        "title": "Dave the Diver",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/dave-the-diver/9PC1ZMD65L0T",
+        "id": "9PC1ZMD65L0T",
+        "title": "DAVE THE DIVER",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP8236-PPSA19115_00-0015587721224151",
+        "id": "UP8236-PPSA19115_00-0015587721224151",
+        "title": "DAVE THE DIVER",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000060372/",
+        "id": "70010000060372",
+        "title": "Dave the Diver",
+        "source": "store-id"
+      }
+    },
+    "dredge": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1562430/",
+        "id": "1562430",
+        "title": "Dredge",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/dredge/9MSVVM5NS9L6",
+        "id": "9MSVVM5NS9L6",
+        "title": "DREDGE",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP4064-PPSA09077_00-0441220012296936",
+        "id": "UP4064-PPSA09077_00-0441220012296936",
+        "title": "DREDGE",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000049267/",
+        "id": "70010000049267",
+        "title": "Dredge",
+        "source": "store-id"
+      }
+    },
+    "inscryption": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1092790/",
+        "id": "1092790",
+        "title": "Inscryption",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/inscryption/9P8NSTDMZ11P",
+        "id": "9P8NSTDMZ11P",
+        "title": "Inscryption",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP3643-PPSA07022_00-3600510866394395",
+        "id": "UP3643-PPSA07022_00-3600510866394395",
+        "title": "Inscryption",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000051034/",
+        "id": "70010000051034",
+        "title": "Inscryption",
+        "source": "store-id"
+      }
+    },
+    "hi-fi-rush": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1817230/",
+        "id": "1817230",
+        "title": "Hi-Fi Rush",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/hi-fi-rush/9NFTC552K3GJ",
+        "id": "9NFTC552K3GJ",
+        "title": "Hi-Fi RUSH",
+        "source": "store-id"
+      }
+    },
+    "psychonauts-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/607080/",
+        "id": "607080",
+        "title": "Psychonauts 2",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/psychonauts-2/9NBR2VXT87SJ",
+        "id": "9NBR2VXT87SJ",
+        "title": "Psychonauts 2",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP6312-CUSA27145_00-PSYCHONAUTS2SIEA",
+        "id": "UP6312-CUSA27145_00-PSYCHONAUTS2SIEA",
+        "title": "Psychonauts 2",
+        "source": "ps-search"
+      }
+    },
+    "split-fiction": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2001120/",
+        "id": "2001120",
+        "title": "Split Fiction",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/split-fiction/9N1WXXD1RL8D",
+        "id": "9N1WXXD1RL8D",
+        "title": "Split Fiction",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0006-PPSA08560_00-SPLITSTANDARDED0",
+        "id": "UP0006-PPSA08560_00-SPLITSTANDARDED0",
+        "title": "Split Fiction",
+        "source": "ps-search"
+      }
+    },
+    "resident-evil-7-biohazard": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/418370/",
+        "id": "418370",
+        "title": "Resident Evil 7: Biohazard",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/resident-evil-7-biohazard/BVFDTJ1XF6CS",
+        "id": "BVFDTJ1XF6CS",
+        "title": "RESIDENT EVIL 7 biohazard",
+        "source": "store-id"
+      }
+    },
+    "dead-space-2023": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1693980/",
+        "id": "1693980",
+        "title": "Dead Space",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/dead-space/9NLB6V0GNC9P",
+        "id": "9NLB6V0GNC9P",
+        "title": "Dead Space",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0006-PPSA03845_00-BEYONDPS5GAME000",
+        "id": "UP0006-PPSA03845_00-BEYONDPS5GAME000",
+        "title": "Dead Space",
+        "source": "ps-search"
+      }
+    },
+    "silent-hill-2-2024": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2124490/",
+        "id": "2124490",
+        "title": "Silent Hill 2",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0101-PPSA08710_00-MAINGAME00000000",
+        "id": "UP0101-PPSA08710_00-MAINGAME00000000",
+        "title": "SILENT HILL 2",
+        "source": "ps-search"
+      }
+    },
+    "alien-isolation": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/214490/",
+        "id": "214490",
+        "title": "Alien: Isolation",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/alien-isolation/C1H9V6SLK2K5",
+        "id": "C1H9V6SLK2K5",
+        "title": "Alien: Isolation",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0177-CUSA00363_00-ALIENISOLATIONP4",
+        "id": "UP0177-CUSA00363_00-ALIENISOLATIONP4",
+        "title": "Alien: Isolation",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000020818/",
+        "id": "70010000020818",
+        "title": "Alien: Isolation",
+        "source": "store-id"
+      }
+    },
+    "outlast": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/238320/",
+        "id": "238320",
+        "title": "Outlast",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/outlast/BP3GH4D3HP2H",
+        "id": "BP3GH4D3HP2H",
+        "title": "Outlast",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP2113-CUSA00325_00-OUTLAST000000000",
+        "id": "UP2113-CUSA00325_00-OUTLAST000000000",
+        "title": "Outlast",
+        "source": "ps-search"
+      }
+    },
+    "little-nightmares-ii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/860510/",
+        "id": "860510",
+        "title": "Little Nightmares II",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/little-nightmares-ii-enhanced-edition/C1H74N0TR8KT",
+        "id": "C1H74N0TR8KT",
+        "title": "Little Nightmares II Enhanced Edition",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0700-PPSA02200_00-LITTLENIGHTS2000",
+        "id": "UP0700-PPSA02200_00-LITTLENIGHTS2000",
+        "title": "Little Nightmares II PS4 & PS5",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000021688/",
+        "id": "70010000021688",
+        "title": "Little Nightmares II",
+        "source": "store-id"
+      }
+    },
+    "half-life-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/220/",
+        "id": "220",
+        "title": "Half-Life 2",
+        "source": "store-id"
+      }
+    },
+    "portal": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/400/",
+        "id": "400",
+        "title": "Portal",
+        "source": "store-id"
+      }
+    },
+    "bioshock-remastered": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/409710/",
+        "id": "409710",
+        "title": "BioShock Remastered",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/bioshock-remastered/BNCBCS5RJWH7",
+        "id": "BNCBCS5RJWH7",
+        "title": "BioShock Remastered",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1001-CUSA13049_00-BIO1REMASTERED00",
+        "id": "UP1001-CUSA13049_00-BIO1REMASTERED00",
+        "title": "BioShock Remastered",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000026218/",
+        "id": "70010000026218",
+        "title": "BioShock Remastered",
+        "source": "store-id"
+      }
+    },
+    "borderlands-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/49520/",
+        "id": "49520",
+        "title": "Borderlands 2",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/borderlands-2/BRC33X34H2C9",
+        "id": "BRC33X34H2C9",
+        "title": "Borderlands 2",
+        "source": "store-id"
+      }
+    },
+    "metro-exodus": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/412020/",
+        "id": "412020",
+        "title": "Metro Exodus",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/metro-exodus/C1TBTQBVJMFL",
+        "id": "C1TBTQBVJMFL",
+        "title": "METRO Exodus",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP2047-PPSA02395_00-METROEXODUS0GEN9",
+        "id": "UP2047-PPSA02395_00-METROEXODUS0GEN9",
+        "title": "Metro Exodus",
+        "source": "ps-search"
+      }
+    },
+    "wolfenstein-the-new-order": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/201810/",
+        "id": "201810",
+        "title": "Wolfenstein: The New Order",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/wolfenstein-the-new-order/BT9FFLG51VVG",
+        "id": "BT9FFLG51VVG",
+        "title": "Wolfenstein: The New Order",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1003-CUSA00314_00-WOLFENSTEIN00001",
+        "id": "UP1003-CUSA00314_00-WOLFENSTEIN00001",
+        "title": "Wolfenstein: The New Order",
+        "source": "ps-search"
+      }
+    },
+    "xcom-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/268500/",
+        "id": "268500",
+        "title": "XCOM 2",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/xcom-2/BQWGBMCKRMSQ",
+        "id": "BQWGBMCKRMSQ",
+        "title": "XCOM® 2",
+        "source": "xbox-autosuggest"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1001-CUSA04552_00-XCOM200000000000",
+        "id": "UP1001-CUSA04552_00-XCOM200000000000",
+        "title": "XCOM® 2",
+        "source": "ps-search"
+      }
+    },
+    "frostpunk": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/323190/",
+        "id": "323190",
+        "title": "Frostpunk",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/frostpunk/9NS0KH25D76X",
+        "id": "9NS0KH25D76X",
+        "title": "Frostpunk",
+        "source": "store-id"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000102446/",
+        "id": "70010000102446",
+        "title": "Frostpunk",
+        "source": "store-id"
+      }
+    },
+    "total-war-warhammer-iii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1142710/",
+        "id": "1142710",
+        "title": "Total War: Warhammer III",
+        "source": "store-id"
+      }
+    },
+    "manor-lords": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1363080/",
+        "id": "1363080",
+        "title": "Manor Lords",
+        "source": "store-id"
+      }
+    },
+    "civilization-vii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1295660/",
+        "id": "1295660",
+        "title": "Sid Meier's Civilization VII",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/sid-meiers-civilization-vii/9NG6VZHN5GQL",
+        "id": "9NG6VZHN5GQL",
+        "title": "Sid Meier's Civilization® VII",
+        "source": "xbox-autosuggest"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1001-PPSA04203_00-CIV7CROSSGENPS50",
+        "id": "UP1001-PPSA04203_00-CIV7CROSSGENPS50",
+        "title": "Sid Meier's Civilization® VII",
+        "source": "ps-search"
+      }
+    },
+    "cities-skylines-ii": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/949230/",
+        "id": "949230",
+        "title": "Cities: Skylines II",
+        "source": "store-id"
+      }
+    },
+    "anno-1800": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/916440/",
+        "id": "916440",
+        "title": "Anno 1800",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/anno-1800/9PHKWCSZ0SQJ",
+        "id": "9PHKWCSZ0SQJ",
+        "title": "Anno 1800",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0001-PPSA04716_00-ANNO1800PS000000",
+        "id": "UP0001-PPSA04716_00-ANNO1800PS000000",
+        "title": "Anno 1800",
+        "source": "ps-search"
+      }
+    },
+    "against-the-storm": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1336490/",
+        "id": "1336490",
+        "title": "Against the Storm",
+        "source": "store-id"
+      }
+    },
+    "forza-motorsport": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2440510/",
+        "id": "2440510",
+        "title": "Forza Motorsport",
+        "source": "store-id"
+      }
+    },
+    "euro-truck-simulator-2": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/227300/",
+        "id": "227300",
+        "title": "Euro Truck Simulator 2",
+        "source": "store-id"
+      }
+    },
+    "mortal-kombat-11": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/976310/",
+        "id": "976310",
+        "title": "Mortal Kombat 11",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/mortal-kombat-11/BTC0L0BW6LWC",
+        "id": "BTC0L0BW6LWC",
+        "title": "Mortal Kombat 11",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP1018-PPSA01617_00-00MORTALKOMBAT11",
+        "id": "UP1018-PPSA01617_00-00MORTALKOMBAT11",
+        "title": "Mortal Kombat 11",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000015154/",
+        "id": "70010000015154",
+        "title": "Mortal Kombat 11",
+        "source": "store-id"
+      }
+    },
+    "sea-of-thieves": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/1172620/",
+        "id": "1172620",
+        "title": "Sea of Thieves",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP6312-PPSA17669_00-MINERVA000000000",
+        "id": "UP6312-PPSA17669_00-MINERVA000000000",
+        "title": "Sea of Thieves",
+        "source": "ps-search"
+      }
+    },
+    "grounded": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/962130/",
+        "id": "962130",
+        "title": "Grounded",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/grounded/9PJTHRNVH62H",
+        "id": "9PJTHRNVH62H",
+        "title": "Grounded",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP6312-PPSA15547_00-OGUNQUIT00000000",
+        "id": "UP6312-PPSA15547_00-OGUNQUIT00000000",
+        "title": "Grounded PS4® & PS5®",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000068827/",
+        "id": "70010000068827",
+        "title": "Grounded",
+        "source": "store-id"
+      }
+    },
+    "prince-of-persia-the-lost-crown": {
+      "steam": {
+        "url": "https://store.steampowered.com/app/2751000/",
+        "id": "2751000",
+        "title": "Prince of Persia: The Lost Crown",
+        "source": "store-id"
+      },
+      "xbox": {
+        "url": "https://www.xbox.com/en-US/games/store/prince-of-persia-the-lost-crown/9P4LSLG7B8CT",
+        "id": "9P4LSLG7B8CT",
+        "title": "Prince of Persia The Lost Crown",
+        "source": "store-id"
+      },
+      "playstation": {
+        "url": "https://store.playstation.com/en-us/product/UP0001-PPSA10067_00-MEMSTDED00000000",
+        "id": "UP0001-PPSA10067_00-MEMSTDED00000000",
+        "title": "Prince of Persia The Lost Crown",
+        "source": "ps-search"
+      },
+      "nintendo-switch": {
+        "url": "https://www.nintendo.com/us/store/products/70010000057921/",
+        "id": "70010000057921",
+        "title": "Prince of Persia: The Lost Crown",
         "source": "store-id"
       }
     }
