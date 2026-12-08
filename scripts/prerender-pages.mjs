@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -19,7 +19,85 @@ const heroBackdrops = JSON.parse(
   await readFile(join(root, 'src', 'data', 'hero-backdrops.json'), 'utf8')
 );
 const games = catalog.games ?? [];
-const template = await readFile(join(dist, 'index.html'), 'utf8');
+const rawTemplate = await readFile(join(dist, 'index.html'), 'utf8');
+
+// Inline the single stylesheet so the first layout does not queue behind the
+// font and hero requests. The HTML grows by the compressed CSS size, but the
+// render-blocking round trip disappears, which is the dominant LCP cost on a
+// throttled connection.
+const stylesheet =
+  /<link rel="stylesheet" crossorigin href="([^"]+)">/;
+const stylesheetMatch = rawTemplate.match(stylesheet);
+if (!stylesheetMatch) {
+  throw new Error('dist/index.html is missing the client stylesheet.');
+}
+const css = await readFile(
+  join(dist, stylesheetMatch[1].replace(/^\//, '')),
+  'utf8'
+);
+if (css.includes('</style>')) {
+  throw new Error('Client CSS cannot be inlined safely.');
+}
+const templateWithCss = rawTemplate.replace(
+  stylesheet,
+  () => `<style>${css}</style>`
+);
+
+// Vite's module script is deferred, but Chrome still runs it before the first
+// paint when the page becomes renderable at the same moment the script is
+// ready. Loading it only after the prerendered HTML has painted keeps the
+// first paint free of both hydration and the 86 kB script download, letting
+// the fonts and hero image finish sooner.
+const moduleScript =
+  /<script type="module" crossorigin src="([^"]+)"><\/script>/;
+const moduleMatch = templateWithCss.match(moduleScript);
+if (!moduleMatch) {
+  throw new Error('dist/index.html is missing the client module script.');
+}
+const clientScript = moduleMatch[1];
+const deferredModule = `<script>
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement('script');
+          script.type = 'module';
+          script.crossOrigin = 'anonymous';
+          script.src = ${JSON.stringify(clientScript)};
+          document.head.appendChild(script);
+        }
+        if ('PerformanceObserver' in window) {
+          try {
+            var observer = new PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                observer.disconnect();
+                setTimeout(load, 0);
+              }
+            });
+            observer.observe({ type: 'paint', buffered: true });
+          } catch (error) {
+            load();
+          }
+        } else {
+          load();
+        }
+        // Never leave the page without its app if no paint entry arrives.
+        setTimeout(load, 4000);
+      })();
+    </script>`;
+const template = templateWithCss.replace(moduleScript, () => deferredModule);
+
+// The client bundle and the server renderer are built from the same source in
+// the same run, so their component output is guaranteed to match at hydration.
+const ssrEntry = pathToFileURL(
+  join(root, 'dist-ssr', 'entry-server.js')
+).href;
+const { render, initialData } = await import(ssrEntry);
+
+const dataScript = `<script type="application/json" id="gamepedia-data">${JSON.stringify(
+  initialData
+).replace(/</g, '\\u003c')}</script>`;
 
 const escapeHtml = (value) =>
   String(value).replace(
@@ -60,7 +138,7 @@ function heroPreload(game) {
     .join(', ');
   return `<link rel="preload" as="image" href="${escapeHtml(
     largest.url
-  )}" imagesrcset="${escapeHtml(srcset)}" imagesizes="100vw" type="image/webp" />`;
+  )}" imagesrcset="${escapeHtml(srcset)}" imagesizes="100vw" type="image/webp" fetchpriority="high" />`;
 }
 
 function boxPreload(game) {
@@ -76,13 +154,7 @@ function boxPreload(game) {
     largest.url
   )}" imagesrcset="${escapeHtml(
     srcset
-  )}" imagesizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw" type="image/webp" />`;
-}
-
-function apiPreload(path) {
-  return `<link rel="preload" href="${escapeHtml(
-    path
-  )}" as="fetch" crossorigin="anonymous" />`;
+  )}" imagesizes="(min-width: 1280px) 220px, (min-width: 640px) 30vw, 45vw" type="image/webp" fetchpriority="high" />`;
 }
 
 function gameJsonLd(game) {
@@ -241,74 +313,32 @@ function seoBlock({
   return `<!-- seo:start -->\n    ${lines.join('\n    ')}\n    <!-- seo:end -->`;
 }
 
-function gameSnapshot(game) {
-  const cheapest = cheapestPrice(game);
-  const entry = imageManifest[game.hero_image ?? game.box_image];
-  const variants = entry?.hero?.variants ?? entry?.variants ?? [];
-  const largest = variants[variants.length - 1];
-  const src = largest?.url ?? game.hero_image ?? game.box_image ?? '';
-  const srcset = variants
-    .map((variant) => `${variant.url} ${variant.width}w`)
-    .join(', ');
-  const score = game.metacritic_score ?? game.rating;
-  const year = game.release_date?.slice(0, 4);
-  const meta = [
-    score !== null && score !== undefined ? `Metacritic ${score}` : null,
-    year,
-    ...(game.genres ?? []).slice(0, 3),
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
-  return `<noscript>
-      <div style="max-width:80rem;margin:0 auto;padding:2rem 1rem;color:#f8fafc;font-family:system-ui,sans-serif">
-        ${
-          src
-            ? `<img src="${escapeHtml(src)}"${
-                srcset
-                  ? ` srcset="${escapeHtml(srcset)}" sizes="100vw"`
-                  : ''
-              } alt="${escapeHtml(game.title)} artwork" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;background:#121218" />`
-            : ''
-        }
-        <p style="margin:1.5rem 0 0;color:#38bdf8;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">GamePedia</p>
-        <h1 style="margin:.5rem 0 0;font-size:2rem;line-height:1.15">${escapeHtml(
-          game.title
-        )}</h1>
-        <p style="margin:.75rem 0 0;color:#cbd5e1;font-size:14px">${escapeHtml(
-          meta
-        )}</p>
-        <p style="margin:1rem 0 0;max-width:44rem;color:#cbd5e1;line-height:1.6">${escapeHtml(
-          truncate(game.about ?? game.short_description ?? game.wiki?.extract ?? '', 320)
-        )}</p>
-        ${
-          cheapest
-            ? `<p style="margin:1.25rem 0 0;font-size:18px"><strong>${escapeHtml(
-                String(cheapest.price)
-              )}</strong> ${escapeHtml(cheapest.currency || 'USD')} at ${escapeHtml(
-                cheapest.platforms?.name ?? 'the store'
-              )}</p>
-            <p style="margin:.75rem 0 0"><a href="${escapeHtml(
-              cheapest.product_url ?? cheapest.store_url ?? absolute(gamePath(game.slug))
-            )}" style="display:inline-block;padding:.65rem 1rem;border-radius:6px;background:#34d399;color:#022c22;font-weight:700;text-decoration:none">Go to store</a></p>`
-            : ''
-        }
-        <p style="margin:1.5rem 0 0;color:#94a3b8;font-size:12px">Enable JavaScript to browse the full interactive entry.</p>
-      </div>
-    </noscript>`;
+function injectApp(page, path) {
+  const html = render(path);
+  if (!page.includes('<div id="root"></div>')) {
+    throw new Error('dist/index.html is missing the React root.');
+  }
+  return page.replace(
+    '<div id="root"></div>',
+    `${dataScript}
+    <div id="root" data-ssr-path="${escapeHtml(path)}">${html}</div>`
+  );
 }
 
-function renderPage(block, snapshot = '') {
+function renderPage(block, path) {
   if (!template.includes('<!-- seo:start -->')) {
     throw new Error('dist/index.html is missing the SEO markers.');
   }
-  return template
-    .replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, block)
-    .replace(
-      '<div id="root"></div>',
-      `<div id="root">${snapshot}</div>`
-    );
+  return injectApp(
+    template.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, block),
+    path
+  );
 }
+
+// The home page keeps its existing head (index.html is the source for the
+// default title, description, canonical and hero preload); only the body gets
+// the prerendered app.
+await writeFile(join(dist, 'index.html'), injectApp(template, '/'));
 
 for (const game of games) {
   if (!/^[a-z0-9-]+$/.test(game.slug)) {
@@ -325,13 +355,12 @@ for (const game of games) {
     path: gamePath(game.slug),
     image: ogImage(game.slug),
     game,
-    preloads: [apiPreload(`/api/game/${encodeURIComponent(game.slug)}`)],
   });
   const directory = join(dist, 'game');
   await mkdir(directory, { recursive: true });
   await writeFile(
     join(directory, `${game.slug}.html`),
-    renderPage(block, gameSnapshot(game))
+    renderPage(block, gamePath(game.slug))
   );
 }
 
@@ -347,7 +376,7 @@ const browseBlock = seoBlock({
   path: '/browse',
   preloads: browsePreloads,
 });
-await writeFile(join(dist, 'browse.html'), renderPage(browseBlock));
+await writeFile(join(dist, 'browse.html'), renderPage(browseBlock, '/browse'));
 
 // The list itself is device-local, so this page is excluded from search and
 // the sitemap but still needs a static shell for direct /wishlist visits.
@@ -358,7 +387,7 @@ const wishlistBlock = seoBlock({
   path: '/wishlist',
   noindex: true,
 });
-await writeFile(join(dist, 'wishlist.html'), renderPage(wishlistBlock));
+await writeFile(join(dist, 'wishlist.html'), renderPage(wishlistBlock, '/wishlist'));
 
 const notFoundBlock = seoBlock({
   title: `Page not found — ${SITE_NAME}`,
@@ -366,7 +395,7 @@ const notFoundBlock = seoBlock({
   path: '/',
   noindex: true,
 });
-await writeFile(join(dist, '404.html'), renderPage(notFoundBlock));
+await writeFile(join(dist, '404.html'), renderPage(notFoundBlock, '/404'));
 
 // Pages resolves clean URLs from the flat `.html` files above. Old trailing
 // slash links are redirected to the canonical no-slash URL; there is no SPA

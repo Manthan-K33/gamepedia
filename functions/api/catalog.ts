@@ -184,7 +184,7 @@ async function catalogMeta(env: Env) {
 export async function buildCatalog(env: Env) {
   const [games, prices, platforms, meta] = await Promise.all([
     env.DB.prepare(
-      `SELECT ${SUMMARY_COLUMNS} FROM games ORDER BY title`
+      `SELECT ${SUMMARY_COLUMNS} FROM games ORDER BY title COLLATE NOCASE`
     ).all<GameRow>(),
     env.DB.prepare(
       `SELECT p.*, pl.name AS platform_name, pl.slug AS platform_slug, pl.color AS platform_color

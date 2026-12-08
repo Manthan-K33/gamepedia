@@ -223,7 +223,7 @@ export default function Home({
               : 'sm:pb-5'
           }`}
         >
-          <span className="rounded border border-sky-300/25 bg-slate-950/70 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-200 backdrop-blur-sm">
+          <span className="rounded border border-sky-300/25 bg-slate-950/70 px-2 py-1 text-xs font-bold uppercase tracking-wider text-sky-200">
             Featured game
           </span>
           <h1 className="mt-3 max-w-2xl text-balance font-display text-3xl font-extrabold tracking-tight text-white sm:mt-2 sm:text-[2rem] lg:text-4xl">
@@ -267,14 +267,14 @@ export default function Home({
           <button
             onClick={() => setHeroIndex((heroIndex - 1 + hero.length) % hero.length)}
             aria-label="Previous game"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <button
             onClick={() => setHeroIndex((heroIndex + 1) % hero.length)}
             aria-label="Next game"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors hover:bg-black/70"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -303,7 +303,7 @@ export default function Home({
 
       {/* Featured rail */}
       {railGames.length > 0 && (
-        <section className="mt-10 sm:mt-12">
+        <section className="home-section mt-10 sm:mt-12">
           <SectionHeader
             eyebrow="Curated"
             title="Featured this week"
@@ -322,7 +322,7 @@ export default function Home({
       )}
 
       {/* Editor's picks */}
-      <section className="mt-12 sm:mt-16">
+      <section className="home-section mt-12 sm:mt-16">
         <SectionHeader
           eyebrow="The shortlist"
           title="Editor's picks"
@@ -342,7 +342,7 @@ export default function Home({
 
       {/* Price drops */}
       {priceDrops.length > 0 && (
-        <section className="mt-12 sm:mt-16">
+        <section className="home-section mt-12 sm:mt-16">
           <SectionHeader
             eyebrow="Deals"
             title="Price drops"
@@ -364,7 +364,7 @@ export default function Home({
       )}
 
       {/* Genres */}
-      <section className="mt-12 sm:mt-16">
+      <section className="home-section mt-12 sm:mt-16">
         <SectionHeader
           eyebrow="Explore"
           title="Browse by genre"
@@ -375,12 +375,12 @@ export default function Home({
             <button
               key={genre}
               onClick={() => onBrowseFilters({ genres: [genre] })}
-              aria-label={`Browse ${genre} games`}
+              aria-label={`Browse ${genre} ${count} games`}
               className="group flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-ink-800 px-4 py-3 text-left transition-colors hover:border-sky-400/40 hover:bg-ink-700"
             >
               <span className="font-display text-base font-bold text-white">
                 {genre}
-              </span>
+              </span>{' '}
               <span className="flex items-center gap-1.5 text-xs text-gray-400">
                 {count}
                 <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -392,7 +392,7 @@ export default function Home({
 
       {/* Recently added */}
       {recentlyAdded.length > 0 && (
-        <section className="mt-12 sm:mt-16">
+        <section className="home-section mt-12 sm:mt-16">
           <SectionHeader
             eyebrow="Fresh in the library"
             title="Recently added"

@@ -228,6 +228,59 @@ export function normalizeGameSummary(game: GameSummary): GameSummary {
 }
 
 /**
+ * Reduces a full catalog row to the fields list views need. The build embeds
+ * this shape in each prerendered page, so it must stay in sync with
+ * `GameSummary` and stay small enough to inline.
+ */
+export function toGameSummary(game: GameSummary): GameSummary {
+  const {
+    id,
+    slug,
+    title,
+    short_description,
+    developer,
+    publisher,
+    release_date,
+    genres,
+    tags,
+    hero_image,
+    box_image,
+    rating,
+    price_display,
+    featured,
+    series,
+    metacritic_score,
+    steam_reviews_label,
+    main_story_hours,
+    completionist_hours,
+    game_prices,
+  } = game;
+
+  return normalizeGameSummary({
+    id,
+    slug,
+    title,
+    short_description,
+    developer,
+    publisher,
+    release_date,
+    genres,
+    tags,
+    hero_image,
+    box_image,
+    rating,
+    price_display,
+    featured,
+    series,
+    metacritic_score,
+    steam_reviews_label,
+    main_story_hours,
+    completionist_hours,
+    game_prices,
+  });
+}
+
+/**
  * The checked-in snapshot (used by `vite dev` and older fallbacks) has current
  * prices but no history rows. Treat today's snapshot as a single observation so
  * the detail page can honestly show "tracking began" instead of hiding history

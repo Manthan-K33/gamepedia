@@ -59,6 +59,7 @@ export default function Header({
   const isBrowse = route.startsWith('/browse') || route.startsWith('/game/');
   const isWishlist = route.startsWith('/wishlist');
   const { count: wishlistCount } = useWishlist();
+  const wishlistBadge = wishlistCount > 99 ? '99+' : String(wishlistCount);
 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -150,7 +151,7 @@ export default function Header({
   const showPanel = open && query.length > 0;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#121216]/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#121216]/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <button
           onClick={() => onNavigate('/')}
@@ -195,7 +196,7 @@ export default function Header({
           ))}
           <button
             onClick={() => onNavigate('/wishlist')}
-            aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
+            aria-label={wishlistCount > 0 ? `Wishlist ${wishlistBadge} games` : 'Wishlist'}
             aria-current={isWishlist ? 'page' : undefined}
             className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors ${
               isWishlist
@@ -207,10 +208,10 @@ export default function Header({
               className={`h-4 w-4 ${isWishlist ? 'text-rose-400' : ''}`}
               fill={isWishlist ? 'currentColor' : 'none'}
             />
-            Wishlist
+            Wishlist{' '}
             {wishlistCount > 0 && (
               <span className="rounded-full bg-rose-500/20 px-1.5 text-xs font-bold text-rose-300">
-                {wishlistCount}
+                {wishlistBadge}
               </span>
             )}
           </button>
@@ -353,7 +354,7 @@ export default function Header({
           </button>
           <button
             onClick={() => onNavigate('/wishlist')}
-            aria-label={`Wishlist${wishlistCount > 0 ? ` (${wishlistCount} games)` : ''}`}
+            aria-label={wishlistCount > 0 ? `Wishlist ${wishlistBadge} games` : 'Wishlist'}
             aria-current={isWishlist ? 'page' : undefined}
             className={`relative flex min-h-11 min-w-11 items-center justify-center rounded-md p-2.5 ${
               isWishlist
@@ -364,7 +365,7 @@ export default function Header({
             <Heart className="h-5 w-5" fill={isWishlist ? 'currentColor' : 'none'} />
             {wishlistCount > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-                {wishlistCount > 99 ? '99+' : wishlistCount}
+                {wishlistBadge}
               </span>
             )}
           </button>

@@ -91,7 +91,7 @@ export default function GameCard({ game, onOpen, priority = false }: GameCardPro
               : `Add ${game.title} to wishlist`
           }
           aria-pressed={wishlisted}
-          className={`absolute bottom-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur transition-colors ${
+          className={`absolute bottom-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
             wishlisted
               ? 'bg-rose-500 text-white'
               : 'bg-black/50 text-gray-300 hover:bg-black/70 hover:text-white'

@@ -108,10 +108,13 @@ export function clearWishlist(): string[] {
 }
 
 export function useWishlist() {
-  const [slugs, setSlugs] = useState<string[]>(readWishlist);
+  // Server-render an empty list so the prerendered markup and the hydration
+  // render agree; the effect then loads this device's saved games.
+  const [slugs, setSlugs] = useState<string[]>([]);
 
   useEffect(() => {
     const sync = () => setSlugs(readWishlist());
+    sync();
     window.addEventListener('storage', sync);
     window.addEventListener(CHANGE_EVENT, sync);
     return () => {

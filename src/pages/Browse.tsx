@@ -480,7 +480,7 @@ export default function Browse({
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <div
         ref={toolbarRef}
-        className="sticky top-16 z-30 -mx-4 mb-5 border-b border-white/10 bg-ink-850/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
+        className="sticky top-16 z-30 -mx-4 mb-5 border-b border-white/10 bg-ink-850/95 px-4 py-3 sm:-mx-6 sm:px-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -648,7 +648,7 @@ export default function Browse({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+              <div className="browse-grid grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
                 {filtered.slice(0, visibleCount).map((g, index) => (
                   <GameCard
                     key={g.slug}

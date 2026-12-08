@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Home from '@/pages/Home';
@@ -17,10 +17,26 @@ import { recommendGames } from '@/lib/recommendations';
 import { applySeo, gameSeo } from '@/lib/seo';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/lib/site';
 
-function initialRoute(): Route {
+function initialRoute(path?: string): Route {
+  if (path) return parseRoute(path);
   const legacy = legacyHashPath(window.location.hash);
   if (legacy) window.history.replaceState({}, '', legacy);
   return parseRoute(window.location.pathname);
+}
+
+/** Catalog data embedded by the build so the first paint matches the DOM. */
+export interface AppInitialData {
+  generated_at: string;
+  prices_updated_at?: string;
+  games: GameSummary[];
+  platforms: Platform[];
+}
+
+interface AppProps {
+  /** The path used by the server render; the browser supplies its own. */
+  initialPath?: string;
+  /** Preloaded catalog from the prerendered page, if there is one. */
+  initialData?: AppInitialData | null;
 }
 
 const DEFAULT_FILTERS: Filters = {
@@ -41,17 +57,28 @@ interface DetailState {
   error: string | null;
 }
 
-export default function App() {
-  const [route, setRoute] = useState<Route>(initialRoute);
-  const [games, setGames] = useState<GameSummary[]>([]);
-  const [platforms, setPlatforms] = useState<Platform[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function App({ initialPath, initialData = null }: AppProps = {}) {
+  const [route, setRoute] = useState<Route>(() => initialRoute(initialPath));
+  const [games, setGames] = useState<GameSummary[]>(
+    () => initialData?.games ?? []
+  );
+  const [platforms, setPlatforms] = useState<Platform[]>(
+    () => initialData?.platforms ?? []
+  );
+  const [loading, setLoading] = useState(initialData === null);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [detail, setDetail] = useState<DetailState | null>(null);
   const [detailReloadKey, setDetailReloadKey] = useState(0);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const isFirstRoute = useRef(true);
+  const hasInitialData = useRef(initialData !== null);
+
+  // Effects only run after hydration commits, so this marks the point where
+  // controls are interactive. End-to-end and interaction tests wait on it.
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true';
+  }, []);
 
   // Move focus into the page on client-side navigation so keyboard and screen
   // reader users do not stay on a control that may have unmounted.
@@ -86,7 +113,9 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    // Prerendered pages already have content; revalidate in place instead of
+    // flashing the loading skeleton while D1 responds.
+    if (!hasInitialData.current) setLoading(true);
     setError(null);
     (async () => {
       try {
@@ -95,8 +124,18 @@ export default function App() {
           fetchPlatforms(),
         ]);
         if (!cancelled) {
-          setGames(gameData);
-          setPlatforms(platformData);
+          // The prerendered catalog is already on screen; revalidation is
+          // background work. A transition lets taps and clicks run before the
+          // full card tree re-renders, keeping INP low.
+          if (hasInitialData.current) {
+            startTransition(() => {
+              setGames(gameData);
+              setPlatforms(platformData);
+            });
+          } else {
+            setGames(gameData);
+            setPlatforms(platformData);
+          }
         }
       } catch (e) {
         if (!cancelled)

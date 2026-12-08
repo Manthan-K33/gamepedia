@@ -11,6 +11,12 @@ dist
 dist-ssr
 *.local
 
+# Playwright and Lighthouse artifacts
+playwright-report
+test-results
+blob-report
+.lighthouseci
+
 .vscode/*
 !.vscode/extensions.json
 .idea

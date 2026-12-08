@@ -514,7 +514,7 @@ export default function GameDetail({
       <GameHero game={game} onBack={onBack} onFilterGenre={onFilterGenre} />
 
       {sections.length > 2 && (
-        <nav className="sticky top-16 z-30 -mx-4 mt-6 border-y border-white/5 bg-[#0e0e12]/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+        <nav className="sticky top-16 z-30 -mx-4 mt-6 border-y border-white/5 bg-[#0e0e12]/95 px-4 sm:-mx-6 sm:px-6">
           <div
             ref={sectionNavRef}
             className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -553,7 +553,7 @@ export default function GameDetail({
                 />
               </div>
               {score !== null && (
-                <span className="absolute -bottom-2 left-2 rounded-md border border-amber-400/30 bg-ink-900/95 px-2 py-1 text-[11px] font-bold text-amber-300 shadow-lg backdrop-blur">
+                <span className="absolute -bottom-2 left-2 rounded-md border border-amber-400/30 bg-ink-900/95 px-2 py-1 text-[11px] font-bold text-amber-300 shadow-lg">
                   Metacritic {Number(score).toFixed(0)}
                 </span>
               )}

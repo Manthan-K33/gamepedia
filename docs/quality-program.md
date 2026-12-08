@@ -112,3 +112,63 @@ Measured on production (`gamepedia-2q9.pages.dev`, commit `cd19d9c`) at
 - Lighthouse CI budgets: LCP, CLS, INP, JS <= 200 kB gzip.
 - Link check and visual-regression snapshots.
 - Record before/after numbers.
+
+### Phase 5 results (Dec 8, 2026)
+
+Build-time rendering and the first-paint pass:
+
+- `npm run build` now runs the client build, an SSR build
+  (`dist-ssr/entry-server.js`), and `scripts/prerender-pages.mjs`. The script
+  writes 115 `/game/<slug>` pages plus `/browse`, `/wishlist`, and `404.html`.
+- Each page embeds the catalog snapshot in `#gamepedia-data` and the rendered
+  app in `#root[data-ssr-path]`. The browser hydrates only when that path
+  matches the URL; unknown paths get the prerendered 404 and a client fallback.
+  The app revalidates D1 after mount without flashing a loading skeleton.
+- The embedded summary is sorted with `localeCompare('en-US')` and the catalog
+  API uses `ORDER BY title COLLATE NOCASE`, so the D1 refresh cannot reorder the
+  grid and reintroduce CLS.
+- The single stylesheet is inlined into every prerendered page. The client
+  module is injected after first contentful paint (with a 4 s failsafe) instead
+  of being modulepreloaded, so fonts and the hero image get the first bytes.
+- `font-display: fallback` avoids a late font swap on the LCP path. Home
+  sections and browse cards after the first four use `content-visibility: auto`.
+  Decorative `backdrop-blur` was removed; 95%-opaque surfaces remain.
+- Background catalog revalidation runs in a React transition, so a tap on a
+  wishlist heart is not queued behind a 115-card re-render.
+
+Gate commands (all local, no deployment secrets):
+
+```bash
+npm run typecheck
+npm run lint
+npm test                 # 65 unit tests
+npm run build
+npm run check:links      # 117 pages, 1,030 internal refs
+npm run test:e2e         # 12 tests: 8 axe/overflow (4 routes x 2) + 4 link-crawl chunks
+npm run test:perf        # 3 INP scenarios, mobile, 4x CPU throttle
+npm run test:visual      # 8 snapshots, generated and run on Windows
+npm run lighthouse       # 3 runs each of home, browse, Fortnite
+```
+
+E2E, perf, visual, and Lighthouse start `wrangler pages dev dist` on
+`127.0.0.1:4173` against seeded local D1; the remote database is untouched.
+INP is enforced with Playwright Event Timing and trusted clicks (Lighthouse's
+lab INP is not meaningful). LHCI gates LCP, CLS, and script transfer with
+devtools mobile throttling.
+
+Local LHCI, 390x844, mobile devtools throttling, 4x CPU, final build:
+
+| Metric | Before final LCP pass | After | Gate |
+| --- | --- | --- | --- |
+| Home LCP (median) | 2,255 ms | 2,078 ms (max 2,087) | < 2,500 ms |
+| Browse LCP (median) | 2,362 ms (max 2,549) | 1,939 ms (max 2,014) | < 2,500 ms |
+| Fortnite LCP (median) | 2,260 ms | 2,349 ms (max 2,357) | < 2,500 ms |
+| CLS | 0.001 | 0.001 | < 0.1 |
+| INP (home / browse / detail) | not captured | 88-120 / 88-96 / 48-56 ms | < 200 ms |
+| Initial JS (gzip) | ~86 KiB | 84.2 KiB | <= 200 KiB |
+
+Final state: typecheck, lint, 65 unit tests, build, 1,030-link check, 12/12
+e2e (8 axe/overflow targets with 0 violations at 390 and 1440, plus 4 rendered
+link-crawl chunks), 3/3 INP, 8/8 visual, and 9/9 Lighthouse runs pass. CI runs
+the checks in four jobs: `check` (Ubuntu), `e2e` (Ubuntu), `visual` (Windows,
+matching the baseline platform), and `lighthouse` (Ubuntu).

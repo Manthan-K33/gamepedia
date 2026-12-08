@@ -2,7 +2,7 @@
   font-family: 'Inter';
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: fallback;
   src: url('/fonts/inter-latin-var.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
@@ -13,7 +13,7 @@
   font-family: 'Archivo';
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: fallback;
   src: url('/fonts/archivo-latin-var.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
@@ -49,6 +49,21 @@ body {
 /* Section links need real heights before the scroll target is measured. */
 .deferred-sections.reveal-all > * {
   content-visibility: visible;
+}
+
+/*
+  List pages render their catalog into the prerendered HTML for crawlers and
+  no-JS readers. The sections sit below the hero, so skipping their first
+  layout keeps the initial paint light; they lay out as they near the viewport.
+*/
+.home-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+.browse-grid > :nth-child(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 384px;
 }
 
 /*
