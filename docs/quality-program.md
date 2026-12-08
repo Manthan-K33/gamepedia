@@ -154,7 +154,9 @@ E2E, perf, visual, and Lighthouse start `wrangler pages dev dist` on
 `127.0.0.1:4173` against seeded local D1; the remote database is untouched.
 INP is enforced with Playwright Event Timing and trusted clicks (Lighthouse's
 lab INP is not meaningful). LHCI gates LCP, CLS, and script transfer with
-devtools mobile throttling.
+devtools mobile throttling. Visual snapshots allow a 2% pixel ratio so Windows
+font rasterization differences do not fail the job; layout and content changes
+move far more pixels.
 
 Local LHCI, 390x844, mobile devtools throttling, 4x CPU, final build:
 

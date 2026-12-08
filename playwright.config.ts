@@ -18,7 +18,10 @@ export default defineConfig({
     toHaveScreenshot: {
       animations: 'disabled',
       caret: 'hide',
-      maxDiffPixelRatio: 0.01,
+      // Windows 11 and windows-latest rasterize text slightly differently.
+      // Baselines are still protected against layout/content changes, which
+      // move far more than 2% of pixels.
+      maxDiffPixelRatio: 0.02,
       threshold: 0.2,
     },
   },
